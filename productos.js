@@ -2,6 +2,36 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
+    "marca": "MN",
+    "categoria": "Control Remoto",
+    "escala": "1:12",
+    "precio": 4995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-profesional-modifica-mx5i8u6o.jpg"
+  },
+  {
+    "nombre": "Toyota Land Cruiser RC Café Calsico",
+    "marca": "MN",
+    "categoria": "Control Remoto",
+    "escala": "1:12",
+    "precio": 4595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg"
+  },
+  {
+    "nombre": "Toyota Land Cruiser Ocre",
+    "marca": "MN",
+    "categoria": "Control Remoto",
+    "escala": "1:12",
+    "precio": 4595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg"
+  },
+  {
     "nombre": "Pista Automática De dos niveles",
     "marca": "CONTEST DREAM OF TRACK",
     "categoria": "Autos",
@@ -57,7 +87,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 325,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mcqueen-ruzteze-mup6v9d5.jpg"
   },
@@ -67,7 +97,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 325,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mcqueen-llanta-blanca-mup6unvu.jpg"
   },
@@ -77,7 +107,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 1500,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg"
   },
