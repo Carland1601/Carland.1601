@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Maquinaria de construcción Escavadora y aplanadora elige una de estas por L 795",
     "marca": "generic",
-    "categoria": "Maquinaria",
+    "categoria": "Control Remoto",
     "escala": "1/18",
     "precio": 795,
     "estado": "Disponible",
