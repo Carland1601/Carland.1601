@@ -20,7 +20,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mack-plataforma-con-autos-plastico-mxa3wdk7.jpg"
+    "imagen": "assets/productos/mack-plataforma-con-autos-plastico-mxa3wdk7.jpg",
+    "precioAnterior": 495
   },
   {
     "nombre": "Envoltorio Navideño Listo para entrega",
