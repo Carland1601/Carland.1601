@@ -31,7 +31,9 @@ let allProducts = [];
 let currentCategory = "Todos";
 let currentSearch = "";
 let renderedProducts = [];
-let cart = JSON.parse(localStorage.getItem('carland_cart')) || [];
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('carland_cart')) || []; } catch (e) { cart = []; }
+if (!Array.isArray(cart)) cart = [];
 let currentHeroSlide = 0;
 let heroAutoplayInterval = null;
 let selectedProduct = null;
@@ -276,10 +278,15 @@ function openProductModal(product) {
   document.getElementById('productModalCategory').textContent = product.categoria;
   document.getElementById('productModalScale').textContent = product.escala;
   document.getElementById('productModalStatus').textContent = product.estado;
-  document.getElementById('productModalPrice').textContent = `L. ${product.precio.toLocaleString('es-HN', { minimumFractionDigits: 0 })}`;
+  const modalPrice = document.getElementById('productModalPrice');
+  const disc = discountInfo(product);
+  modalPrice.innerHTML = disc
+    ? `${money(product.precio)} <s class="product__oldPrice">${money(disc.old)}</s> <em class="product__discountInline">-${disc.pct}%</em>`
+    : money(product.precio);
   const labelEl = document.getElementById('productModalLabel');
-  if (product.etiqueta) {
-    labelEl.textContent = product.etiqueta;
+  const modalLabel = labelInfo(product);
+  if (modalLabel) {
+    labelEl.textContent = modalLabel.text;
     labelEl.style.display = 'inline-block';
   } else {
     labelEl.style.display = 'none';
@@ -299,57 +306,184 @@ function closeProductModal() {
   document.body.style.overflow = '';
 }
 
-function buyNowWhatsApp(product) {
-  const message = `¡Hola! Me gustaría comprar este producto:\n\n🚗 *${product.nombre}*\n📦 Marca: ${product.marca}\n📏 Escala: ${product.escala}\n💰 Precio: L. ${product.precio.toLocaleString('es-HN')}\n\n¿Cuál es la disponibilidad y forma de pago?`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+/* =========================================================
+   v6 — DINERO, ETIQUETAS Y DESCUENTOS
+   ========================================================= */
+const SHIPPING_COST = 100;   // envío nacional a domicilio
+const GIFT_PRICE = 35;       // papel de regalo (si no existe en el catálogo)
+const MAX_QTY = 99;
+
+function money(n) { return `L. ${Number(n || 0).toLocaleString('es-HN')}`; }
+
+function escapeHTML(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function addToCart(product) {
-  const existingItem = cart.find(item => item.nombre === product.nombre);
+// Descuento SOLO si el producto trae un precioAnterior real y mayor al precio actual
+function discountInfo(p) {
+  const old = Number(p && p.precioAnterior), cur = Number(p && p.precio);
+  if (old > 0 && cur > 0 && old > cur) return { old, pct: Math.round((1 - cur / old) * 100) };
+  return null;
+}
+
+function labelInfo(p) {
+  const raw = ((p && p.etiqueta) || '').toString().trim();
+  if (!raw) return null;
+  const e = raw.toLowerCase();
+  if (['nuevo', 'novedad', 'novedades'].includes(e)) return { text: 'NUEVO', cls: 'new' };
+  if (['oferta', 'ofertas'].includes(e)) return { text: 'OFERTA', cls: 'sale' };
+  if (e.includes('vendido')) return { text: 'MÁS VENDIDO', cls: 'best' };
+  if (e.includes('precio especial')) return { text: 'PRECIO ESPECIAL', cls: 'special' };
+  return { text: raw.toUpperCase(), cls: '' };
+}
+
+function badgesHTML(p) {
+  const l = labelInfo(p), d = discountInfo(p);
+  return (l ? `<span class="product__label product__label--${l.cls}">${escapeHTML(l.text)}</span>` : '') +
+         (d ? `<span class="product__discount">-${d.pct}%</span>` : '');
+}
+
+function priceHTML(p) {
+  const d = discountInfo(p);
+  return `<div class="product__price">${money(p.precio)}${d ? ` <s class="product__oldPrice">${money(d.old)}</s>` : ''}</div>`;
+}
+
+/* =========================================================
+   CARRITO (misma lógica, ahora con envío, regalo y totales)
+   ========================================================= */
+function sameProduct(a, b) { return a.imagen === b.imagen && a.nombre === b.nombre; }
+
+function isGiftProduct(p) {
+  const n = ((p && p.nombre) || '').toLowerCase();
+  return n.includes('papel') && n.includes('regalo');
+}
+function getGiftCatalog() {
+  return (Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS : []).find(isGiftProduct) || null;
+}
+
+// Estado de compra: modalidad de entrega y papel de regalo (cuando no existe en el catálogo)
+let checkoutState = { delivery: 'domicilio', gift: false };
+try {
+  const saved = JSON.parse(localStorage.getItem('carland_checkout'));
+  if (saved && ['domicilio', 'tienda'].includes(saved.delivery)) checkoutState.delivery = saved.delivery;
+  if (saved && saved.gift === true) checkoutState.gift = true;
+} catch (e) {}
+function saveCheckoutState() { try { localStorage.setItem('carland_checkout', JSON.stringify(checkoutState)); } catch (e) {} }
+function saveCart() { try { localStorage.setItem('carland_cart', JSON.stringify(cart)); } catch (e) {} }
+
+// Limpia el carrito guardado: cantidades válidas, precios reales del catálogo, sin duplicados
+(function sanitizeCart() {
+  const catalog = Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS : [];
+  const clean = [];
+  cart.forEach(item => {
+    if (!item || !item.imagen) return;
+    const real = catalog.find(p => p.imagen === item.imagen && p.nombre === item.nombre);
+    if (catalog.length && !real) return;                      // producto que ya no existe
+    const merged = Object.assign({}, item, real || {});
+    let qty = Math.floor(Number(item.cantidad));
+    if (!(qty >= 1)) qty = 1;
+    qty = Math.min(qty, MAX_QTY);
+    const dup = clean.find(c => sameProduct(c, merged));
+    if (dup) dup.cantidad = Math.min(dup.cantidad + qty, MAX_QTY);
+    else { merged.cantidad = qty; clean.push(merged); }
+  });
+  cart = clean;
+  saveCart();
+})();
+
+function computeTotals() {
+  const items = cart.filter(i => !isGiftProduct(i));
+  const giftItems = cart.filter(isGiftProduct);
+  const catalogGift = getGiftCatalog();
+  const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  let giftCost = giftItems.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  if (!catalogGift && checkoutState.gift) giftCost += GIFT_PRICE;   // nunca se cobra dos veces
+  const giftOn = giftItems.length > 0 || (!catalogGift && checkoutState.gift);
+  const shipping = items.length && checkoutState.delivery === 'domicilio' ? SHIPPING_COST : 0;
+  return {
+    items, giftItems, subtotal, giftCost, giftOn, shipping,
+    giftUnit: catalogGift ? Number(catalogGift.precio) : GIFT_PRICE,
+    total: subtotal + shipping + giftCost
+  };
+}
+
+function setDelivery(mode) {
+  if (!['domicilio', 'tienda'].includes(mode)) return;
+  checkoutState.delivery = mode;
+  saveCheckoutState();
+  updateCartUI();
+}
+
+function setGift(on) {
+  const catalogGift = getGiftCatalog();
+  if (catalogGift) {
+    if (on && !cart.some(isGiftProduct)) addToCart(catalogGift, true);
+    if (!on) cart = cart.filter(i => !isGiftProduct(i));
+    checkoutState.gift = false;
+  } else {
+    checkoutState.gift = !!on;
+  }
+  saveCart();
+  saveCheckoutState();
+  updateCartUI();
+}
+
+function buyNowWhatsApp(product) {
+  // Compra directa: pasa por el mismo proceso (datos de entrega, recibo y WhatsApp)
+  if (!product || product.estado === 'Agotado') return;
+  closeProductModal();
+  if (!cart.some(i => sameProduct(i, product))) addToCart(product, true);
+  closeCart();
+  openCheckout();
+}
+
+function addToCart(product, silent) {
+  if (!product || product.estado === 'Agotado') return;
+  const existingItem = cart.find(item => sameProduct(item, product));
   if (existingItem) {
-    existingItem.cantidad++;
+    if (!isGiftProduct(existingItem)) existingItem.cantidad = Math.min(existingItem.cantidad + 1, MAX_QTY);  // el papel de regalo no se duplica
   } else {
     cart.push({ ...product, cantidad: 1 });
   }
-  localStorage.setItem('carland_cart', JSON.stringify(cart));
+  saveCart();
   updateCartUI();
-  openCart();
+  if (!silent) openCart();
 }
 
 function removeFromCart(index) {
   cart.splice(index, 1);
-  localStorage.setItem('carland_cart', JSON.stringify(cart));
+  saveCart();
   updateCartUI();
 }
 
 function updateQuantity(index, change) {
-  cart[index].cantidad += change;
-  if (cart[index].cantidad <= 0) {
-    removeFromCart(index);
-  } else {
-    localStorage.setItem('carland_cart', JSON.stringify(cart));
-    updateCartUI();
-  }
+  if (!cart[index]) return;
+  const next = cart[index].cantidad + change;
+  if (next <= 0) { removeFromCart(index); return; }
+  cart[index].cantidad = Math.min(next, MAX_QTY);
+  saveCart();
+  updateCartUI();
 }
 
 function updateCartUI() {
-  const itemCount = cart.reduce((sum, item) => sum + item.cantidad, 0);
-  cartBadge.textContent = itemCount;
+  cartBadge.textContent = cart.reduce((sum, item) => sum + item.cantidad, 0);
   cartItemsContainer.innerHTML = '';
-  if (cart.length === 0) {
-    cartEmptyMsg.removeAttribute('hidden');
-    return;
-  }
-  cartEmptyMsg.setAttribute('hidden', '');
+  const T = computeTotals();
+  const empty = cart.length === 0;
+  const options = document.getElementById('cartOptions');
+  if (options) options.hidden = empty;
+  if (empty) cartEmptyMsg.removeAttribute('hidden'); else cartEmptyMsg.setAttribute('hidden', '');
+
   cart.forEach((item, index) => {
     const cartItem = document.createElement('div');
     cartItem.className = 'cart-item';
     cartItem.innerHTML = `
-      <img src="${item.imagen}" alt="${item.nombre}" class="cart-item__image">
+      <img src="${escapeHTML(item.imagen)}" alt="${escapeHTML(item.nombre)}" class="cart-item__image">
       <div class="cart-item__info">
-        <div class="cart-item__name">${item.nombre}</div>
-        <div class="cart-item__brand">${item.marca}</div>
-        <div class="cart-item__price">L. ${item.precio.toLocaleString('es-HN')}</div>
+        <div class="cart-item__name">${escapeHTML(item.nombre)}</div>
+        <div class="cart-item__brand">${escapeHTML(item.marca)}</div>
+        <div class="cart-item__price">${money(item.precio)} c/u</div>
+        <div class="cart-item__sub">Subtotal: <strong>${money(item.precio * item.cantidad)}</strong></div>
       </div>
       <div class="cart-item__controls">
         <button onclick="updateQuantity(${index}, -1)" aria-label="Disminuir cantidad">−</button>
@@ -364,9 +498,25 @@ function updateCartUI() {
     `;
     cartItemsContainer.appendChild(cartItem);
   });
-  const subtotal = cart.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
-  cartSubtotal.textContent = `L. ${subtotal.toLocaleString('es-HN')}`;
-  cartTotal.textContent = `L. ${subtotal.toLocaleString('es-HN')}`;
+
+  cartSubtotal.textContent = money(T.subtotal);
+  document.getElementById('cartShipping').textContent = T.shipping ? money(T.shipping) : (empty ? money(0) : 'L. 0 (gratis)');
+  const giftRow = document.getElementById('cartGiftRow');
+  giftRow.hidden = !T.giftOn;
+  document.getElementById('cartGiftAmount').textContent = money(T.giftCost);
+  cartTotal.textContent = money(T.total);
+
+  const giftCheck = document.getElementById('cartGiftCheck');
+  if (giftCheck) giftCheck.checked = T.giftOn;
+  const giftPrice = document.getElementById('cartGiftPrice');
+  if (giftPrice) giftPrice.textContent = `+ ${money(T.giftUnit)}`;
+  document.querySelectorAll('.cart-delivery__opt').forEach(btn => {
+    const on = btn.dataset.delivery === checkoutState.delivery;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', on);
+  });
+  cartCheckout.disabled = T.items.length === 0;
+  if (typeof window.refreshCheckout === 'function') window.refreshCheckout();
 }
 
 function openCart() {
@@ -384,23 +534,20 @@ function closeCart() {
 function clearCart() {
   if (confirm('¿Estás seguro de que deseas vaciar tu carrito?')) {
     cart = [];
-    localStorage.setItem('carland_cart', JSON.stringify(cart));
+    checkoutState.gift = false;
+    saveCart();
+    saveCheckoutState();
     updateCartUI();
   }
 }
 
 function checkoutCart() {
-  if (cart.length === 0) {
-    alert('Tu carrito está vacío');
+  if (computeTotals().items.length === 0) {
+    alert('Agrega al menos un producto a tu carrito');
     return;
   }
-  let message = '¡Hola! Me gustaría comprar los siguientes productos:\n\n';
-  cart.forEach(item => {
-    message += `• ${item.nombre} (${item.marca}) x${item.cantidad}\n   Precio: L. ${item.precio.toLocaleString('es-HN')}\n`;
-  });
-  const total = cart.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
-  message += `\n💰 Total: L. ${total.toLocaleString('es-HN')}\n\n¿Cuál es la disponibilidad y forma de pago?`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+  closeCart();
+  openCheckout();
 }
 
 function renderFilterButtons() {
@@ -478,7 +625,7 @@ function createProductCard(product, index) {
       <div class="product__imageInner">
         <img src="${product.imagen}" alt="${product.nombre}" loading="lazy">
       </div>
-      ${product.etiqueta ? `<span class="product__label">${product.etiqueta}</span>` : ''}
+      ${badgesHTML(product)}
     </div>
     <div class="product__content">
       <div class="product__name">${product.nombre}</div>
@@ -487,7 +634,7 @@ function createProductCard(product, index) {
         <span class="product__spec">${product.escala}</span>
         <span class="product__spec">${product.estado}</span>
       </div>
-      <div class="product__price">L. ${product.precio.toLocaleString('es-HN', { minimumFractionDigits: 0 })}</div>
+      ${priceHTML(product)}
       <div class="product__footer">
         <button class="product__addBtn" onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -516,6 +663,8 @@ function setupEventListeners() {
   cartOverlay.addEventListener('click', closeCart);
   cartCheckout.addEventListener('click', checkoutCart);
   cartClear.addEventListener('click', clearCart);
+  document.getElementById('cartGiftCheck').addEventListener('change', (e) => setGift(e.target.checked));
+  document.querySelectorAll('.cart-delivery__opt').forEach(btn => btn.addEventListener('click', () => setDelivery(btn.dataset.delivery)));
   searchInput.addEventListener('input', (e) => {
     currentSearch = e.target.value;
     filterAndRenderProducts();
@@ -716,4 +865,304 @@ if (Array.isArray(window.PRODUCTOS) && window.PRODUCTOS.length > 0) {
   }
 
   document.addEventListener('DOMContentLoaded', initNovedades);
+})();
+
+
+/* =========================================================
+   v6 — FINALIZAR COMPRA: formulario → recibo → WhatsApp
+   ========================================================= */
+(function () {
+  let modal, form, receiptBox, order = null;
+  const $ = (id) => document.getElementById(id);
+
+  function build() {
+    if ($('checkoutModal')) return;
+    modal = document.createElement('div');
+    modal.id = 'checkoutModal';
+    modal.className = 'checkout-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('aria-labelledby', 'checkoutTitle');
+    modal.innerHTML = `
+      <div class="checkout-modal__overlay" id="checkoutOverlay"></div>
+      <div class="checkout-modal__content">
+        <div class="checkout-modal__header">
+          <div>
+            <h2 id="checkoutTitle">Finalizar compra</h2>
+            <div class="checkout-steps"><span id="coStep1" class="active">1 · Tus datos</span><i></i><span id="coStep2">2 · Recibo</span></div>
+          </div>
+          <button type="button" class="checkout-modal__close" id="checkoutClose" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="checkout-modal__body" id="checkoutBody">
+          <form id="checkoutForm" novalidate>
+            <fieldset class="co-delivery">
+              <legend>¿CÓMO DESEAS RECIBIR TU PEDIDO?</legend>
+              <label class="co-opt">
+                <input type="radio" name="delivery" value="domicilio">
+                <span><strong>🚚 ENVÍO A DOMICILIO</strong><small>A toda Honduras · + ${money(SHIPPING_COST)}</small></span>
+              </label>
+              <label class="co-opt">
+                <input type="radio" name="delivery" value="tienda">
+                <span><strong>🏬 RECOGER EN TIENDA – CARLAND.1601, SANTA BÁRBARA</strong><small>Sin costo de envío</small></span>
+              </label>
+            </fieldset>
+
+            <div class="co-field">
+              <label for="coName">Nombre y apellido *</label>
+              <input id="coName" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej.: Juan Pérez">
+              <span class="co-error" data-for="nombre"></span>
+            </div>
+            <div class="co-field">
+              <label for="coPhone">Número de teléfono *</label>
+              <input id="coPhone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej.: 9999-9999">
+              <span class="co-error" data-for="telefono"></span>
+            </div>
+
+            <div id="coDomFields">
+              <div class="co-row">
+                <div class="co-field">
+                  <label for="coDept">Departamento *</label>
+                  <select id="coDept" name="departamento"><option value="">Selecciona…</option></select>
+                  <span class="co-error" data-for="departamento"></span>
+                </div>
+                <div class="co-field">
+                  <label for="coMuni">Ciudad o municipio *</label>
+                  <select id="coMuni" name="municipio" disabled><option value="">Primero elige el departamento</option></select>
+                  <span class="co-error" data-for="municipio"></span>
+                </div>
+              </div>
+              <div class="co-field">
+                <label for="coAddress">Dirección exacta y referencias *</label>
+                <textarea id="coAddress" name="direccion" rows="3" maxlength="300" placeholder="Barrio/colonia, calle, número de casa y referencias para encontrar la vivienda"></textarea>
+                <span class="co-error" data-for="direccion"></span>
+              </div>
+            </div>
+
+            <div class="co-mini"><span>Total a pagar</span><strong id="coMiniTotal"></strong></div>
+            <button type="submit" class="co-primary">VER MI RECIBO →</button>
+          </form>
+
+          <div id="checkoutReceipt" hidden></div>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    form = $('checkoutForm');
+    receiptBox = $('checkoutReceipt');
+
+    const dept = $('coDept');
+    Object.keys(window.HONDURAS || {}).forEach(d => {
+      const o = document.createElement('option'); o.value = d; o.textContent = d; dept.appendChild(o);
+    });
+    dept.addEventListener('change', fillMunicipios);
+
+    form.querySelectorAll('input[name="delivery"]').forEach(r => r.addEventListener('change', () => setDelivery(r.value)));
+    form.addEventListener('submit', onSubmit);
+    form.addEventListener('input', (e) => clearError(e.target.name));
+    form.addEventListener('change', (e) => clearError(e.target.name));
+
+    $('checkoutClose').addEventListener('click', closeCheckout);
+    $('checkoutOverlay').addEventListener('click', closeCheckout);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeCheckout(); });
+  }
+
+  function fillMunicipios() {
+    const muni = $('coMuni');
+    const list = (window.HONDURAS || {})[$('coDept').value] || [];
+    muni.innerHTML = '';                                   // al cambiar de departamento se limpia el municipio
+    const first = document.createElement('option');
+    first.value = ''; first.textContent = list.length ? 'Selecciona…' : 'Primero elige el departamento';
+    muni.appendChild(first);
+    list.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; muni.appendChild(o); });
+    muni.disabled = !list.length;
+    clearError('municipio');
+  }
+
+  function setError(name, msg) {
+    const el = form.querySelector(`.co-error[data-for="${name}"]`);
+    if (el) el.textContent = msg;
+    const input = form.elements[name];
+    if (input && input.classList) input.classList.add('invalid');
+  }
+  function clearError(name) {
+    if (!name) return;
+    const el = form.querySelector(`.co-error[data-for="${name}"]`);
+    if (el) el.textContent = '';
+    const input = form.elements[name];
+    if (input && input.classList) input.classList.remove('invalid');
+  }
+
+  function normalizePhone(v) {
+    let d = String(v || '').replace(/\D/g, '');
+    if (d.length === 11 && d.startsWith('504')) d = d.slice(3);
+    return /^[2389]\d{7}$/.test(d) ? d : null;
+  }
+
+  function validate() {
+    ['nombre', 'telefono', 'departamento', 'municipio', 'direccion'].forEach(clearError);
+    const mode = checkoutState.delivery;
+    const errors = {};
+    const nombre = form.elements.nombre.value.trim().replace(/\s+/g, ' ');
+    if (nombre.split(' ').filter(w => w.length >= 2).length < 2) errors.nombre = 'Escribe tu nombre y apellido.';
+    const tel = normalizePhone(form.elements.telefono.value);
+    if (!tel) errors.telefono = 'Escribe un teléfono válido de 8 dígitos (ej.: 9999-9999).';
+    const data = { nombre, telefono: tel ? `${tel.slice(0, 4)}-${tel.slice(4)}` : '', modo: mode };
+    if (mode === 'domicilio') {
+      const dep = form.elements.departamento.value, mun = form.elements.municipio.value;
+      const list = (window.HONDURAS || {})[dep] || [];
+      if (!dep) errors.departamento = 'Selecciona tu departamento.';
+      if (!mun || !list.includes(mun)) errors.municipio = 'Selecciona tu ciudad o municipio.';
+      const dir = form.elements.direccion.value.trim().replace(/\s+/g, ' ');
+      if (dir.length < 10) errors.direccion = 'Escribe la dirección exacta y referencias (mínimo 10 caracteres).';
+      Object.assign(data, { departamento: dep, municipio: mun, direccion: dir });
+    }
+    const names = Object.keys(errors);
+    names.forEach(n => setError(n, errors[n]));
+    if (names.length) { const f = form.elements[names[0]]; if (f && f.focus) f.focus(); return null; }
+    return data;
+  }
+
+  function dateNow() {
+    try { return new Date().toLocaleString('es-HN', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Tegucigalpa' }); }
+    catch (e) { return new Date().toLocaleString('es-HN'); }
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    const T = computeTotals();
+    if (!T.items.length) { alert('Agrega al menos un producto a tu carrito'); return; }
+    const data = validate();
+    if (!data) return;
+    order = { data, T, fecha: dateNow() };
+    renderReceipt();
+    showStep(2);
+  }
+
+  function showStep(n) {
+    form.hidden = n !== 1;
+    receiptBox.hidden = n !== 2;
+    $('coStep1').classList.toggle('active', n === 1);
+    $('coStep2').classList.toggle('active', n === 2);
+    $('checkoutBody').scrollTop = 0;
+  }
+
+  function renderReceipt() {
+    const { data, T, fecha } = order;
+    const dom = data.modo === 'domicilio';
+    const rows = T.items.map(i => `
+      <tr>
+        <td class="r-name">${escapeHTML(i.nombre)}<small>${i.cantidad} × ${money(i.precio)}</small></td>
+        <td class="r-amt">${money(i.precio * i.cantidad)}</td>
+      </tr>`).join('');
+    receiptBox.innerHTML = `
+      <div class="receipt">
+        <div class="receipt__head">
+          <strong>CARLAND.1601</strong>
+          <small>Miniaturas y vehículos de colección · Santa Bárbara, Honduras</small>
+          <span>🧾 Pedido: ${escapeHTML(fecha)}</span>
+        </div>
+        <table class="receipt__items"><tbody>${rows}</tbody></table>
+        <div class="receipt__totals">
+          <div><span>Subtotal de productos</span><span>${money(T.subtotal)}</span></div>
+          <div><span>Envío ${dom ? '(a domicilio)' : '(recoger en tienda)'}</span><span>${money(T.shipping)}</span></div>
+          ${T.giftOn ? `<div><span>🎁 Papel de regalo navideño</span><span>${money(T.giftCost)}</span></div>` : ''}
+          <div class="receipt__total"><span>TOTAL FINAL</span><span>${money(T.total)}</span></div>
+        </div>
+      </div>
+      <div class="receipt__client">
+        <h3>DATOS DEL CLIENTE PARA ${dom ? 'ENVÍO' : 'RECOGIDA'}</h3>
+        <dl>
+          <dt>Nombre completo</dt><dd>${escapeHTML(data.nombre)}</dd>
+          <dt>Teléfono</dt><dd>${escapeHTML(data.telefono)}</dd>
+          <dt>Modalidad de entrega</dt><dd>${dom ? 'Envío a domicilio' : 'Recoger en tienda – CARLAND.1601, Santa Bárbara'}</dd>
+          ${dom ? `<dt>Departamento</dt><dd>${escapeHTML(data.departamento)}</dd>
+          <dt>Ciudad o municipio</dt><dd>${escapeHTML(data.municipio)}</dd>
+          <dt>Dirección y referencias</dt><dd>${escapeHTML(data.direccion)}</dd>` : ''}
+        </dl>
+      </div>
+      <p class="co-note">Revisa tu información. Al confirmar se abrirá WhatsApp con tu pedido listo para enviar; te responderemos con los números de cuenta para tu pago por depósito o transferencia.</p>
+      <div class="co-actions">
+        <button type="button" class="co-secondary" id="coBack">← Editar datos</button>
+        <button type="button" class="co-primary co-wa" id="coConfirm">CONFIRMAR PEDIDO POR WHATSAPP</button>
+      </div>`;
+    $('coBack').addEventListener('click', () => showStep(1));
+    $('coConfirm').addEventListener('click', sendWhatsApp);
+  }
+
+  function buildMessage() {
+    const { data, T, fecha } = order;
+    const dom = data.modo === 'domicilio';
+    const L = [];
+    L.push('*NUEVO PEDIDO – CARLAND.1601*');
+    L.push(`Fecha: ${fecha}`);
+    L.push('');
+    L.push('Hola, deseo realizar esta compra. Por favor, bríndenme los números de cuenta para realizar mi pago mediante depósito o transferencia.');
+    L.push('');
+    L.push('*DETALLE DE MI COMPRA:*');
+    T.items.forEach((i, n) => L.push(`${n + 1}. ${i.nombre} — Cantidad: ${i.cantidad} × ${money(i.precio)} = ${money(i.precio * i.cantidad)}`));
+    L.push('');
+    L.push(`Subtotal de productos: ${money(T.subtotal)}`);
+    L.push(`Envío: ${money(T.shipping)}${dom ? '' : ' (recoger en tienda)'}`);
+    if (T.giftOn) L.push(`Papel de regalo navideño: ${money(T.giftCost)}`);
+    L.push(`*TOTAL FINAL: ${money(T.total)}*`);
+    L.push('');
+    L.push('*DATOS DEL CLIENTE:*');
+    L.push(`Nombre completo: ${data.nombre}`);
+    L.push(`Teléfono: ${data.telefono}`);
+    L.push(`Modalidad de entrega: ${dom ? 'Envío a domicilio' : 'Recoger en tienda – CARLAND.1601, Santa Bárbara'}`);
+    if (dom) {
+      L.push(`Departamento: ${data.departamento}`);
+      L.push(`Ciudad o municipio: ${data.municipio}`);
+      L.push(`Dirección exacta y referencias: ${data.direccion}`);
+    }
+    L.push('');
+    L.push('*SOLICITUD:*');
+    L.push('Quedo pendiente de los números de cuenta para realizar mi pago y confirmar mi pedido.');
+    L.push('');
+    L.push('¡Gracias por su atención!');
+    return L.join('\n');
+  }
+
+  function sendWhatsApp() {
+    if (!order) return;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`, '_blank');
+  }
+  window.__carlandBuildMessage = () => buildMessage();   // útil para pruebas
+
+  function openCheckout() {
+    build();
+    order = null;
+    form.reset();
+    form.querySelectorAll('.co-error').forEach(el => (el.textContent = ''));
+    form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    $('coDept').value = '';
+    fillMunicipios();
+    refreshCheckout();
+    showStep(1);
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openCart();                                           // vuelve al carrito
+  }
+
+  function refreshCheckout() {
+    if (!modal) return;
+    const T = computeTotals();
+    form.querySelectorAll('input[name="delivery"]').forEach(r => { r.checked = r.value === checkoutState.delivery; r.closest('.co-opt').classList.toggle('active', r.checked); });
+    $('coDomFields').hidden = checkoutState.delivery !== 'domicilio';
+    $('coMiniTotal').textContent = money(T.total);
+  }
+
+  window.openCheckout = openCheckout;
+  window.closeCheckout = closeCheckout;
+  window.refreshCheckout = refreshCheckout;
+  document.addEventListener('DOMContentLoaded', build);
 })();
