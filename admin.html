@@ -1,367 +1,395 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- ===== SEO ===== -->
-  <title>Carland 1601 | La tienda #1 de vehículos de colección en Honduras</title>
-  <meta name="description" content="Carland 1601: la tienda #1 de vehículos de colección en Honduras. Autos, motocicletas, rastras, control remoto, novedades y ofertas. Envíos a todo Honduras.">
-  <meta name="keywords" content="miniaturas honduras, carros a escala, coleccionismo, diecast honduras, carland 1601, hot wheels honduras, camiones a escala">
-  <meta name="author" content="Carland 1601">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Carland 1601 | La tienda #1 de vehículos de colección en Honduras">
-  <meta property="og:description" content="Explora nuestro catálogo de vehículos a escala. Compra fácil y directa por WhatsApp.">
-  <meta property="og:image" content="assets/banner.jpg">
-  <meta property="og:type" content="website">
-
-  <link rel="icon" href="assets/logo.png" type="image/png">
-
-  <!-- Tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Carland 1601</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<style>
+  :root{--bg:#121013;--surface:#1b181c;--surface2:#252126;--line:#342e35;--text:#f1eaeb;--muted:#a99fa3;--red:#c9575f;--soft:#e07a80;--ok:#3f8f63;--bad:#ff6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  button{font:inherit;cursor:pointer;border:none;color:inherit}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(18,16,19,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  header h1{margin:0;font-size:18px}
+  header h1 em{font-style:normal;color:var(--soft)}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  .btn{padding:10px 14px;border-radius:10px;font-weight:700;background:var(--surface2);border:1px solid var(--line)}
+  .btn:hover{border-color:var(--soft)}
+  .btn.primary{background:linear-gradient(135deg,#b9515a,#d0666d);border-color:transparent;color:#fff}
+  .btn.danger{color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 10px;font-size:16px}
+  .panel p{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+  .field label{font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+  input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);font:inherit;font-size:16px}
+  input:focus,select:focus{outline:none;border-color:var(--soft)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar input{flex:1;min-width:180px}
+  .count{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .item img{width:68px;height:68px;object-fit:contain;background:#ece7e8;border-radius:8px;flex-shrink:0}
+  .item .info{flex:1;min-width:0}
+  .item .name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .item .price{font-family:ui-monospace,Menlo,monospace;color:var(--soft);font-weight:700;margin-top:2px}
+  .tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);margin-left:4px;text-transform:uppercase}
+  .tag.out{color:var(--bad)}
+  .item .actions{display:flex;flex-direction:column;gap:6px}
+  .item .actions .btn{padding:7px 12px;font-size:13px}
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:16px;background:rgba(8,6,9,.8);overflow-y:auto}
+  .modal.open{display:flex}
+  .modal .box{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:auto}
+  .modal h2{margin:0 0 14px}
+  .preview{width:100%;height:200px;object-fit:contain;background:#ece7e8;border-radius:10px;margin-bottom:10px}
+  .row-btns{display:flex;gap:10px;margin-top:6px}
+  .row-btns .btn{flex:1}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;padding:12px 18px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);max-width:92vw;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast.ok{border-color:var(--ok)} .toast.err{border-color:var(--bad)}
+  .status{font-size:13px;margin-top:8px}
+  .hint{font-size:12px;color:var(--muted)}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}.item img{width:56px;height:56px}}
+</style>
 </head>
 <body>
-<div class="topbar">
-  <div class="topbar__track">
-    <span>🏆 <strong>CARLAND 1601</strong> — LA TIENDA #1 DE VEHÍCULOS DE COLECCIÓN EN HONDURAS</span>
-    <span>🚚 Envíos a toda Honduras</span>
-    <span>⭐ Beneficios exclusivos para clientes frecuentes</span>
-    <span>📦 Mayoreo desde 3 unidades del mismo modelo</span>
+<header>
+  <h1>CARLAND <em>1601</em> · Admin</h1>
+  <div style="display:flex;gap:8px">
+    <button class="btn" id="btnSettings">⚙ Conexión</button>
+    <a class="btn" href="./index.html" style="text-decoration:none;color:inherit">Ver tienda</a>
   </div>
+</header>
+
+<div class="wrap">
+  <section class="panel" id="settings" hidden>
+    <h2>Conexión con GitHub</h2>
+    <p>Los datos se guardan solo en este navegador. El token necesita permiso de escritura de <b>Contents</b> sobre el repositorio de la tienda.</p>
+    <div class="grid2">
+      <div class="field"><label for="cfgOwner">Usuario u organización</label><input id="cfgOwner" autocomplete="off" placeholder="tu-usuario"></div>
+      <div class="field"><label for="cfgRepo">Repositorio</label><input id="cfgRepo" autocomplete="off" placeholder="nombre-del-repo"></div>
+      <div class="field"><label for="cfgBranch">Rama</label><input id="cfgBranch" autocomplete="off" placeholder="main"></div>
+      <div class="field"><label for="cfgToken">Token de GitHub</label><input id="cfgToken" type="password" autocomplete="off" placeholder="github_pat_… / ghp_…"></div>
+    </div>
+    <div class="row-btns" style="max-width:420px">
+      <button class="btn primary" id="btnSaveCfg">Guardar y conectar</button>
+      <button class="btn" id="btnForget">Olvidar token</button>
+    </div>
+    <div class="status" id="cfgStatus"></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Buscar producto, marca o categoría…">
+    <button class="btn" id="btnReload">↻ Recargar</button>
+    <button class="btn primary" id="btnNew">+ Nuevo producto</button>
+  </div>
+  <p class="count" id="count">Conectando…</p>
+  <div class="list" id="list"></div>
 </div>
 
-  <!-- ============ NAVBAR FIJA CON CARRITO ============ -->
-  <header class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="#top" class="navbar__brand">
-        <img src="assets/logo.png" alt="Logo Carland 1601" class="navbar__logo" width="42" height="42">
-        <div class="navbar__brandtext">
-          <span class="navbar__title">CARLAND <em>1601</em></span>
-          <span class="navbar__subtitle">Miniaturas y vehículos de colección</span>
-        </div>
-      </a>
-
-      <nav class="navbar__info">
-        <a class="navbar__navlink" href="#colecciones">Colecciones</a>
-        <a class="navbar__navlink" href="#catalogo">Catálogo</a>
-        <a class="navbar__navlink" href="#ofertas">Ofertas</a>
-        <a class="navbar__navlink" href="#beneficios">Beneficios</a>
-        <a class="navbar__navlink" href="#mayoreo">Mayoreo</a>
-        <span class="navbar__pill">🚚 Envíos a toda Honduras</span>
-      </nav>
-
-      <div class="navbar__actions">
-        <button class="navbar__cart" id="cartToggle" aria-label="Abrir carrito de compras">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span class="navbar__cartBadge" id="cartBadge">0</span>
-        </button>
-        
-        <a href="#" class="navbar__whatsapp" id="navWhatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-          <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.02 2.6C8.6 2.6 2.6 8.6 2.6 16c0 2.5.68 4.85 1.86 6.87L2.7 29.4l6.7-1.75A13.35 13.35 0 0 0 16.02 29.4c7.42 0 13.42-6 13.42-13.4S23.44 2.6 16.02 2.6zm0 24.4c-2.2 0-4.24-.6-6-1.65l-.43-.25-4 1.05 1.07-3.9-.28-.4a10.9 10.9 0 0 1-1.7-5.8c0-6.04 4.9-10.94 10.94-10.94 6.03 0 10.93 4.9 10.93 10.94 0 6.03-4.9 10.95-10.93 10.95zm6-8.18c-.33-.16-1.94-.96-2.24-1.07-.3-.11-.52-.16-.74.17-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.4-.52-2.66-1.65-.98-.87-1.65-1.95-1.84-2.28-.19-.32-.02-.5.14-.66.15-.15.33-.38.5-.58.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.58-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56-.19-.01-.41-.01-.63-.01-.22 0-.58.08-.88.41-.3.32-1.15 1.13-1.15 2.75s1.18 3.19 1.34 3.41c.16.22 2.32 3.55 5.63 4.98.79.34 1.4.54 1.88.7.79.25 1.5.21 2.07.13.63-.1 1.94-.79 2.21-1.55.27-.76.27-1.42.19-1.55-.08-.14-.3-.22-.63-.38z"/></svg>
-          <span>Escríbenos</span>
-        </a>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2 id="mTitle">Nuevo producto</h2>
+    <form id="form" novalidate>
+      <img id="preview" class="preview" alt="" hidden>
+      <div class="field">
+        <label for="fFile">Fotografía</label>
+        <input id="fFile" type="file" accept="image/*">
+        <span class="hint" id="fileHint">Se sube a assets/productos/ en tu repositorio.</span>
       </div>
-
-      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú de información">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-
-    <div class="navbar__infoMobile" id="navInfoMobile">
-      <span>🚚 Envíos a toda Honduras</span>
-      <span>💳 Pago previo depósito o transferencia bancaria</span>
-      <span>📍 Santa Bárbara, Honduras</span>
-    </div>
-  </header>
-
-  <!-- ============ MODAL DEL CARRITO ============ -->
-  <div class="cart-modal" id="cartModal" aria-labelledby="cartTitle" role="dialog" aria-hidden="true">
-    <div class="cart-modal__overlay" id="cartOverlay"></div>
-    <div class="cart-modal__content">
-      <div class="cart-modal__header">
-        <h2 id="cartTitle">Mi Carrito</h2>
-        <button class="cart-modal__close" id="cartClose" aria-label="Cerrar carrito">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+      <div class="field"><label for="fNombre">Nombre *</label><input id="fNombre" maxlength="120"></div>
+      <div class="grid2">
+        <div class="field"><label for="fMarca">Marca</label><input id="fMarca" maxlength="60" value="generic"></div>
+        <div class="field"><label for="fCategoria">Categoría</label><input id="fCategoria" list="cats" maxlength="40"><datalist id="cats"></datalist></div>
+        <div class="field"><label for="fEscala">Escala</label><input id="fEscala" maxlength="30" placeholder="1:24"></div>
+        <div class="field"><label for="fEstado">Estado</label><select id="fEstado"><option>Disponible</option><option>Agotado</option></select></div>
+        <div class="field"><label for="fPrecio">Precio (L.) *</label><input id="fPrecio" type="number" inputmode="numeric" min="0" step="1"></div>
+        <div class="field"><label for="fAnterior">Precio anterior (opcional)</label><input id="fAnterior" type="number" inputmode="numeric" min="0" step="1" placeholder="Solo si hubo rebaja real"></div>
       </div>
-      
-      <div class="cart-modal__body">
-        <div class="cart-items" id="cartItems">
-          <!-- Los items se generan con JavaScript -->
-        </div>
-        <div class="cart-empty" id="cartEmpty" hidden>
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <p>Tu carrito está vacío</p>
-          <p class="cart-empty__hint">Explora nuestro catálogo y agrega productos que te gusten</p>
-        </div>
+      <div class="field"><label for="fEtiqueta">Etiqueta</label>
+        <select id="fEtiqueta">
+          <option value="">Sin etiqueta</option>
+          <option>Nuevo</option><option>Novedades</option><option>Ofertas</option>
+          <option>Más vendido</option><option>Precio especial</option>
+        </select>
       </div>
-
-      <div class="cart-modal__footer">
-        <div class="cart-options" id="cartOptions">
-          <label class="cart-gift" id="cartGiftLabel">
-            <input type="checkbox" id="cartGiftCheck">
-            <span class="cart-gift__text">
-              <strong>🎁 ¿DESEAS AGREGAR PAPEL DE REGALO NAVIDEÑO?</strong>
-              <small id="cartGiftPrice">+ L. 35</small>
-            </span>
-          </label>
-          <div class="cart-delivery" role="radiogroup" aria-label="¿Cómo deseas recibir tu pedido?">
-            <button type="button" class="cart-delivery__opt" data-delivery="domicilio" role="radio">🚚 Envío a domicilio<small>+ L. 100</small></button>
-            <button type="button" class="cart-delivery__opt" data-delivery="tienda" role="radio">🏬 Recoger en tienda<small>Sin costo</small></button>
-          </div>
-        </div>
-
-        <div class="cart-summary">
-          <div class="cart-summary__row">
-            <span>Subtotal:</span>
-            <span id="cartSubtotal">L. 0.00</span>
-          </div>
-          <div class="cart-summary__row">
-            <span>Envío:</span>
-            <span id="cartShipping">L. 0</span>
-          </div>
-          <div class="cart-summary__row" id="cartGiftRow" hidden>
-            <span>🎁 Papel de regalo navideño:</span>
-            <span id="cartGiftAmount">L. 0</span>
-          </div>
-          <div class="cart-summary__row cart-summary__row--total">
-            <span>TOTAL A PAGAR:</span>
-            <span id="cartTotal">L. 0.00</span>
-          </div>
-        </div>
-
-        <button class="cart-checkout-btn" id="cartCheckout">
-          FINALIZAR COMPRA
-        </button>
-        <button class="cart-clear-btn" id="cartClear">
-          Vaciar carrito
-        </button>
+      <div class="status" id="formStatus"></div>
+      <div class="row-btns">
+        <button type="button" class="btn" id="btnCancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="btnSave">Guardar producto</button>
       </div>
-    </div>
+    </form>
   </div>
+</div>
+<div class="toast" id="toast"></div>
 
-  <a id="top"></a>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LS = 'carland_admin_cfg';
+  const FILE = 'productos.js';
+  const IMG_DIR = 'assets/productos/';
+  const HEADER = '// CATÁLOGO CARLAND 1601 — lista de productos\n// Editado con admin.html\n';
 
-  <!-- ============ CARRUSEL PRINCIPAL ============ -->
-  <section class="hero" id="heroCarousel" aria-roledescription="carrusel" aria-label="Destacados Carland 1601">
-    <div class="hero__track" id="heroTrack">
-      <!-- Los slides se generan dinámicamente en script.js (ver HERO_SLIDES) -->
-    </div>
+  let cfg = loadCfg();
+  let products = [];
+  let editing = null;      // producto original que se edita (null = nuevo)
+  let pendingImage = null; // { base64, name }
 
-    <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Anterior">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
-    <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Siguiente">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
+  /* ---------- utilidades ---------- */
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(msg,type){const t=$('toast');t.textContent=msg;t.className='toast '+(type||'');t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',type==='err'?6000:2800);}
+  function loadCfg(){
+    let c={};try{c=JSON.parse(localStorage.getItem(LS))||{};}catch(e){}
+    // Si está en GitHub Pages (usuario.github.io/repo/) rellena usuario y repositorio
+    if(!c.owner && /\.github\.io$/.test(location.hostname)){
+      c.owner=location.hostname.split('.')[0];
+      const seg=location.pathname.split('/').filter(Boolean)[0];
+      if(seg && !/\.html$/.test(seg)) c.repo=seg;
+    }
+    c.branch=c.branch||'main';
+    return c;
+  }
+  function saveCfg(){try{localStorage.setItem(LS,JSON.stringify(cfg));}catch(e){}}
+  function isoHonduras(){ // fecha y hora real de Honduras (UTC-6) en ISO 8601
+    return new Date(Date.now()-6*3600*1000).toISOString().slice(0,19)+'-06:00';
+  }
+  function utf8ToB64(str){
+    const bytes=new TextEncoder().encode(str);let bin='';
+    for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64){
+    const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function slug(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'producto';}
 
-    <div class="hero__dots" id="heroDots"></div>
-  </section>
+  /* ---------- GitHub API ---------- */
+  function api(path,opts){
+    if(!cfg.token||!cfg.owner||!cfg.repo) return Promise.reject(new Error('Falta configurar la conexión (⚙ Conexión).'));
+    const url=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    return fetch(url+(opts&&opts.method==='PUT'?'':`?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`),Object.assign({
+      headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+    },opts||{},{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},(opts&&opts.headers)||{})}))
+    .then(async r=>{
+      if(r.ok) return r.json();
+      let m='';try{m=(await r.json()).message}catch(e){}
+      const err=new Error(r.status===401?'Token inválido o vencido.':r.status===403||r.status===404?'Sin acceso al repositorio o archivo. Revisa usuario, repo, rama y permisos del token. ('+(m||r.status)+')':(m||('Error '+r.status)));
+      err.status=r.status;throw err;
+    });
+  }
+  async function fetchProductsFile(){
+    const j=await api(FILE);
+    const text=b64ToUtf8(j.content);
+    const a=text.indexOf('['), b=text.lastIndexOf(']');
+    if(a<0||b<0) throw new Error('No se pudo leer productos.js');
+    const list=JSON.parse(text.slice(a,b+1));
+    if(!Array.isArray(list)) throw new Error('productos.js no tiene el formato esperado.');
+    return {list,sha:j.sha};
+  }
+  function serialize(list){return HEADER+'window.PRODUCTOS = '+JSON.stringify(list,null,2)+';\n';}
 
-  <!-- ============ COLECCIONES (se mantiene arriba) ============ -->
-  <section class="section section--dark reveal" id="colecciones">
-    <div class="section__head">
-      <span class="section__eyebrow">EXPLORA CARLAND</span>
-      <h2>Encuentra tu próxima pieza</h2>
-      <p>Desde una miniatura para empezar tu colección hasta piezas que se convierten en protagonistas.</p>
-    </div>
-    <div class="collectionGrid">
-      <button class="collectionCard collectionCard--autos" data-category-jump="Autos"><span>🚗</span><strong>Autos</strong><small>Escalas, clásicos y deportivos</small></button>
-      <button class="collectionCard collectionCard--rc" data-category-jump="Control Remoto"><span>🎮</span><strong>Control remoto</strong><small>Diversión y vehículos RC</small></button>
-      <button class="collectionCard collectionCard--motos" data-category-jump="Motocicletas"><span>🏍️</span><strong>Motocicletas</strong><small>Modelos de colección y competición</small></button>
-      <button class="collectionCard collectionCard--rastras" data-category-jump="Rastras"><span>🚛</span><strong>Rastras</strong><small>Cabezales y unidades especiales</small></button>
-      <button class="collectionCard collectionCard--new" data-category-jump="Novedades"><span>⚡</span><strong>Novedades</strong><small>Lo último que llegó a Carland</small></button>
-      <button class="collectionCard collectionCard--offer" data-category-jump="Ofertas"><span>💥</span><strong>Ofertas</strong><small>Precios especiales por tiempo limitado</small></button>
-    </div>
-  </section>
+  // Aplica un cambio sobre la versión MÁS reciente del archivo (evita pisar cambios) y la publica
+  async function commitChange(fn,message){
+    for(let attempt=0;attempt<3;attempt++){
+      const {list,sha}=await fetchProductsFile();
+      const next=fn(list);
+      try{
+        await api(FILE,{method:'PUT',body:JSON.stringify({message,content:utf8ToB64(serialize(next)),sha,branch:cfg.branch})});
+        return next;
+      }catch(e){ if(e.status===409||e.status===422){continue;} throw e; }
+    }
+    throw new Error('No se pudo guardar: el archivo cambió varias veces. Intenta de nuevo.');
+  }
+  function sameProduct(a,b){return a&&b&&a.imagen===b.imagen&&a.nombre===b.nombre;}
 
-  <!-- ============ AUTORIDAD DE MARCA ============ -->
-  <section class="brandStatement reveal">
-    <div class="brandStatement__inner">
-      <div class="brandStatement__eyebrow">CARLAND 1601 · HONDURAS</div>
-      <h2>NO BUSCAMOS COMPETENCIA.<br><span>NOSOTROS MARCAMOS EL ESTÁNDAR.</span></h2>
-      <p>Somos especialistas en vehículos de colección, miniaturas y piezas para verdaderos coleccionistas. Seleccionamos modelos que destacan por diseño, detalle y presencia.</p>
-      <div class="brandStatement__stats">
-        <div><strong data-count="100">100%</strong><span>Pasión por el coleccionismo</span></div>
-        <div><strong>🇭🇳</strong><span>Envíos a todo Honduras</span></div>
-        <div><strong>🏆 #1</strong><span>Experiencia Carland</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SEGUNDO CARRUSEL: NOVEDADES ============ -->
-  <section class="novedades reveal" id="novedades" aria-roledescription="carrusel" aria-label="Novedades de Carland 1601">
-    <div class="novedades__head">
-      <span class="section__eyebrow">RECIÉN LLEGADOS</span>
-      <h2>NOVEDADES DE CARLAND.1601</h2>
-    </div>
-    <div class="novedades__wrap">
-      <button class="novedades__arrow novedades__arrow--prev" id="novPrev" aria-label="Anterior">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="novedades__track" id="novTrack" tabindex="0">
-        <!-- Se genera en script.js a partir de los productos reales -->
-      </div>
-      <button class="novedades__arrow novedades__arrow--next" id="novNext" aria-label="Siguiente">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ============ BUSCADOR + FILTROS (justo antes del catálogo) ============ -->
-  <section class="catalogIntro reveal">
-    <div><span class="section__eyebrow">CATÁLOGO DIGITAL</span><h2>Todo Carland 1601, en un solo lugar</h2><p>Busca por nombre, marca, categoría o escala.</p></div>
-    <div class="catalogIntro__trust">✓ Disponibilidad visible<br>✓ Compra directa por WhatsApp</div>
-  </section>
-
-  <section class="controls" id="catalogo">
-    <div class="controls__search">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Buscar por nombre, marca, categoría o escala..." aria-label="Buscar productos">
-    </div>
-
-    <div class="controls__filters" id="categoryFilters">
-      <!-- Los botones de categoría se generan dinámicamente en script.js -->
-    </div>
-  </section>
-
-  <!-- ============ GRID DE PRODUCTOS (primero, como pediste) ============ -->
-  <main>
-    <section class="products" id="productsGrid" aria-live="polite">
-      <!-- Las tarjetas de producto se insertan aquí vía JavaScript, desde productos.json -->
-    </section>
-
-    <p class="products__empty" id="emptyMessage" hidden>
-      No encontramos productos con esa búsqueda. Prueba con otro nombre, marca o categoría.
-    </p>
-  </main>
-
-  <!-- ============ OFERTAS ============ -->
-  <section class="section section--light reveal" id="ofertas">
-    <div class="section__head section__head--row">
-      <div><span class="section__eyebrow">OPORTUNIDADES CARLAND</span><h2>Ofertas especiales</h2><p>Modelos seleccionados con precio especial. Si te gusta, no lo dejes para después.</p></div>
-      <button class="sectionLink" data-category-jump="Ofertas">Ver todas las ofertas →</button>
-    </div>
-    <div class="offerStrip">
-      <div class="offerCard"><span>💥</span><div><strong>Ofertas activas</strong><p>Encuentra modelos marcados como <b>Oferta</b> dentro del catálogo.</p></div></div>
-      <div class="offerCard"><span>⚡</span><div><strong>Nuevos ingresos</strong><p>Las piezas nuevas llegan primero a nuestro catálogo digital.</p></div></div>
-      <div class="offerCard"><span>🔥</span><div><strong>Alta demanda</strong><p>Algunas piezas se agotan rápido. Consulta disponibilidad antes de pagar.</p></div></div>
-    </div>
-    <div class="previewGrid" id="ofertasPreview" aria-live="polite">
-      <!-- Productos reales marcados con etiqueta "Oferta" — generado en script.js -->
-    </div>
-  </section>
-
-  <!-- ============ MAYOREO (publicidad de mayoristas, al centro) ============ -->
-  <section class="wholesale reveal" id="mayoreo">
-    <div class="wholesale__visual"><span>📦</span><i>×3</i><b>MAYOREO</b></div>
-    <div class="wholesale__content">
-      <span class="section__eyebrow">PARA COLECCIONISTAS Y REVENDEDORES</span>
-      <h2>¿Compras varias unidades?</h2>
-      <p>Desde <strong>3 productos del mismo modelo</strong>, activa nuestro beneficio para clientes mayoristas. Ideal para revendedores, negocios, coleccionistas y compras por volumen.</p>
-      <button class="btn btn--red" id="mayoreoBtn">Solicitar cotización</button>
-    </div>
-  </section>
-
-  <!-- ============ BENEFICIOS ============ -->
-  <section class="section section--dark reveal" id="beneficios">
-    <div class="section__head">
-      <span class="section__eyebrow">POR QUÉ CARLAND</span>
-      <h2>Beneficios de ser cliente Carland</h2>
-    </div>
-    <div class="perksGrid">
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">🏆</div>
-        <strong>Catálogo Curado</strong>
-        <p>Solo los mejores modelos de escala, filtrados para verdaderos coleccionistas.</p>
-      </div>
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">🚚</div>
-        <strong>Envíos Verificados</strong>
-        <p>Entregas en toda Honduras. Fotos de empaque y tracking en cada compra.</p>
-      </div>
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">💳</div>
-        <strong>Formas de pago flexibles</strong>
-        <p>Depósito bancario o transferencia. Sin intermediarios que suban el precio.</p>
-      </div>
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">⭐</div>
-        <strong>Clientes VIP</strong>
-        <p>Acceso primero a novedades, descuentos por volumen y beneficios exclusivos.</p>
-      </div>
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">📞</div>
-        <strong>Soporte directo</strong>
-        <p>Contacta por WhatsApp, resuelve dudas o solicita fotos adicionales al instante.</p>
-      </div>
-      <div class="perkCard reveal">
-        <div class="perkCard__icon">🎁</div>
-        <strong>Sorpresas & Mystery Box</strong>
-        <p>Compras especiales, sorteos exclusivos y ediciones limitadas solo para clientes.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA FINAL ============ -->
-  <section class="cta-final reveal">
-    <h2>¿Listo para empezar tu colección?</h2>
-    <p>Explora el catálogo, agrega productos a tu carrito y contacta por WhatsApp. Simple y directo.</p>
-    <a href="#catalogo" class="btn btn--red">Ir al catálogo</a>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__col">
-        <div class="footer__brand">
-          <img src="assets/logo.png" alt="Logo Carland 1601" width="36" height="36">
-          <div>
-            <strong>CARLAND 1601</strong>
-            <small>Miniaturas y vehículos de colección</small>
-          </div>
+  /* ---------- lista ---------- */
+  function render(){
+    const q=$('q').value.trim().toLowerCase();
+    const rows=products.map((p,i)=>({p,i})).filter(({p})=>!q||[p.nombre,p.marca,p.categoria,p.escala,p.etiqueta].join(' ').toLowerCase().includes(q));
+    $('count').textContent=`${rows.length} de ${products.length} productos`;
+    $('list').innerHTML=rows.map(({p,i})=>`
+      <div class="item">
+        <img src="${esc(p.imagen)}" alt="" loading="lazy" onerror="this.style.opacity=.3">
+        <div class="info">
+          <div class="name">${esc(p.nombre)}</div>
+          <div class="meta">${esc(p.marca)} · ${esc(p.categoria)} · ${esc(p.escala)}${p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:''}${p.estado==='Agotado'?'<span class="tag out">Agotado</span>':''}</div>
+          <div class="price">L. ${Number(p.precio).toLocaleString('es-HN')}${p.precioAnterior?` <s style="color:var(--muted);font-weight:500">L. ${Number(p.precioAnterior).toLocaleString('es-HN')}</s>`:''}</div>
         </div>
-        <p class="footer__desc">La tienda #1 especializada en vehículos de colección, miniaturas y piezas de escala en Honduras.</p>
-      </div>
+        <div class="actions">
+          <button class="btn" data-edit="${i}">Editar</button>
+          <button class="btn danger" data-del="${i}">Eliminar</button>
+        </div>
+      </div>`).join('');
+    const cats=[...new Set(products.map(p=>p.categoria).filter(Boolean))].sort();
+    $('cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  }
 
-      <div class="footer__col">
-        <strong>Enlaces</strong>
-        <a href="#colecciones">Colecciones</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#ofertas">Ofertas</a>
-        <a href="#mayoreo">Mayoreo</a>
-        <a href="#beneficios">Beneficios</a>
-      </div>
+  async function load(){
+    $('count').textContent='Cargando catálogo desde GitHub…';
+    try{
+      const r=await fetchProductsFile();
+      products=r.list; render();
+    }catch(e){
+      products=[];render();
+      $('count').textContent='No se pudo cargar el catálogo.';
+      toast(e.message,'err');
+      $('settings').hidden=false;
+      $('cfgStatus').textContent='⚠ '+e.message;
+    }
+  }
 
-      <div class="footer__col">
-        <strong>Contacto</strong>
-        <p>📍 Santa Bárbara, Honduras</p>
-        <p>💬 Escríbenos por WhatsApp desde el navbar o pie de página</p>
-        <p>📧 catalogo@carland1601.hn</p>
-      </div>
+  /* ---------- formulario ---------- */
+  function fillEtiqueta(val){
+    const sel=$('fEtiqueta');
+    [...sel.options].forEach(o=>{if(o.dataset.extra)o.remove();});
+    if(val && ![...sel.options].some(o=>o.value===val||o.text===val)){
+      const o=document.createElement('option');o.textContent=val;o.dataset.extra='1';sel.appendChild(o);
+    }
+    sel.value=val||'';
+  }
+  function openForm(p){
+    editing=p||null;pendingImage=null;
+    $('mTitle').textContent=p?'Editar producto':'Nuevo producto';
+    $('fFile').value='';$('formStatus').textContent='';
+    $('fNombre').value=p?p.nombre:'';
+    $('fMarca').value=p?p.marca:'generic';
+    $('fCategoria').value=p?p.categoria:'Autos';
+    $('fEscala').value=p?p.escala:'';
+    $('fEstado').value=p?p.estado:'Disponible';
+    $('fPrecio').value=p?p.precio:'';
+    $('fAnterior').value=p&&p.precioAnterior?p.precioAnterior:'';
+    fillEtiqueta(p?p.etiqueta:'Nuevo');
+    const pv=$('preview');
+    if(p&&p.imagen){pv.src=p.imagen;pv.hidden=false;}else{pv.removeAttribute('src');pv.hidden=true;}
+    $('fileHint').textContent=p?'Deja vacío para conservar la foto actual.':'Se sube a assets/productos/ en tu repositorio.';
+    $('modal').classList.add('open');
+    setTimeout(()=>$('fNombre').focus(),50);
+  }
+  function closeForm(){$('modal').classList.remove('open');}
 
-      <div class="footer__col">
-        <strong>Envíos</strong>
-        <p>🚚 Cobertura a toda Honduras</p>
-        <p>📦 Empaque profesional</p>
-        <p>✅ Tracking incluido</p>
-      </div>
-    </div>
+  // Reduce la foto (máx. 1200 px) y la convierte a JPG para que la tienda cargue rápido
+  function processImage(file){
+    return new Promise((res,rej)=>{
+      const img=new Image(),url=URL.createObjectURL(file);
+      img.onload=()=>{
+        const max=1200,s=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        res({base64:c.toDataURL('image/jpeg',0.85).split(',')[1],dataUrl:c.toDataURL('image/jpeg',0.85)});
+      };
+      img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('No se pudo leer la imagen.'));};
+      img.src=url;
+    });
+  }
 
-    <div class="footer__bottom">
-      <p>&copy; 2024 CARLAND 1601. Todos los derechos reservados. | Honduras 🇭🇳</p>
-    </div>
-  </footer>
+  async function onSave(e){
+    e.preventDefault();
+    const st=$('formStatus');st.textContent='';
+    const nombre=$('fNombre').value.trim().replace(/\s+/g,' ');
+    const precio=Number($('fPrecio').value);
+    const anterior=$('fAnterior').value===''?null:Number($('fAnterior').value);
+    if(!nombre){st.textContent='⚠ Escribe el nombre.';return;}
+    if(!(precio>=0)||$('fPrecio').value===''){st.textContent='⚠ Escribe un precio válido.';return;}
+    if(anterior!==null&&!(anterior>precio)){st.textContent='⚠ El precio anterior debe ser mayor al precio actual (o déjalo vacío).';return;}
+    if(!editing&&!pendingImage){st.textContent='⚠ Selecciona una fotografía.';return;}
 
+    $('btnSave').disabled=true;
+    try{
+      let imagen=editing?editing.imagen:'';
+      if(pendingImage){
+        st.textContent='Subiendo fotografía…';
+        const fname=`${slug(nombre)}-${Date.now().toString(36)}.jpg`;
+        await api(IMG_DIR+fname,{method:'PUT',body:JSON.stringify({message:'Admin: foto '+fname,content:pendingImage.base64,branch:cfg.branch})});
+        imagen=IMG_DIR+fname;
+      }
+      const data={
+        nombre,
+        marca:$('fMarca').value.trim()||'generic',
+        categoria:$('fCategoria').value.trim()||'Autos',
+        escala:$('fEscala').value.trim(),
+        precio:Math.round(precio),
+        estado:$('fEstado').value,
+        etiqueta:$('fEtiqueta').value,
+        imagen
+      };
+      const orig=editing;
+      st.textContent='Publicando en GitHub…';
+      products=await commitChange(list=>{
+        if(orig){
+          const i=list.findIndex(p=>sameProduct(p,orig));
+          if(i<0) throw new Error('Ese producto ya no existe en el catálogo (¿lo borraron?). Recarga la lista.');
+          const merged=Object.assign({},list[i],data);          // conserva dateAdded y cualquier otro dato
+          if(anterior===null) delete merged.precioAnterior; else merged.precioAnterior=Math.round(anterior);
+          list[i]=merged;
+        }else{
+          const np=Object.assign({},data);
+          if(anterior!==null) np.precioAnterior=Math.round(anterior);
+          np.dateAdded=isoHonduras();                            // fecha y hora reales de ingreso
+          list.unshift(np);                                      // los nuevos van arriba
+        }
+        return list;
+      },(orig?'Admin: editar ':'Admin: agregar ')+nombre);
+      render();closeForm();
+      toast(orig?'Producto actualizado ✔ (puede tardar ~1 min en verse en la tienda)':'Producto agregado ✔ (puede tardar ~1 min en verse en la tienda)','ok');
+    }catch(err){
+      st.textContent='⚠ '+err.message;
+    }finally{$('btnSave').disabled=false;}
+  }
 
-  <script src="./productos.js"></script>
-  <script src="./honduras.js"></script>
-  <script src="./script.js"></script>
+  async function onDelete(i){
+    const p=products[i];if(!p)return;
+    if(!confirm(`¿Eliminar "${p.nombre}" del catálogo?\n\nLa fotografía se conserva en el repositorio.`))return;
+    try{
+      products=await commitChange(list=>{
+        const k=list.findIndex(x=>sameProduct(x,p));
+        if(k>=0) list.splice(k,1);
+        return list;
+      },'Admin: eliminar '+p.nombre);
+      render();toast('Producto eliminado ✔','ok');
+    }catch(err){toast(err.message,'err');}
+  }
+
+  /* ---------- eventos ---------- */
+  $('btnSettings').onclick=()=>{$('settings').hidden=!$('settings').hidden;};
+  function fillCfgFields(){$('cfgOwner').value=cfg.owner||'';$('cfgRepo').value=cfg.repo||'';$('cfgBranch').value=cfg.branch||'main';$('cfgToken').value=cfg.token||'';}
+  $('btnSaveCfg').onclick=async()=>{
+    cfg={owner:$('cfgOwner').value.trim(),repo:$('cfgRepo').value.trim(),branch:$('cfgBranch').value.trim()||'main',token:$('cfgToken').value.trim()};
+    saveCfg();$('cfgStatus').textContent='Conectando…';
+    try{await fetchProductsFile();$('cfgStatus').textContent='✔ Conectado';$('settings').hidden=true;await load();}
+    catch(e){$('cfgStatus').textContent='⚠ '+e.message;}
+  };
+  $('btnForget').onclick=()=>{delete cfg.token;saveCfg();$('cfgToken').value='';$('cfgStatus').textContent='Token eliminado de este navegador.';};
+  $('btnReload').onclick=load;
+  $('btnNew').onclick=()=>{ if(!cfg.token){$('settings').hidden=false;toast('Primero configura la conexión.','err');return;} openForm(null); };
+  $('q').addEventListener('input',render);
+  $('list').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.edit!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} openForm(products[+b.dataset.edit]); }
+    if(b.dataset.del!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} onDelete(+b.dataset.del); }
+  });
+  $('btnCancel').onclick=closeForm;
+  $('modal').addEventListener('mousedown',e=>{if(e.target===$('modal'))closeForm();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm();});
+  $('form').addEventListener('submit',onSave);
+  $('fFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{pendingImage=await processImage(f);$('preview').src=pendingImage.dataUrl;$('preview').hidden=false;$('formStatus').textContent='';}
+    catch(err){pendingImage=null;$('formStatus').textContent='⚠ '+err.message;}
+  });
+
+  fillCfgFields();
+  if(cfg.token&&cfg.owner&&cfg.repo){load();}
+  else{$('settings').hidden=false;$('count').textContent='Configura la conexión para ver y editar tu catálogo.';}
+})();
+</script>
 </body>
 </html>
