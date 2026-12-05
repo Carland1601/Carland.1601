@@ -1099,7 +1099,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/kawa.jpg"
+    "imagen": "assets/productos/kawa.jpg",
+    "precioAnterior": 1500
   },
   {
     "nombre": "H2R mini escala 1/18",
