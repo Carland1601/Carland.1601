@@ -53,7 +53,8 @@ window.PRODUCTOS = [
     "precio": 485,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg"
+    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg",
+    "precioAnterior": 680
   },
   {
     "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
