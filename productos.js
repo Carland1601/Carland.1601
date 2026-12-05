@@ -28,10 +28,11 @@ window.PRODUCTOS = [
     "marca": "Navidad",
     "categoria": "Otros",
     "escala": "-",
-    "precio": 45,
+    "precio": 35,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg"
+    "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
+    "precioAnterior": 55
   },
   {
     "nombre": "Mini coca Colas",
