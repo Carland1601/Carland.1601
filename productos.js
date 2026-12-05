@@ -901,10 +901,11 @@ window.PRODUCTOS = [
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1:32",
-    "precio": 295,
+    "precio": 225,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/landb.png"
+    "imagen": "assets/productos/landb.png",
+    "precioAnterior": 295
   },
   {
     "nombre": "Toyota land cruiser 70 1/32",
