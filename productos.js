@@ -2,6 +2,16 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pista Automática De dos niveles",
+    "marca": "Original",
+    "categoria": "Autos",
+    "escala": "1/32",
+    "precio": 485,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg"
+  },
+  {
     "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
     "marca": "MN",
     "categoria": "Control Remoto",
@@ -30,16 +40,6 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg"
-  },
-  {
-    "nombre": "Pista Automática De dos niveles",
-    "marca": "CONTEST DREAM OF TRACK",
-    "categoria": "Autos",
-    "escala": "-",
-    "precio": 295,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mwvnae0k.jpg"
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
