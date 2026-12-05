@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "McQueen, Cruz Ramires escala Grande plástico de control remoto, llantas de goma recargable",
+    "marca": "generic",
+    "categoria": "Control remoto",
+    "escala": "1/18",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/mcqueen-cruz-ramires-escala-grande-plast-mxa57pb4.jpg",
+    "precioAnterior": 1150,
+    "dateAdded": "2026-12-05T02:20:49-06:00"
+  },
+  {
     "nombre": "Volqueta Cargadora Con toldera",
     "marca": "generic",
     "categoria": "Autos",
