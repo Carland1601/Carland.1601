@@ -142,6 +142,23 @@
     <div class="hero__dots" id="heroDots"></div>
   </section>
 
+  <!-- ============ COLECCIONES (se mantiene arriba) ============ -->
+  <section class="section section--dark reveal" id="colecciones">
+    <div class="section__head">
+      <span class="section__eyebrow">EXPLORA CARLAND</span>
+      <h2>Encuentra tu próxima pieza</h2>
+      <p>Desde una miniatura para empezar tu colección hasta piezas que se convierten en protagonistas.</p>
+    </div>
+    <div class="collectionGrid">
+      <button class="collectionCard collectionCard--autos" data-category-jump="Autos"><span>🚗</span><strong>Autos</strong><small>Escalas, clásicos y deportivos</small></button>
+      <button class="collectionCard collectionCard--rc" data-category-jump="Control Remoto"><span>🎮</span><strong>Control remoto</strong><small>Diversión y vehículos RC</small></button>
+      <button class="collectionCard collectionCard--motos" data-category-jump="Motocicletas"><span>🏍️</span><strong>Motocicletas</strong><small>Modelos de colección y competición</small></button>
+      <button class="collectionCard collectionCard--rastras" data-category-jump="Rastras"><span>🚛</span><strong>Rastras</strong><small>Cabezales y unidades especiales</small></button>
+      <button class="collectionCard collectionCard--new" data-category-jump="Novedades"><span>⚡</span><strong>Novedades</strong><small>Lo último que llegó a Carland</small></button>
+      <button class="collectionCard collectionCard--offer" data-category-jump="Ofertas"><span>💥</span><strong>Ofertas</strong><small>Precios especiales por tiempo limitado</small></button>
+    </div>
+  </section>
+
   <!-- ============ AUTORIDAD DE MARCA ============ -->
   <section class="brandStatement reveal">
     <div class="brandStatement__inner">
@@ -156,20 +173,22 @@
     </div>
   </section>
 
-  <!-- ============ COLECCIONES (se mantiene arriba) ============ -->
-  <section class="section section--dark reveal" id="colecciones">
-    <div class="section__head">
-      <span class="section__eyebrow">EXPLORA CARLAND</span>
-      <h2>Encuentra tu próxima pieza</h2>
-      <p>Desde una miniatura para empezar tu colección hasta piezas que se convierten en protagonistas.</p>
+  <!-- ============ SEGUNDO CARRUSEL: NOVEDADES ============ -->
+  <section class="novedades reveal" id="novedades" aria-roledescription="carrusel" aria-label="Novedades de Carland 1601">
+    <div class="novedades__head">
+      <span class="section__eyebrow">RECIÉN LLEGADOS</span>
+      <h2>NOVEDADES DE CARLAND.1601</h2>
     </div>
-    <div class="collectionGrid">
-      <button class="collectionCard collectionCard--autos" data-category-jump="Autos"><span>🚗</span><strong>Autos</strong><small>Escalas, clásicos y deportivos</small></button>
-      <button class="collectionCard collectionCard--motos" data-category-jump="Motocicletas"><span>🏍️</span><strong>Motocicletas</strong><small>Modelos de colección y competición</small></button>
-      <button class="collectionCard collectionCard--rastras" data-category-jump="Rastras"><span>🚛</span><strong>Rastras</strong><small>Cabezales y unidades especiales</small></button>
-      <button class="collectionCard collectionCard--rc" data-category-jump="Control Remoto"><span>🎮</span><strong>Control remoto</strong><small>Diversión y vehículos RC</small></button>
-      <button class="collectionCard collectionCard--new" data-category-jump="Novedades"><span>⚡</span><strong>Novedades</strong><small>Lo último que llegó a Carland</small></button>
-      <button class="collectionCard collectionCard--offer" data-category-jump="Ofertas"><span>💥</span><strong>Ofertas</strong><small>Precios especiales por tiempo limitado</small></button>
+    <div class="novedades__wrap">
+      <button class="novedades__arrow novedades__arrow--prev" id="novPrev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="novedades__track" id="novTrack" tabindex="0">
+        <!-- Se genera en script.js a partir de los productos reales -->
+      </div>
+      <button class="novedades__arrow novedades__arrow--next" id="novNext" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </section>
 
