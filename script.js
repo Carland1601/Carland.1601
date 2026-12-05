@@ -499,12 +499,13 @@ function updateCartUI() {
     cartItemsContainer.appendChild(cartItem);
   });
 
-  cartSubtotal.textContent = money(T.subtotal);
-  document.getElementById('cartShipping').textContent = T.shipping ? money(T.shipping) : (empty ? money(0) : 'L. 0 (gratis)');
+  if (cartSubtotal) cartSubtotal.textContent = money(T.subtotal);
+  const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setText('cartShipping', T.shipping ? money(T.shipping) : (empty ? money(0) : 'L. 0 (gratis)'));
   const giftRow = document.getElementById('cartGiftRow');
-  giftRow.hidden = !T.giftOn;
-  document.getElementById('cartGiftAmount').textContent = money(T.giftCost);
-  cartTotal.textContent = money(T.total);
+  if (giftRow) giftRow.hidden = !T.giftOn;
+  setText('cartGiftAmount', money(T.giftCost));
+  if (cartTotal) cartTotal.textContent = money(T.total);
 
   const giftCheck = document.getElementById('cartGiftCheck');
   if (giftCheck) giftCheck.checked = T.giftOn;
@@ -515,7 +516,7 @@ function updateCartUI() {
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-checked', on);
   });
-  cartCheckout.disabled = T.items.length === 0;
+  if (cartCheckout) cartCheckout.disabled = T.items.length === 0;
   if (typeof window.refreshCheckout === 'function') window.refreshCheckout();
 }
 
@@ -663,7 +664,8 @@ function setupEventListeners() {
   cartOverlay.addEventListener('click', closeCart);
   cartCheckout.addEventListener('click', checkoutCart);
   cartClear.addEventListener('click', clearCart);
-  document.getElementById('cartGiftCheck').addEventListener('change', (e) => setGift(e.target.checked));
+  const giftCheckEl = document.getElementById('cartGiftCheck');
+  if (giftCheckEl) giftCheckEl.addEventListener('change', (e) => setGift(e.target.checked));
   document.querySelectorAll('.cart-delivery__opt').forEach(btn => btn.addEventListener('click', () => setDelivery(btn.dataset.delivery)));
   searchInput.addEventListener('input', (e) => {
     currentSearch = e.target.value;
