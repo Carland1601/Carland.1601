@@ -287,7 +287,7 @@ window.PRODUCTOS = [
     "categoria": "Control Remoto",
     "escala": "1:32",
     "precio": 1150,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/freight-rastra-escala-de-control-remoto-muov6h8y.jpg"
   },
