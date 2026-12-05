@@ -72,16 +72,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/bingo-juego-de-mesa-murtz5k5.jpg"
   },
   {
-    "nombre": "COMBO EMPRENDEDOR DE JUGUETE AMERICANO",
-    "marca": "MIXTOS",
-    "categoria": "Otros",
-    "escala": "VARIABLE",
-    "precio": 95,
-    "estado": "Agotado",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/combo-emprendedor-de-juguete-americano-mup7dgeu.jpg"
-  },
-  {
     "nombre": "MCQUEEN RUZTEZE",
     "marca": "MATTEL",
     "categoria": "Autos",
