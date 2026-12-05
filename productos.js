@@ -2,7 +2,7 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
-    "nombre": "Toyota Prado 2025-2026",
+    "nombre": "Toyota Prado blanca 2025-2026",
     "marca": "Toyota",
     "categoria": "Autos",
     "escala": "1/18",
