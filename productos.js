@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de F1 Ferrari completo de metal con Exibidor, desde el año 2010 hasta el 2026",
+    "marca": "Burago",
+    "categoria": "F1",
+    "escala": "1/32",
+    "precio": 2595,
+    "estado": "Disponible",
+    "etiqueta": "Más vendido",
+    "imagen": "assets/productos/set-de-f1-ferrari-completo-de-metal-con--mxa5br0g.jpg",
+    "precioAnterior": 2795,
+    "dateAdded": "2026-12-05T02:23:59-06:00"
+  },
+  {
     "nombre": "Maquinaria de construcción Escavadora y aplanadora elige una de estas por L 795",
     "marca": "generic",
     "categoria": "Control Remoto",
