@@ -7,7 +7,7 @@ window.PRODUCTOS = [
     "categoria": "Control Remoto",
     "escala": "1:12",
     "precio": 4995,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-profesional-modifica-mx5i8u6o.jpg"
   },
@@ -27,7 +27,7 @@ window.PRODUCTOS = [
     "categoria": "Control Remoto",
     "escala": "1:12",
     "precio": 4595,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg"
   },
