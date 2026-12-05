@@ -9,7 +9,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mack-tractomula-xon-6-personajes-de-la-p-mxa3xhvi.jpg"
+    "imagen": "assets/productos/mack-tractomula-xon-6-personajes-de-la-p-mxa3xhvi.jpg",
+    "precioAnterior": 495
   },
   {
     "nombre": "Mack Plataforma con autos Plástico",
