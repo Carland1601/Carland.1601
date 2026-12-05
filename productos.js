@@ -911,10 +911,11 @@ window.PRODUCTOS = [
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1:32",
-    "precio": 295,
+    "precio": 225,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/landbe.png"
+    "imagen": "assets/productos/landbe.png",
+    "precioAnterior": 295
   },
   {
     "nombre": "Toyota 22r 1/32",
