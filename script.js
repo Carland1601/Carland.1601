@@ -583,3 +583,137 @@ if (Array.isArray(window.PRODUCTOS) && window.PRODUCTOS.length > 0) {
   allProducts = shuffleArray(window.PRODUCTOS);
   renderedProducts = [...allProducts];
 }
+
+
+/* =========================================================
+   v5 — CARRUSEL "NOVEDADES DE CARLAND.1601"
+   Usa window.PRODUCTOS (datos reales) y el modal/carrito existentes.
+   ========================================================= */
+(function () {
+  const NOV_COUNT = 10;          // productos mostrados
+  const NOV_POOL_MIN = 16;       // tamaño mínimo del grupo de "recientes"
+  const NOV_STORE_KEY = 'carland_novedades_ultimas';
+  // Fecha de incorporación (ms). Un producto SIN dateAdded se considera recién agregado (el más nuevo).
+  function novDate(p) {
+    if (p && p.dateAdded) {
+      const t = Date.parse(p.dateAdded);
+      if (!isNaN(t)) return t;
+    }
+    return Date.now();
+  }
+
+  // Ordena del más reciente al más antiguo por dateAdded
+  function novRank(list) {
+    return list
+      .map((p, i) => ({ p, i, d: novDate(p) }))
+      .sort((a, b) => (b.d - a.d) || (a.i - b.i))
+      .map(x => x.p);
+  }
+
+  // Muestreo aleatorio ponderado: los más recientes tienen más probabilidad
+  function novPick(pool, n) {
+    return pool
+      .map((p, rank) => ({ p, k: Math.pow(Math.random(), 1 / (pool.length - rank)) }))
+      .sort((a, b) => b.k - a.k)
+      .slice(0, n)
+      .map(x => x.p);
+  }
+
+  function novSelect() {
+    const all = Array.isArray(window.PRODUCTOS) ? window.PRODUCTOS.filter(p => p && p.nombre && p.imagen) : [];
+    if (!all.length) return [];
+    let ranked = novRank(all);
+    const inStock = ranked.filter(p => p.estado !== 'Agotado');
+    if (inStock.length >= NOV_COUNT) ranked = inStock;
+
+    // Grupo de recientes: los productos con dateAdded más nuevo
+    let pool = ranked.slice(0, NOV_POOL_MIN);
+
+    // Evitar repetir lo que se vio en la visita anterior (si hay suficientes alternativas)
+    let last = [];
+    try { last = JSON.parse(localStorage.getItem(NOV_STORE_KEY)) || []; } catch (e) {}
+    const fresh = pool.filter(p => !last.includes(p.nombre));
+    if (fresh.length >= Math.min(NOV_COUNT, pool.length)) pool = fresh;
+
+    const picked = shuffleArray(novPick(pool, NOV_COUNT)); // orden distinto cada vez
+    try { localStorage.setItem(NOV_STORE_KEY, JSON.stringify(picked.map(p => p.nombre))); } catch (e) {}
+    return picked;
+  }
+
+  function novCard(p, i) {
+    const card = document.createElement('div');
+    card.className = 'novCard';
+    card.style.animationDelay = `${i * 60}ms`;
+    const soldOut = p.estado === 'Agotado';
+    if (soldOut) card.classList.add('is-soldout');
+
+    const imgBox = document.createElement('div');
+    imgBox.className = 'novCard__img';
+    const img = document.createElement('img');
+    img.src = p.imagen; img.alt = p.nombre; img.loading = 'lazy';
+    imgBox.appendChild(img);
+    const tag = document.createElement('span');
+    tag.className = 'novCard__tag';
+    tag.textContent = 'NUEVO';
+    imgBox.appendChild(tag);
+
+    const body = document.createElement('div');
+    body.className = 'novCard__body';
+    const name = document.createElement('div');
+    name.className = 'novCard__name';
+    name.textContent = p.nombre;
+    const price = document.createElement('div');
+    price.className = 'novCard__price';
+    price.textContent = `L. ${Number(p.precio).toLocaleString('es-HN', { minimumFractionDigits: 0 })}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'novCard__btn';
+    btn.textContent = soldOut ? 'AGOTADO' : '¡ORDENA YA!';
+    body.append(name, price, btn);
+    card.append(imgBox, body);
+
+    // Misma ventana de previsualización del catálogo (carrito y WhatsApp existentes)
+    card.addEventListener('click', () => openProductModal(p));
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openProductModal(p); });
+    return card;
+  }
+
+  function initNovedades() {
+    const section = document.getElementById('novedades');
+    const track = document.getElementById('novTrack');
+    const prev = document.getElementById('novPrev');
+    const next = document.getElementById('novNext');
+    if (!section || !track) return;
+
+    const items = novSelect();
+    if (!items.length) { section.hidden = true; return; }
+    items.forEach((p, i) => track.appendChild(novCard(p, i)));
+
+    const step = () => {
+      const c = track.querySelector('.novCard');
+      return c ? c.getBoundingClientRect().width + 16 : 220;
+    };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+
+    function go(dir) {
+      if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    }
+    prev && prev.addEventListener('click', () => { go(-1); restart(); });
+    next && next.addEventListener('click', () => { go(1); restart(); });
+
+    // Desplazamiento automático (se pausa al interactuar; respeta "reducir movimiento")
+    let timer = null;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function start() { if (!reduce && !timer) timer = setInterval(() => go(1), 3500); }
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() { stop(); start(); }
+    ['mouseenter', 'touchstart', 'focusin'].forEach(ev => section.addEventListener(ev, stop, { passive: true }));
+    ['mouseleave', 'touchend', 'focusout'].forEach(ev => section.addEventListener(ev, start, { passive: true }));
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    start();
+  }
+
+  document.addEventListener('DOMContentLoaded', initNovedades);
+})();
