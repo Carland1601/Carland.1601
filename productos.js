@@ -9,8 +9,7 @@ window.PRODUCTOS = [
     "precio": 485,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg",
-    "dateAdded": "2026-12-03T15:49:45-06:00"
+    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg"
   },
   {
     "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
@@ -20,8 +19,7 @@ window.PRODUCTOS = [
     "precio": 4995,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-profesional-modifica-mx5i8u6o.jpg",
-    "dateAdded": "2026-12-02T20:19:46-06:00"
+    "imagen": "assets/productos/toyota-land-cruiser-profesional-modifica-mx5i8u6o.jpg"
   },
   {
     "nombre": "Toyota Land Cruiser RC Café Calsico",
@@ -31,8 +29,7 @@ window.PRODUCTOS = [
     "precio": 4595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg",
-    "dateAdded": "2026-12-01T10:11:17-06:00"
+    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg"
   },
   {
     "nombre": "Toyota Land Cruiser Ocre",
@@ -42,8 +39,7 @@ window.PRODUCTOS = [
     "precio": 4595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "dateAdded": "2026-11-30T20:33:18-06:00"
+    "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg"
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
@@ -53,8 +49,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/h2r-1-12-cca-motocicleta-mvfs53f7.jpg",
-    "dateAdded": "2026-11-29T20:33:33-06:00"
+    "imagen": "assets/productos/h2r-1-12-cca-motocicleta-mvfs53f7.jpg"
   },
   {
     "nombre": "Harry poter auto Escala Peliculas y fantasia",
@@ -64,8 +59,7 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/harry-poter-auto-escala-peliculas-y-fant-mvbaywe1.jpg",
-    "dateAdded": "2026-11-28T17:18:59-06:00"
+    "imagen": "assets/productos/harry-poter-auto-escala-peliculas-y-fant-mvbaywe1.jpg"
   },
   {
     "nombre": "Bingo Juego de mesa",
@@ -75,8 +69,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/bingo-juego-de-mesa-murtz5k5.jpg",
-    "dateAdded": "2026-11-28T15:28:18-06:00"
+    "imagen": "assets/productos/bingo-juego-de-mesa-murtz5k5.jpg"
   },
   {
     "nombre": "COMBO EMPRENDEDOR DE JUGUETE AMERICANO",
@@ -84,10 +77,9 @@ window.PRODUCTOS = [
     "categoria": "Otros",
     "escala": "VARIABLE",
     "precio": 95,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/combo-emprendedor-de-juguete-americano-mup7dgeu.jpg",
-    "dateAdded": "2026-11-26T11:31:46-06:00"
+    "imagen": "assets/productos/combo-emprendedor-de-juguete-americano-mup7dgeu.jpg"
   },
   {
     "nombre": "MCQUEEN RUZTEZE",
@@ -97,8 +89,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueen-ruzteze-mup6v9d5.jpg",
-    "dateAdded": "2026-11-25T13:20:23-06:00"
+    "imagen": "assets/productos/mcqueen-ruzteze-mup6v9d5.jpg"
   },
   {
     "nombre": "MCQUEEN LLANTA BLANCA",
@@ -108,8 +99,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueen-llanta-blanca-mup6unvu.jpg",
-    "dateAdded": "2026-11-24T10:52:54-06:00"
+    "imagen": "assets/productos/mcqueen-llanta-blanca-mup6unvu.jpg"
   },
   {
     "nombre": "MACK Y MCQUEEN DE METAL",
@@ -119,8 +109,7 @@ window.PRODUCTOS = [
     "precio": 1500,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
-    "dateAdded": "2026-11-22T08:19:01-06:00"
+    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg"
   },
   {
     "nombre": "DELOREAN CON LUZ ORIGINAL DE LA PELICULA CERTIFICADO",
@@ -130,8 +119,7 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/delorean-con-luz-original-de-la-pelicula-mup6o7iv.jpg",
-    "dateAdded": "2026-11-21T12:28:20-06:00"
+    "imagen": "assets/productos/delorean-con-luz-original-de-la-pelicula-mup6o7iv.jpg"
   },
   {
     "nombre": "F1 Trailer Ferrari",
@@ -141,8 +129,7 @@ window.PRODUCTOS = [
     "precio": 1695,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-trailer-ferrari-muowz01k.jpg",
-    "dateAdded": "2026-11-21T14:54:16-06:00"
+    "imagen": "assets/productos/f1-trailer-ferrari-muowz01k.jpg"
   },
   {
     "nombre": "Tacoma Harley Davison Exclusive",
@@ -152,8 +139,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-harley-davison-exclusive-muoweasl.jpg",
-    "dateAdded": "2026-11-19T13:36:25-06:00"
+    "imagen": "assets/productos/tacoma-harley-davison-exclusive-muoweasl.jpg"
   },
   {
     "nombre": "Tacoma 3ra gen Gris",
@@ -163,8 +149,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-gris-muow8e24.jpg",
-    "dateAdded": "2026-11-18T20:28:40-06:00"
+    "imagen": "assets/productos/tacoma-3ra-gen-gris-muow8e24.jpg"
   },
   {
     "nombre": "Tacoma 3ra gen naranja",
@@ -174,8 +159,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-naranja-muow7222.jpg",
-    "dateAdded": "2026-11-18T14:46:54-06:00"
+    "imagen": "assets/productos/tacoma-3ra-gen-naranja-muow7222.jpg"
   },
   {
     "nombre": "Tacoma 3ra gen negra",
@@ -185,8 +169,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-negra-muow4nk3.jpg",
-    "dateAdded": "2026-11-17T18:34:09-06:00"
+    "imagen": "assets/productos/tacoma-3ra-gen-negra-muow4nk3.jpg"
   },
   {
     "nombre": "F1-Hotwells Premium Mclaren",
@@ -196,8 +179,7 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-hotwells-premium-mclaren-muovt18k.jpg",
-    "dateAdded": "2026-11-15T12:27:05-06:00"
+    "imagen": "assets/productos/f1-hotwells-premium-mclaren-muovt18k.jpg"
   },
   {
     "nombre": "F1-Hotwells Premium Alphine",
@@ -207,8 +189,7 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-hotwells-premium-alphine-muovrgah.jpg",
-    "dateAdded": "2026-11-14T20:10:37-06:00"
+    "imagen": "assets/productos/f1-hotwells-premium-alphine-muovrgah.jpg"
   },
   {
     "nombre": "F1-Mclaren",
@@ -218,8 +199,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-mclaren-muovnp5i.jpg",
-    "dateAdded": "2026-11-12T19:37:09-06:00"
+    "imagen": "assets/productos/f1-mclaren-muovnp5i.jpg"
   },
   {
     "nombre": "F1-Redbull",
@@ -229,8 +209,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-redbull-muovlbka.jpg",
-    "dateAdded": "2026-11-12T16:59:15-06:00"
+    "imagen": "assets/productos/f1-redbull-muovlbka.jpg"
   },
   {
     "nombre": "F1-Alphine",
@@ -240,8 +219,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-alphine-muovjfd6.jpg",
-    "dateAdded": "2026-11-11T16:55:48-06:00"
+    "imagen": "assets/productos/f1-alphine-muovjfd6.jpg"
   },
   {
     "nombre": "F1-Aston Martin",
@@ -251,8 +229,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-aston-martin-muovh00r.jpg",
-    "dateAdded": "2026-11-10T17:38:32-06:00"
+    "imagen": "assets/productos/f1-aston-martin-muovh00r.jpg"
   },
   {
     "nombre": "F1-Redbull",
@@ -262,8 +239,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-redbull-muoveqqx.jpg",
-    "dateAdded": "2026-11-09T14:03:11-06:00"
+    "imagen": "assets/productos/f1-redbull-muoveqqx.jpg"
   },
   {
     "nombre": "F1-Ferrari",
@@ -273,8 +249,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-ferrari-muovdcq6.jpg",
-    "dateAdded": "2026-11-07T10:02:32-06:00"
+    "imagen": "assets/productos/f1-ferrari-muovdcq6.jpg"
   },
   {
     "nombre": "F1-Mercedes",
@@ -284,8 +259,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-mercedes-muovbbjr.jpg",
-    "dateAdded": "2026-11-06T11:38:30-06:00"
+    "imagen": "assets/productos/f1-mercedes-muovbbjr.jpg"
   },
   {
     "nombre": "Ford Bronco Azul",
@@ -295,8 +269,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-bronco-azul-muov9by2.jpg",
-    "dateAdded": "2026-11-06T08:13:36-06:00"
+    "imagen": "assets/productos/ford-bronco-azul-muov9by2.jpg"
   },
   {
     "nombre": "Ford Ranger Azul",
@@ -306,8 +279,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-ranger-azul-muov88ng.jpg",
-    "dateAdded": "2026-11-04T09:52:40-06:00"
+    "imagen": "assets/productos/ford-ranger-azul-muov88ng.jpg"
   },
   {
     "nombre": "Freight Rastra escala de Control remoto",
@@ -317,8 +289,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/freight-rastra-escala-de-control-remoto-muov6h8y.jpg",
-    "dateAdded": "2026-11-04T20:35:34-06:00"
+    "imagen": "assets/productos/freight-rastra-escala-de-control-remoto-muov6h8y.jpg"
   },
   {
     "nombre": "Ford Raptor blanca",
@@ -328,8 +299,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-raptor-blanca-muov2z3v.jpg",
-    "dateAdded": "2026-11-03T16:59:33-06:00"
+    "imagen": "assets/productos/ford-raptor-blanca-muov2z3v.jpg"
   },
   {
     "nombre": "KTM DUKE 1290",
@@ -339,8 +309,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/ktm-duke-1290-muoutrkb.jpg",
-    "dateAdded": "2026-11-02T19:00:13-06:00"
+    "imagen": "assets/productos/ktm-duke-1290-muoutrkb.jpg"
   },
   {
     "nombre": "Set de F1 Mclaren",
@@ -350,8 +319,7 @@ window.PRODUCTOS = [
     "precio": 2995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/set-de-f1-mclaren-muo8smx5.jpg",
-    "dateAdded": "2026-10-31T14:19:43-06:00"
+    "imagen": "assets/productos/set-de-f1-mclaren-muo8smx5.jpg"
   },
   {
     "nombre": "Set de F1 Ferrari",
@@ -361,8 +329,7 @@ window.PRODUCTOS = [
     "precio": 2995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/set-de-f1-ferrari-muo8r2z4.jpg",
-    "dateAdded": "2026-10-30T15:22:13-06:00"
+    "imagen": "assets/productos/set-de-f1-ferrari-muo8r2z4.jpg"
   },
   {
     "nombre": "Mistery Box",
@@ -372,8 +339,7 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mistery-box-munuxv1z.jpg",
-    "dateAdded": "2026-10-29T16:31:50-06:00"
+    "imagen": "assets/productos/mistery-box-munuxv1z.jpg"
   },
   {
     "nombre": "HILUX CLASICA ROJA",
@@ -383,8 +349,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/HILUX1.28.jpg",
-    "dateAdded": "2026-10-29T09:06:35-06:00"
+    "imagen": "assets/productos/HILUX1.28.jpg"
   },
   {
     "nombre": "Mcqueen Control remoto Cars",
@@ -394,8 +359,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mcqueenrc.png",
-    "dateAdded": "2026-10-28T19:09:33-06:00"
+    "imagen": "assets/productos/mcqueenrc.png"
   },
   {
     "nombre": "Cabesal Plastico Mack de mcqueen",
@@ -405,8 +369,7 @@ window.PRODUCTOS = [
     "precio": 195,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mackcabesalplastico.jpg",
-    "dateAdded": "2026-10-27T17:05:41-06:00"
+    "imagen": "assets/productos/mackcabesalplastico.jpg"
   },
   {
     "nombre": "Mack Tractomula Plastica",
@@ -416,8 +379,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/macktractomula.jpg",
-    "dateAdded": "2026-10-26T10:27:20-06:00"
+    "imagen": "assets/productos/macktractomula.jpg"
   },
   {
     "nombre": "Mack Set plastico",
@@ -427,8 +389,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/minimackset.jpg",
-    "dateAdded": "2026-10-24T20:54:49-06:00"
+    "imagen": "assets/productos/minimackset.jpg"
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
@@ -438,8 +399,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueenlucesysonido.jpg",
-    "dateAdded": "2026-10-23T20:35:22-06:00"
+    "imagen": "assets/productos/mcqueenlucesysonido.jpg"
   },
   {
     "nombre": "MCqueen set plastico economico",
@@ -449,8 +409,7 @@ window.PRODUCTOS = [
     "precio": 95,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cars95.jpg",
-    "dateAdded": "2026-10-22T16:20:24-06:00"
+    "imagen": "assets/productos/cars95.jpg"
   },
   {
     "nombre": "Mcqueen Set plastico",
@@ -460,8 +419,7 @@ window.PRODUCTOS = [
     "precio": 195,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cars195.jpg",
-    "dateAdded": "2026-10-21T13:22:23-06:00"
+    "imagen": "assets/productos/cars195.jpg"
   },
   {
     "nombre": "Mcqueen Set de plastico",
@@ -471,8 +429,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueenset295.jpg",
-    "dateAdded": "2026-10-20T18:19:43-06:00"
+    "imagen": "assets/productos/mcqueenset295.jpg"
   },
   {
     "nombre": "Jeep 4X4 RC o control remoto",
@@ -482,8 +439,7 @@ window.PRODUCTOS = [
     "precio": 3225,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/jeep4x4rc.jpg",
-    "dateAdded": "2026-10-19T14:00:46-06:00"
+    "imagen": "assets/productos/jeep4x4rc.jpg"
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
@@ -493,8 +449,7 @@ window.PRODUCTOS = [
     "precio": 2595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/baja1.12rc.jpg",
-    "dateAdded": "2026-10-17T08:11:24-06:00"
+    "imagen": "assets/productos/baja1.12rc.jpg"
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
@@ -504,8 +459,7 @@ window.PRODUCTOS = [
     "precio": 2995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/baja1.10rc.jpg",
-    "dateAdded": "2026-10-17T16:51:05-06:00"
+    "imagen": "assets/productos/baja1.10rc.jpg"
   },
   {
     "nombre": "Rolls-Royce Spectre",
@@ -515,8 +469,7 @@ window.PRODUCTOS = [
     "precio": 1550,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/roll.jpg",
-    "dateAdded": "2026-10-15T12:31:29-06:00"
+    "imagen": "assets/productos/roll.jpg"
   },
   {
     "nombre": "Antorcha Minecraft decoracion de habitacion",
@@ -526,8 +479,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/antorcha.png",
-    "dateAdded": "2026-10-14T18:45:15-06:00"
+    "imagen": "assets/productos/antorcha.png"
   },
   {
     "nombre": "Rolls-Royce Spectre",
@@ -537,8 +489,7 @@ window.PRODUCTOS = [
     "precio": 1550,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/rolld.jpg",
-    "dateAdded": "2026-10-13T20:11:20-06:00"
+    "imagen": "assets/productos/rolld.jpg"
   },
   {
     "nombre": "Auto Rc Drift",
@@ -548,8 +499,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/rcdrift.jpg",
-    "dateAdded": "2026-10-12T12:15:58-06:00"
+    "imagen": "assets/productos/rcdrift.jpg"
   },
   {
     "nombre": "Chiks Hiks 1/64",
@@ -559,8 +509,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/chiks.jpg",
-    "dateAdded": "2026-10-11T12:14:28-06:00"
+    "imagen": "assets/productos/chiks.jpg"
   },
   {
     "nombre": "Filmore 1/64",
@@ -570,8 +519,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/filmore.jpg",
-    "dateAdded": "2026-10-11T09:33:08-06:00"
+    "imagen": "assets/productos/filmore.jpg"
   },
   {
     "nombre": "Cabesal Transformer 1/24 Coleccionable",
@@ -581,8 +529,7 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/tc.jpg",
-    "dateAdded": "2026-10-10T19:40:43-06:00"
+    "imagen": "assets/productos/tc.jpg"
   },
   {
     "nombre": "Cabesal Transformer 1/24 Coleccionable",
@@ -592,8 +539,7 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Agotado",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/trans.jpg",
-    "dateAdded": "2026-10-09T19:59:00-06:00"
+    "imagen": "assets/productos/trans.jpg"
   },
   {
     "nombre": "Toyota Tacoma 2025",
@@ -603,8 +549,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma.jpg",
-    "dateAdded": "2026-10-08T14:55:49-06:00"
+    "imagen": "assets/productos/tacoma.jpg"
   },
   {
     "nombre": "Toyota Tacoma 2025",
@@ -614,8 +559,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-negra.jpg",
-    "dateAdded": "2026-10-07T13:19:26-06:00"
+    "imagen": "assets/productos/tacoma-negra.jpg"
   },
   {
     "nombre": "Toyota Tacoma 2025",
@@ -625,8 +569,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/dorada.jpg",
-    "dateAdded": "2026-10-06T12:33:13-06:00"
+    "imagen": "assets/productos/dorada.jpg"
   },
   {
     "nombre": "Toyota Tundra 2025",
@@ -636,8 +579,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/troja.jpg",
-    "dateAdded": "2026-10-05T19:08:13-06:00"
+    "imagen": "assets/productos/troja.jpg"
   },
   {
     "nombre": "Toyota Tundra 2025",
@@ -647,8 +589,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tblanca.jpg",
-    "dateAdded": "2026-10-04T17:16:54-06:00"
+    "imagen": "assets/productos/tblanca.jpg"
   },
   {
     "nombre": "Toyota Tundra 2025",
@@ -658,8 +599,7 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tverde.jpg",
-    "dateAdded": "2026-10-04T08:26:53-06:00"
+    "imagen": "assets/productos/tverde.jpg"
   },
   {
     "nombre": "Alfa Romero Giulia GTAm 2021 ",
@@ -669,8 +609,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "",
-    "imagen": "assets/productos/alfa.jpg",
-    "dateAdded": "2026-10-03T15:17:40-06:00"
+    "imagen": "assets/productos/alfa.jpg"
   },
   {
     "nombre": "Cybertruck Gris 1/32",
@@ -680,8 +619,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cgris.jpg",
-    "dateAdded": "2026-10-02T08:38:22-06:00"
+    "imagen": "assets/productos/cgris.jpg"
   },
   {
     "nombre": "Cybertruck negra 1/32",
@@ -691,8 +629,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cnegra.jpg",
-    "dateAdded": "2026-10-02T13:16:46-06:00"
+    "imagen": "assets/productos/cnegra.jpg"
   },
   {
     "nombre": "Cybertruck dorada 1/32",
@@ -702,8 +639,7 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cdorada.jpg",
-    "dateAdded": "2026-09-30T19:33:17-06:00"
+    "imagen": "assets/productos/cdorada.jpg"
   },
   {
     "nombre": "Lamborghini STO",
@@ -713,8 +649,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/sto.jpg",
-    "dateAdded": "2026-09-30T10:12:02-06:00"
+    "imagen": "assets/productos/sto.jpg"
   },
   {
     "nombre": "Toyota Prado 1/24 blanca",
@@ -724,8 +659,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/pradob.jpg",
-    "dateAdded": "2026-09-28T09:00:06-06:00"
+    "imagen": "assets/productos/pradob.jpg"
   },
   {
     "nombre": "Toyota Prado 1/24 Gris",
@@ -735,8 +669,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/pradog.jpg",
-    "dateAdded": "2026-09-28T09:59:02-06:00"
+    "imagen": "assets/productos/pradog.jpg"
   },
   {
     "nombre": "Plymouth taxi escala",
@@ -746,8 +679,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/taxi.jpg",
-    "dateAdded": "2026-09-26T20:28:58-06:00"
+    "imagen": "assets/productos/taxi.jpg"
   },
   {
     "nombre": "LC300 Blanca",
@@ -757,8 +689,7 @@ window.PRODUCTOS = [
     "precio": 1250,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lcb.jpg",
-    "dateAdded": "2026-09-25T16:36:22-06:00"
+    "imagen": "assets/productos/lcb.jpg"
   },
   {
     "nombre": "LC300 Negra",
@@ -768,8 +699,7 @@ window.PRODUCTOS = [
     "precio": 1250,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lcn.jpg",
-    "dateAdded": "2026-09-23T16:40:30-06:00"
+    "imagen": "assets/productos/lcn.jpg"
   },
   {
     "nombre": "Suzuki Jimny verde 1/24",
@@ -779,8 +709,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/zv.jpg",
-    "dateAdded": "2026-09-23T13:17:57-06:00"
+    "imagen": "assets/productos/zv.jpg"
   },
   {
     "nombre": "Cabesal Clasico 1/32 blanco con luz y sonido",
@@ -790,8 +719,7 @@ window.PRODUCTOS = [
     "precio": 1250,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cb.jpg",
-    "dateAdded": "2026-09-22T18:44:29-06:00"
+    "imagen": "assets/productos/cb.jpg"
   },
   {
     "nombre": "Cabesal Clasico 1/32 negro con luz y sonido",
@@ -801,8 +729,7 @@ window.PRODUCTOS = [
     "precio": 1250,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cn.jpg",
-    "dateAdded": "2026-09-21T15:33:07-06:00"
+    "imagen": "assets/productos/cn.jpg"
   },
   {
     "nombre": "Land Cruiser Series 200",
@@ -812,8 +739,7 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lb.jpg",
-    "dateAdded": "2026-09-21T08:27:40-06:00"
+    "imagen": "assets/productos/lb.jpg"
   },
   {
     "nombre": "Land Cruiser Series 200",
@@ -823,8 +749,7 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ln.jpg",
-    "dateAdded": "2026-09-20T14:00:55-06:00"
+    "imagen": "assets/productos/ln.jpg"
   },
   {
     "nombre": "Dodge charger srt escala 1969 azul",
@@ -834,8 +759,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/srt.jpg",
-    "dateAdded": "2026-09-19T19:25:20-06:00"
+    "imagen": "assets/productos/srt.jpg"
   },
   {
     "nombre": "Tundra 1/28 blanca 2da generacion",
@@ -845,8 +769,7 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tb.jpg",
-    "dateAdded": "2026-09-18T17:32:32-06:00"
+    "imagen": "assets/productos/tb.jpg"
   },
   {
     "nombre": "Tundra 1/28 negra 2da generacion",
@@ -856,8 +779,7 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tn.jpg",
-    "dateAdded": "2026-09-16T10:03:19-06:00"
+    "imagen": "assets/productos/tn.jpg"
   },
   {
     "nombre": "Toyota Hilux 1/32 con luz",
@@ -867,8 +789,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/hiluxn.jpg",
-    "dateAdded": "2026-09-15T17:58:56-06:00"
+    "imagen": "assets/productos/hiluxn.jpg"
   },
   {
     "nombre": "Toyota Hilux 1/32 con luz",
@@ -878,8 +799,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/hiluxa.jpg",
-    "dateAdded": "2026-09-14T09:42:32-06:00"
+    "imagen": "assets/productos/hiluxa.jpg"
   },
   {
     "nombre": "Toyota land cruiser 70 1/32",
@@ -889,8 +809,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/landb.png",
-    "dateAdded": "2026-09-13T09:02:38-06:00"
+    "imagen": "assets/productos/landb.png"
   },
   {
     "nombre": "Toyota land cruiser 70 1/32",
@@ -900,8 +819,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/landbe.png",
-    "dateAdded": "2026-09-12T14:13:09-06:00"
+    "imagen": "assets/productos/landbe.png"
   },
   {
     "nombre": "Toyota 22r 1/32",
@@ -911,8 +829,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rr.png",
-    "dateAdded": "2026-09-11T10:20:48-06:00"
+    "imagen": "assets/productos/22rr.png"
   },
   {
     "nombre": "Toyota 22r 1/32",
@@ -922,8 +839,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rb.png",
-    "dateAdded": "2026-09-09T15:04:36-06:00"
+    "imagen": "assets/productos/22rb.png"
   },
   {
     "nombre": "Toyota 22r 1/32",
@@ -933,8 +849,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22ra.png",
-    "dateAdded": "2026-09-09T17:21:50-06:00"
+    "imagen": "assets/productos/22ra.png"
   },
   {
     "nombre": "Toyota 22r 1/32",
@@ -944,8 +859,7 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Agotado",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rg.png",
-    "dateAdded": "2026-09-08T18:31:03-06:00"
+    "imagen": "assets/productos/22rg.png"
   },
   {
     "nombre": "Lexus Lx570 1/32",
@@ -955,8 +869,7 @@ window.PRODUCTOS = [
     "precio": 195,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/lexus.png",
-    "dateAdded": "2026-09-07T17:01:20-06:00"
+    "imagen": "assets/productos/lexus.png"
   },
   {
     "nombre": "Chevy clasico 1/32",
@@ -966,8 +879,7 @@ window.PRODUCTOS = [
     "precio": 225,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/chevy.png",
-    "dateAdded": "2026-09-06T08:08:47-06:00"
+    "imagen": "assets/productos/chevy.png"
   },
   {
     "nombre": "Lamborghini Rapidos y Furiosos",
@@ -977,8 +889,7 @@ window.PRODUCTOS = [
     "precio": 1350,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/lambo.jpg",
-    "dateAdded": "2026-09-05T08:37:51-06:00"
+    "imagen": "assets/productos/lambo.jpg"
   },
   {
     "nombre": "Mototaxi Roja",
@@ -988,8 +899,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/mototaxi.jpg",
-    "dateAdded": "2026-09-05T15:08:52-06:00"
+    "imagen": "assets/productos/mototaxi.jpg"
   },
   {
     "nombre": "Porsche Dakar",
@@ -999,8 +909,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/por.jpg",
-    "dateAdded": "2026-09-04T17:02:51-06:00"
+    "imagen": "assets/productos/por.jpg"
   },
   {
     "nombre": "Cabezal Freightliner escala",
@@ -1010,8 +919,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/cr.jpg",
-    "dateAdded": "2026-09-03T19:32:37-06:00"
+    "imagen": "assets/productos/cr.jpg"
   },
   {
     "nombre": "Cabezal Freightliner escala",
@@ -1021,8 +929,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/ca.jpg",
-    "dateAdded": "2026-09-01T16:53:59-06:00"
+    "imagen": "assets/productos/ca.jpg"
   },
   {
     "nombre": "Cabezal Freightliner escala",
@@ -1032,8 +939,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/cab.jpg",
-    "dateAdded": "2026-09-01T09:08:27-06:00"
+    "imagen": "assets/productos/cab.jpg"
   },
   {
     "nombre": "Cabezal con pipa escala",
@@ -1043,8 +949,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/pipa.jpg",
-    "dateAdded": "2026-08-30T18:14:10-06:00"
+    "imagen": "assets/productos/pipa.jpg"
   },
   {
     "nombre": "Camioncito control remoto",
@@ -1054,8 +959,7 @@ window.PRODUCTOS = [
     "precio": 795,
     "estado": "Agotado",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/rc1.png",
-    "dateAdded": "2026-08-29T17:35:49-06:00"
+    "imagen": "assets/productos/rc1.png"
   },
   {
     "nombre": "4x4 RC",
@@ -1065,8 +969,7 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Agotado",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/4x4.png",
-    "dateAdded": "2026-08-28T18:30:38-06:00"
+    "imagen": "assets/productos/4x4.png"
   },
   {
     "nombre": "Land Cruiser RC 4x2",
@@ -1076,8 +979,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/landrc.png",
-    "dateAdded": "2026-08-26T13:32:58-06:00"
+    "imagen": "assets/productos/landrc.png"
   },
   {
     "nombre": "Mario RC 4x2",
@@ -1087,8 +989,7 @@ window.PRODUCTOS = [
     "precio": 895,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/mariorc.png",
-    "dateAdded": "2026-08-25T08:21:53-06:00"
+    "imagen": "assets/productos/mariorc.png"
   },
   {
     "nombre": "Bus escolar 4x2 RC",
@@ -1098,8 +999,7 @@ window.PRODUCTOS = [
     "precio": 795,
     "estado": "Agotado",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/busrc.png",
-    "dateAdded": "2026-08-25T16:06:19-06:00"
+    "imagen": "assets/productos/busrc.png"
   },
   {
     "nombre": "Escabadora 4x4 RC",
@@ -1109,8 +1009,7 @@ window.PRODUCTOS = [
     "precio": 1495,
     "estado": "Agotado",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/escavador.jpg",
-    "dateAdded": "2026-08-24T20:35:03-06:00"
+    "imagen": "assets/productos/escavador.jpg"
   },
   {
     "nombre": "KTM Duke 1290",
@@ -1120,8 +1019,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/duke1290.jpg",
-    "dateAdded": "2026-08-24T19:07:06-06:00"
+    "imagen": "assets/productos/duke1290.jpg"
   },
   {
     "nombre": "Yamaha R1",
@@ -1131,8 +1029,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1.jpg",
-    "dateAdded": "2026-08-22T16:12:02-06:00"
+    "imagen": "assets/productos/r1.jpg"
   },
   {
     "nombre": "Yamaha R1",
@@ -1142,8 +1039,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1a.jpg",
-    "dateAdded": "2026-08-21T19:23:29-06:00"
+    "imagen": "assets/productos/r1a.jpg"
   },
   {
     "nombre": "Mini Biker",
@@ -1153,8 +1049,7 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/minibiker.jpg",
-    "dateAdded": "2026-08-21T11:21:14-06:00"
+    "imagen": "assets/productos/minibiker.jpg"
   },
   {
     "nombre": "Hayabusa escala 1/12",
@@ -1164,8 +1059,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/haya.jpg",
-    "dateAdded": "2026-08-20T17:16:25-06:00"
+    "imagen": "assets/productos/haya.jpg"
   },
   {
     "nombre": "Kawasaki Croos 450 escala 1/12",
@@ -1175,8 +1069,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/kawa.jpg",
-    "dateAdded": "2026-08-19T09:10:34-06:00"
+    "imagen": "assets/productos/kawa.jpg"
   },
   {
     "nombre": "H2R mini escala 1/18",
@@ -1186,8 +1079,7 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/h2rmini.jpg",
-    "dateAdded": "2026-08-19T14:10:07-06:00"
+    "imagen": "assets/productos/h2rmini.jpg"
   },
   {
     "nombre": "KTM croos 690 1/12",
@@ -1197,8 +1089,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/ktmcroos.jpg",
-    "dateAdded": "2026-08-17T18:37:53-06:00"
+    "imagen": "assets/productos/ktmcroos.jpg"
   },
   {
     "nombre": "Vstrom escala 1/12",
@@ -1208,8 +1099,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/vstrom.jpg",
-    "dateAdded": "2026-08-16T14:54:24-06:00"
+    "imagen": "assets/productos/vstrom.jpg"
   },
   {
     "nombre": "Honda CB400X escala 1/12",
@@ -1219,8 +1109,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/hondacb400x.jpg",
-    "dateAdded": "2026-08-15T15:56:34-06:00"
+    "imagen": "assets/productos/hondacb400x.jpg"
   },
   {
     "nombre": "BMW - S1000RR",
@@ -1230,7 +1119,6 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Agotado",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/bmws100rr.jpg",
-    "dateAdded": "2026-08-14T10:30:57-06:00"
+    "imagen": "assets/productos/bmws100rr.jpg"
   }
 ];
