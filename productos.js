@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Volqueta Cargadora Con toldera",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1/32",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Más vendido",
+    "imagen": "assets/productos/volqueta-cargadora-con-toldera-mxa55klx.jpg",
+    "precioAnterior": 995,
+    "dateAdded": "2026-12-05T02:19:10-06:00"
+  },
+  {
     "nombre": "Toyota Prado blanca 2025-2026",
     "marca": "Toyota",
     "categoria": "Autos",
