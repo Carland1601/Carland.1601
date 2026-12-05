@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Maquinaria de construcción Escavadora y aplanadora elige una de estas por L 795",
+    "marca": "generic",
+    "categoria": "Maquinaria",
+    "escala": "1/18",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/maquinaria-de-construccion-escavadora-y--mxa59i3m.jpg",
+    "precioAnterior": 1250,
+    "dateAdded": "2026-12-05T02:22:14-06:00"
+  },
+  {
     "nombre": "McQueen, Cruz Ramires escala Grande plástico de control remoto, llantas de goma recargable",
     "marca": "generic",
     "categoria": "Control remoto",
