@@ -2,6 +2,16 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Envoltorio Navideño Listo para entrega",
+    "marca": "Navidad",
+    "categoria": "Otros",
+    "escala": "-",
+    "precio": 45,
+    "estado": "Disponible",
+    "etiqueta": "Novedades",
+    "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg"
+  },
+  {
     "nombre": "Mini coca Colas",
     "marca": "Coca Cola",
     "categoria": "Otros",
