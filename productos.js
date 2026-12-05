@@ -2,6 +2,26 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mack Tractomula Xon 6 personajes de la película en plástico",
+    "marca": "McQueen",
+    "categoria": "Rastras",
+    "escala": "1/32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/mack-tractomula-xon-6-personajes-de-la-p-mxa3xhvi.jpg"
+  },
+  {
+    "nombre": "Mack Plataforma con autos Plástico",
+    "marca": "McQueen",
+    "categoria": "Rastras",
+    "escala": "1/32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/mack-plataforma-con-autos-plastico-mxa3wdk7.jpg"
+  },
+  {
     "nombre": "Envoltorio Navideño Listo para entrega",
     "marca": "Navidad",
     "categoria": "Otros",
