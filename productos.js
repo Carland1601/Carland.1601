@@ -2,6 +2,16 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mini coca Colas",
+    "marca": "Coca Cola",
+    "categoria": "Otros",
+    "escala": "1:90",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mini-coca-colas-mxa3chti.jpg"
+  },
+  {
     "nombre": "Pista Automática De dos niveles",
     "marca": "Original",
     "categoria": "Autos",
