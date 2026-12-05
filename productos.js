@@ -42,7 +42,8 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mini-coca-colas-mxa3chti.jpg"
+    "imagen": "assets/productos/mini-coca-colas-mxa3chti.jpg",
+    "precioAnterior": 350
   },
   {
     "nombre": "Pista Automática De dos niveles",
