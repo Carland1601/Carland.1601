@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Prado 2025-2026",
+    "marca": "Toyota",
+    "categoria": "Autos",
+    "escala": "1/18",
+    "precio": 1595,
+    "estado": "Disponible",
+    "etiqueta": "Precio especial",
+    "imagen": "assets/productos/toyota-prado-2025-2026-mxa53hbj.jpg",
+    "precioAnterior": 2225,
+    "dateAdded": "2026-12-05T02:17:45-06:00"
+  },
+  {
     "nombre": "Mack Tractomula Xon 6 personajes de la película en plástico",
     "marca": "McQueen",
     "categoria": "Rastras",
