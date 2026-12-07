@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa para 40 Hotwells",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-para-40-hotwells-mxdwft0v.jpg",
+    "precioAnterior": 895,
+    "dateAdded": "2026-12-07T17:26:15-06:00"
+  },
+  {
     "nombre": "Bicicleta escala 1/10",
     "marca": "generic",
     "categoria": "Otros",
