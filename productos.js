@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Bicicleta escala 1/10",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:10",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/bicicleta-escala-1-10-mxdwek9f.jpg",
+    "precioAnterior": 350,
+    "dateAdded": "2026-12-07T17:25:17-06:00"
+  },
+  {
     "nombre": "Set de F1 Ferrari completo de metal con Exibidor, desde el año 2010 hasta el 2026",
     "marca": "Burago",
     "categoria": "F1",
