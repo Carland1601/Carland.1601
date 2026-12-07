@@ -16,7 +16,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Repisa para 40 Hotwells con acrílico",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Repisas",
     "escala": "1:64",
     "precio": 995,
     "estado": "Disponible",
