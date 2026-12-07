@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa para 60 Hotwells",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-para-60-hotwells-mxdwk7bh.jpg",
+    "precioAnterior": 1095,
+    "dateAdded": "2026-12-07T17:29:40-06:00"
+  },
+  {
     "nombre": "Repisa para 100 Hotwells con acrílico",
     "marca": "generic",
     "categoria": "Repisas",
