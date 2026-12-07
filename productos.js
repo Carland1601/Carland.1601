@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa de 50 Hotwells con acrílico",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1195,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-de-50-hotwells-con-acrilico-mxdwqima.jpg",
+    "precioAnterior": 1495,
+    "dateAdded": "2026-12-07T17:34:35-06:00"
+  },
+  {
     "nombre": "Repisa de 100 Hotwells versión tráiler",
     "marca": "generic",
     "categoria": "Autos",
