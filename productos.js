@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa de 100 Hotwells versión tráiler",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1195,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-de-100-hotwells-version-trailer-mxdwp4lp.jpg",
+    "precioAnterior": 1295,
+    "dateAdded": "2026-12-07T17:33:30-06:00"
+  },
+  {
     "nombre": "Repisa para 100 Hotwells",
     "marca": "generic",
     "categoria": "Repisas",
