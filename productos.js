@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Repisa para 40 Hotwells",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Repisas",
     "escala": "1:64",
     "precio": 795,
     "estado": "Disponible",
