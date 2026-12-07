@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa de 50 Hotwells Base",
+    "marca": "generic",
+    "categoria": "Repisas",
+    "escala": "1:64",
+    "precio": 895,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-de-50-hotwells-base-mxdwh68g.jpg",
+    "precioAnterior": 995,
+    "dateAdded": "2026-12-07T17:27:18-06:00"
+  },
+  {
     "nombre": "Repisa para 40 Hotwells",
     "marca": "generic",
     "categoria": "Repisas",
