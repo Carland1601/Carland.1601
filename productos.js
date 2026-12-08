@@ -1206,7 +1206,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1a.jpg"
+    "imagen": "assets/productos/r1a.jpg",
+    "stock": 2
   },
   {
     "nombre": "Mini Biker",
