@@ -925,16 +925,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/tn.jpg"
   },
   {
-    "nombre": "Toyota Hilux 1/32 con luz",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:32",
-    "precio": 325,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/hiluxa.jpg"
-  },
-  {
     "nombre": "Toyota land cruiser 70 1/32",
     "marca": "generic",
     "categoria": "Autos",
