@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de McQueen plástico 6 unidades y un Mack cajones corto",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/set-de-mcqueen-plastico-6-unidades-y-un--mxf97c40.jpg",
+    "dateAdded": "2026-12-08T16:11:20-06:00",
+    "stock": 11
+  },
+  {
     "nombre": "McQueen grande",
     "marca": "generic",
     "categoria": "Autos",
