@@ -961,7 +961,8 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/landbe.png",
-    "precioAnterior": 295
+    "precioAnterior": 295,
+    "stock": 12
   },
   {
     "nombre": "Toyota 22r 1/32",
