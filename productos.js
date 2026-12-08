@@ -833,7 +833,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/dorada.jpg"
+    "imagen": "assets/productos/dorada.jpg",
+    "stock": 2
   },
   {
     "nombre": "Toyota Tundra 2025",
