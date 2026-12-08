@@ -651,7 +651,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/HILUX1.28.jpg"
+    "imagen": "assets/productos/HILUX1.28.jpg",
+    "stock": 1
   },
   {
     "nombre": "Mcqueen Control remoto Cars",
