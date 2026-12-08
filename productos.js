@@ -991,7 +991,8 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rr.png"
+    "imagen": "assets/productos/22rr.png",
+    "stock": 10
   },
   {
     "nombre": "Toyota 22r 1/32",
