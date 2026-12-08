@@ -908,7 +908,8 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ln.jpg"
+    "imagen": "assets/productos/ln.jpg",
+    "stock": 6
   },
   {
     "nombre": "Dodge charger srt escala 1969 azul",
