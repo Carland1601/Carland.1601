@@ -977,16 +977,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/22ra.png"
   },
   {
-    "nombre": "Toyota 22r 1/32",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:32",
-    "precio": 325,
-    "estado": "Agotado",
-    "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rg.png"
-  },
-  {
     "nombre": "Lexus Lx570 1/32",
     "marca": "generic",
     "categoria": "Autos",
