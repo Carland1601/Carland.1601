@@ -383,7 +383,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/bingo-juego-de-mesa-murtz5k5.jpg"
+    "imagen": "assets/productos/bingo-juego-de-mesa-murtz5k5.jpg",
+    "stock": 1
   },
   {
     "nombre": "MCQUEEN RUZTEZE",
