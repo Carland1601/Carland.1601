@@ -555,16 +555,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/mcqueenrc.png"
   },
   {
-    "nombre": "Cabesal Plastico Mack de mcqueen",
-    "marca": "Mcqueen",
-    "categoria": "Autos",
-    "escala": "1:36",
-    "precio": 195,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mackcabesalplastico.jpg"
-  },
-  {
     "nombre": "Mack Tractomula Plastica",
     "marca": "Mcqueen",
     "categoria": "Autos",
