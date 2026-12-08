@@ -498,7 +498,8 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-hotwells-premium-alphine-muovrgah.jpg"
+    "imagen": "assets/productos/f1-hotwells-premium-alphine-muovrgah.jpg",
+    "stock": 2
   },
   {
     "nombre": "F1-Mclaren",
