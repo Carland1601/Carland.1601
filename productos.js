@@ -812,7 +812,8 @@ window.PRODUCTOS = [
     "precio": 1250,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lcb.jpg"
+    "imagen": "assets/productos/lcb.jpg",
+    "stock": 11
   },
   {
     "nombre": "Suzuki Jimny verde 1/24",
