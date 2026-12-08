@@ -1184,7 +1184,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/duke1290.jpg"
+    "imagen": "assets/productos/duke1290.jpg",
+    "stock": 1
   },
   {
     "nombre": "Yamaha R1",
