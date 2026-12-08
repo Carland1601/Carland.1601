@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-07T19:14:11-06:00",
+  "actualizado": "2026-12-07T23:13:51-06:00",
   "fotos": [
-    {
-      "imagen": "assets/envios/envio-mxe0acje-ddct.jpg",
-      "texto": "Nuestra empresa es orgullo Santa Barbarenseny un ejemplo de trabajo honesto y sacrificio",
-      "activo": true
-    },
     {
       "imagen": "assets/envios/envio-mxe0afq1-x3k9.jpg",
       "texto": "Decenas de pedidos Diarios",
+      "activo": true
+    },
+    {
+      "imagen": "assets/envios/envio-mxe0acje-ddct.jpg",
+      "texto": "Nuestra empresa es orgullo Santa Barbarenseny un ejemplo de trabajo honesto y sacrificio",
       "activo": true
     },
     {
