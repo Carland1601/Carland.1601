@@ -675,16 +675,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/rolld.jpg"
   },
   {
-    "nombre": "Auto Rc Drift",
-    "marca": "generic",
-    "categoria": "Autos Rc",
-    "escala": "1:24",
-    "precio": 395,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/rcdrift.jpg"
-  },
-  {
     "nombre": "Chiks Hiks 1/64",
     "marca": "generic",
     "categoria": "Autos",
