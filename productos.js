@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux Dible cabina azul 1/32",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 325,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-dible-cabina-azul-1-32-mxfbf37x.jpg",
+    "dateAdded": "2026-12-08T17:13:21-06:00",
+    "stock": 7
+  },
+  {
     "nombre": "22R gris",
     "marca": "generic",
     "categoria": "Autos",
