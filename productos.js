@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "22R gris",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 325,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/22r-gris-mxfbce6g.jpg",
+    "dateAdded": "2026-12-08T17:11:16-06:00",
+    "stock": 5
+  },
+  {
     "nombre": "Bus escolar 1/32",
     "marca": "generic",
     "categoria": "Autos",
