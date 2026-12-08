@@ -1057,16 +1057,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/cab.jpg"
   },
   {
-    "nombre": "Cabezal con pipa escala",
-    "marca": "generic",
-    "categoria": "Rastras",
-    "escala": "1:64",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/pipa.jpg"
-  },
-  {
     "nombre": "Camioncito control remoto",
     "marca": "generic",
     "categoria": "Autos",
