@@ -1160,10 +1160,11 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 395,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Novedades",
     "imagen": "assets/productos/landrc.png",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-08T17:26:03-06:00"
   },
   {
     "nombre": "Mario RC 4x2",
