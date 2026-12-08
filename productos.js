@@ -1097,9 +1097,10 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 1350,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/lambo.jpg"
+    "imagen": "assets/productos/lambo.jpg",
+    "fechaAgotado": "2026-12-08T17:25:51-06:00"
   },
   {
     "nombre": "Mototaxi Roja",
