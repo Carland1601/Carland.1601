@@ -1238,7 +1238,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/h2rmini.jpg"
+    "imagen": "assets/productos/h2rmini.jpg",
+    "stock": 7
   },
   {
     "nombre": "Vstrom escala 1/12",
