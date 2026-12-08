@@ -424,7 +424,8 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/delorean-con-luz-original-de-la-pelicula-mup6o7iv.jpg"
+    "imagen": "assets/productos/delorean-con-luz-original-de-la-pelicula-mup6o7iv.jpg",
+    "stock": 2
   },
   {
     "nombre": "F1 Trailer Ferrari",
