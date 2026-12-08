@@ -54,6 +54,28 @@
   .status{font-size:13px;margin-top:8px}
   .hint{font-size:12px;color:var(--muted)}
   @media(max-width:560px){.grid2{grid-template-columns:1fr}.item img{width:56px;height:56px}}
+
+  /* ---- Pestañas y administración de Envíos ---- */
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;padding:11px 14px;border-radius:12px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .tab.active{color:#fff;background:linear-gradient(135deg,#b9515a,#d0666d);border-color:transparent}
+  .env-preview{position:relative;width:100%;aspect-ratio:16/9;max-height:300px;border-radius:14px;overflow:hidden;background:#ece7e8 center/contain no-repeat;margin-bottom:12px;border:1px solid var(--line)}
+  .env-preview::before{content:"";position:absolute;inset:0;background:var(--pv) center/cover no-repeat;filter:blur(18px) brightness(.55);transform:scale(1.2)}
+  .env-preview img{position:relative;width:100%;height:100%;object-fit:contain}
+  .env-preview .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;text-align:center}
+  .env-preview .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+  .env-item{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .env-item.sel{border-color:var(--soft)}
+  .env-item.off{opacity:.55}
+  .env-item img{width:76px;height:76px;object-fit:cover;border-radius:8px;background:#ece7e8;cursor:pointer}
+  .env-item input[type=text]{font-size:14px;padding:9px 10px}
+  .env-item .row{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--muted)}
+  .env-item .row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .env-item .row input{width:18px;height:18px}
+  .env-item .btns{display:flex;flex-direction:column;gap:5px}
+  .env-item .btns .btn{padding:6px 10px;font-size:13px;min-width:40px}
+  .tag.new{color:#7be0a3}
+  @media(max-width:560px){.env-item{grid-template-columns:60px 1fr}.env-item img{width:60px;height:60px}.env-item .btns{grid-column:1/-1;flex-direction:row}.env-item .btns .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -82,6 +104,12 @@
     <div class="status" id="cfgStatus"></div>
   </section>
 
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="productos" aria-selected="true">Productos</button>
+    <button class="tab" role="tab" data-tab="envios" aria-selected="false">Fotos de Envíos</button>
+  </div>
+
+  <div id="tabProductos">
   <div class="toolbar">
     <input id="q" type="search" placeholder="Buscar producto, marca o categoría…">
     <button class="btn" id="btnReload">↻ Recargar</button>
@@ -89,6 +117,27 @@
   </div>
   <p class="count" id="count">Conectando…</p>
   <div class="list" id="list"></div>
+  </div>
+
+  <div id="tabEnvios" hidden>
+    <section class="panel">
+      <h2>Fotografías del apartado de Envíos</h2>
+      <p>Aquí subes fotos reales de paquetes, pedidos preparados, embalajes y entregas. Se muestran en el primer carrusel de la tienda ("Así recibes tus pedidos"). No modifican las fotos del catálogo. Los cambios se publican al pulsar <b>Guardar cambios</b>.</p>
+      <div class="env-preview" id="envPreview"></div>
+      <div class="field">
+        <label for="eFiles">Agregar fotografías (puedes elegir varias)</label>
+        <input id="eFiles" type="file" accept="image/*" multiple>
+        <span class="hint">Se reducen a 1200 px y se suben a assets/envios/ en tu repositorio. Recomendado: hasta 12 fotos.</span>
+      </div>
+      <p class="count" id="envCount"></p>
+      <div class="list" id="envList"></div>
+      <div class="status" id="envStatus"></div>
+      <div class="row-btns">
+        <button type="button" class="btn" id="envDiscard">↻ Descartar cambios</button>
+        <button type="button" class="btn primary" id="envSave" disabled>Guardar cambios</button>
+      </div>
+    </section>
+  </div>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -385,6 +434,133 @@
     try{pendingImage=await processImage(f);$('preview').src=pendingImage.dataUrl;$('preview').hidden=false;$('formStatus').textContent='';}
     catch(err){pendingImage=null;$('formStatus').textContent='⚠ '+err.message;}
   });
+
+
+  /* ---------- Fotos de ENVÍOS (envios.json + assets/envios/) ---------- */
+  const ENV_FILE='envios.json', ENV_DIR='assets/envios/';
+  let env={fotos:[],loaded:false,dirty:false,sel:0};
+
+  async function fetchEnvios(){
+    try{
+      const j=await api(ENV_FILE);
+      const o=JSON.parse(b64ToUtf8(j.content));
+      const list=Array.isArray(o)?o:(Array.isArray(o.fotos)?o.fotos:[]);
+      return {list,sha:j.sha};
+    }catch(e){
+      if(e.status===404) return {list:[],sha:null};   // todavía no existe: se crea al guardar
+      throw e;
+    }
+  }
+  function setDirty(v){env.dirty=v;$('envSave').disabled=!v;}
+  function envSrc(f){return f._new?f._new.dataUrl:f.imagen;}
+
+  function renderEnvios(){
+    const n=env.fotos.length;
+    if(env.sel>=n) env.sel=Math.max(0,n-1);
+    $('envCount').textContent=n?`${n} foto${n>1?'s':''} · ${env.fotos.filter(f=>f.activo!==false).length} activa${env.fotos.filter(f=>f.activo!==false).length===1?'':'s'}`:'Aún no hay fotos de envíos. Agrega la primera.';
+    $('envList').innerHTML=env.fotos.map((f,i)=>`
+      <div class="env-item${i===env.sel?' sel':''}${f.activo===false?' off':''}" data-i="${i}">
+        <img src="${esc(envSrc(f))}" alt="" data-pick="${i}">
+        <div>
+          <input type="text" data-cap="${i}" maxlength="140" placeholder="Texto o descripción (opcional)" value="${esc(f.texto||'')}">
+          <div class="row">
+            <label><input type="checkbox" data-act-on="${i}" ${f.activo!==false?'checked':''}> Activa</label>
+            ${f._new?'<span class="tag new">Nueva · sin guardar</span>':''}
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn" data-up="${i}" ${i===0?'disabled':''} aria-label="Subir">↑</button>
+          <button class="btn" data-down="${i}" ${i===n-1?'disabled':''} aria-label="Bajar">↓</button>
+          <button class="btn danger" data-rm="${i}" aria-label="Eliminar">✕</button>
+        </div>
+      </div>`).join('');
+    renderEnvPreview();
+  }
+  function renderEnvPreview(){
+    const box=$('envPreview'), f=env.fotos[env.sel];
+    if(!f){box.style.removeProperty('--pv');box.innerHTML='<div class="empty">Vista previa: selecciona o sube una foto</div>';return;}
+    box.style.setProperty('--pv',`url("${envSrc(f).replace(/"/g,'%22')}")`);
+    box.innerHTML=`<img src="${esc(envSrc(f))}" alt="">${f.texto?`<div class="cap">${esc(f.texto)}</div>`:''}`;
+  }
+
+  async function loadEnvios(force){
+    if(!cfg.token){ $('settings').hidden=false; toast('Primero configura la conexión.','err'); return; }
+    if(env.loaded&&!force) return;
+    $('envStatus').textContent='Cargando fotos de envíos…';
+    try{
+      const r=await fetchEnvios();
+      env.fotos=r.list.map(f=>({imagen:f.imagen,texto:f.texto||'',activo:f.activo!==false}));
+      env.loaded=true;env.sel=0;setDirty(false);$('envStatus').textContent='';
+      renderEnvios();
+    }catch(e){$('envStatus').textContent='⚠ '+e.message;}
+  }
+
+  async function saveEnvios(){
+    const st=$('envStatus');$('envSave').disabled=true;
+    try{
+      for(let i=0;i<env.fotos.length;i++){
+        const f=env.fotos[i];
+        if(!f._new) continue;
+        st.textContent=`Subiendo foto ${i+1} de ${env.fotos.length}…`;
+        const fname=`envio-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}.jpg`;
+        await api(ENV_DIR+fname,{method:'PUT',body:JSON.stringify({message:'Admin: foto de envíos '+fname,content:f._new.base64,branch:cfg.branch})});
+        f.imagen=ENV_DIR+fname;delete f._new;
+      }
+      st.textContent='Publicando en GitHub…';
+      const payload={actualizado:isoHonduras(),fotos:env.fotos.map(f=>({imagen:f.imagen,texto:(f.texto||'').trim(),activo:f.activo!==false}))};
+      const content=utf8ToB64(JSON.stringify(payload,null,2)+'\n');
+      let done=false;
+      for(let attempt=0;attempt<3&&!done;attempt++){
+        const cur=await fetchEnvios();
+        try{
+          await api(ENV_FILE,{method:'PUT',body:JSON.stringify(Object.assign({message:'Admin: actualizar fotos de envíos',content,branch:cfg.branch},cur.sha?{sha:cur.sha}:{}))});
+          done=true;
+        }catch(e){ if(e.status===409||e.status===422) continue; throw e; }
+      }
+      if(!done) throw new Error('No se pudo guardar: el archivo cambió varias veces. Intenta de nuevo.');
+      setDirty(false);st.textContent='';renderEnvios();
+      toast('Fotos de envíos guardadas ✔ (puede tardar ~1 min en verse en la tienda)','ok');
+    }catch(err){
+      st.textContent='⚠ '+err.message;$('envSave').disabled=false;renderEnvios();
+    }
+  }
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    const which=t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x=>{const on=x===t;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});
+    $('tabProductos').hidden=which!=='productos';
+    $('tabEnvios').hidden=which!=='envios';
+    if(which==='envios') loadEnvios(false);
+  }));
+  $('eFiles').addEventListener('change',async e=>{
+    const files=[...e.target.files];if(!files.length)return;
+    const st=$('envStatus');let added=0;
+    for(const file of files){
+      try{
+        st.textContent=`Procesando ${added+1} de ${files.length}…`;
+        const img=await processImage(file);
+        env.fotos.push({imagen:'',texto:'',activo:true,_new:img});added++;
+      }catch(err){toast(file.name+': '+err.message,'err');}
+    }
+    e.target.value='';st.textContent='';
+    if(added){env.sel=env.fotos.length-1;setDirty(true);renderEnvios();}
+  });
+  $('envList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-pick],[data-up],[data-down],[data-rm]');if(!b)return;
+    if(b.dataset.pick!==undefined){env.sel=+b.dataset.pick;renderEnvios();return;}
+    if(b.dataset.up!==undefined){const i=+b.dataset.up;if(i>0){[env.fotos[i-1],env.fotos[i]]=[env.fotos[i],env.fotos[i-1]];env.sel=i-1;setDirty(true);renderEnvios();}return;}
+    if(b.dataset.down!==undefined){const i=+b.dataset.down;if(i<env.fotos.length-1){[env.fotos[i+1],env.fotos[i]]=[env.fotos[i],env.fotos[i+1]];env.sel=i+1;setDirty(true);renderEnvios();}return;}
+    if(b.dataset.rm!==undefined){const i=+b.dataset.rm;if(confirm('¿Quitar esta foto del carrusel de Envíos?\n\nEl archivo se conserva en el repositorio.')){env.fotos.splice(i,1);setDirty(true);renderEnvios();}}
+  });
+  $('envList').addEventListener('input',e=>{
+    if(e.target.dataset.cap!==undefined){const i=+e.target.dataset.cap;env.fotos[i].texto=e.target.value;env.sel=i;setDirty(true);renderEnvPreview();}
+  });
+  $('envList').addEventListener('change',e=>{
+    if(e.target.dataset.actOn!==undefined){const i=+e.target.dataset.actOn;env.fotos[i].activo=e.target.checked;setDirty(true);renderEnvios();}
+  });
+  $('envSave').onclick=saveEnvios;
+  $('envDiscard').onclick=()=>{if(!env.dirty||confirm('¿Descartar los cambios sin guardar?'))loadEnvios(true);};
+  window.addEventListener('beforeunload',e=>{if(env.dirty){e.preventDefault();e.returnValue='';}});
 
   fillCfgFields();
   if(cfg.token&&cfg.owner&&cfg.repo){load();}
