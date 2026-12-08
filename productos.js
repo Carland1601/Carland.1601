@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Cibertruck negra",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/cibertruck-negra-mxf8ojkz.jpg",
+    "dateAdded": "2026-12-08T15:56:44-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Cibertruck dorada",
     "marca": "Tesla",
     "categoria": "Autos",
