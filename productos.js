@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Bus escolar 1/32",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 250,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/bus-escolar-1-32-mxfb48r4.jpg",
+    "dateAdded": "2026-12-08T17:04:55-06:00",
+    "stock": 6
+  },
+  {
     "nombre": "Pista de tren Grande",
     "marca": "generic",
     "categoria": "Autos",
