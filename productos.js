@@ -1248,7 +1248,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/vstrom.jpg"
+    "imagen": "assets/productos/vstrom.jpg",
+    "stock": 1
   },
   {
     "nombre": "Honda CB400X escala 1/12",
