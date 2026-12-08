@@ -855,16 +855,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/lcb.jpg"
   },
   {
-    "nombre": "LC300 Negra",
-    "marca": "generic",
-    "categoria": "autos",
-    "escala": "1:24",
-    "precio": 1250,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lcn.jpg"
-  },
-  {
     "nombre": "Suzuki Jimny verde 1/24",
     "marca": "CCA",
     "categoria": "autos",
