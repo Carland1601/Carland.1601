@@ -579,7 +579,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-bronco-azul-muov9by2.jpg"
+    "imagen": "assets/productos/ford-bronco-azul-muov9by2.jpg",
+    "stock": 2
   },
   {
     "nombre": "Ford Ranger Azul",
