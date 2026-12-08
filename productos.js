@@ -664,7 +664,8 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueenset295.jpg"
+    "imagen": "assets/productos/mcqueenset295.jpg",
+    "stock": 5
   },
   {
     "nombre": "Jeep 4X4 RC o control remoto",
