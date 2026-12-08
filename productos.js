@@ -992,7 +992,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/22rr.png",
-    "stock": 10
+    "stock": 20
   },
   {
     "nombre": "Toyota 22r 1/32",
