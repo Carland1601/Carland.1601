@@ -1097,16 +1097,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/mariorc.png"
   },
   {
-    "nombre": "Bus escolar 4x2 RC",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 795,
-    "estado": "Agotado",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/busrc.png"
-  },
-  {
     "nombre": "Escabadora 4x4 RC",
     "marca": "generic",
     "categoria": "Autos",
