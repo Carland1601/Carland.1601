@@ -590,7 +590,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-ranger-azul-muov88ng.jpg"
+    "imagen": "assets/productos/ford-ranger-azul-muov88ng.jpg",
+    "stock": 3
   },
   {
     "nombre": "Ford Raptor blanca",
