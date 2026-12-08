@@ -897,7 +897,8 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/lb.jpg"
+    "imagen": "assets/productos/lb.jpg",
+    "stock": 5
   },
   {
     "nombre": "Land Cruiser Series 200",
