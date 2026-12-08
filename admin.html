@@ -106,6 +106,7 @@
 
   <div class="tabs" role="tablist">
     <button class="tab active" role="tab" data-tab="productos" aria-selected="true">Productos</button>
+    <button class="tab" role="tab" data-tab="agotados" aria-selected="false">Agotados <span id="agoBadge" class="tag" style="margin-left:4px">0</span></button>
     <button class="tab" role="tab" data-tab="envios" aria-selected="false">Fotos de Envíos</button>
   </div>
 
@@ -117,6 +118,15 @@
   </div>
   <p class="count" id="count">Conectando…</p>
   <div class="list" id="list"></div>
+  </div>
+
+  <div id="tabAgotados" hidden>
+    <section class="panel">
+      <h2>Autos y modelos agotados</h2>
+      <p>Aquí aparecen los productos marcados como <b>Agotado</b>, con la fecha en que se agotaron y la fecha en que se agregaron al catálogo. Al marcarlos como disponibles vuelven a la pestaña Productos. Los agotados no se muestran para comprar en la tienda.</p>
+    </section>
+    <p class="count" id="agoCount"></p>
+    <div class="list" id="agoList"></div>
   </div>
 
   <div id="tabEnvios" hidden>
@@ -208,6 +218,11 @@
   function isoHonduras(){ // fecha y hora real de Honduras (UTC-6) en ISO 8601
     return new Date(Date.now()-6*3600*1000).toISOString().slice(0,19)+'-06:00';
   }
+  function fmtFecha(iso){ // 2026-12-07T19:02:44-06:00 -> 07/12/2026 7:02 PM
+    const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso||'');if(!m)return '';
+    let t='';if(m[4]){let h=+m[4];const ap=h>=12?'PM':'AM';h=h%12||12;t=` ${h}:${m[5]} ${ap}`;}
+    return `${m[3]}/${m[2]}/${m[1]}${t}`;
+  }
   function utf8ToB64(str){
     const bytes=new TextEncoder().encode(str);let bin='';
     for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
@@ -262,8 +277,11 @@
   /* ---------- lista ---------- */
   function render(){
     const q=$('q').value.trim().toLowerCase();
-    const rows=products.map((p,i)=>({p,i})).filter(({p})=>!q||[p.nombre,p.marca,p.categoria,p.escala,p.etiqueta].join(' ').toLowerCase().includes(q));
-    $('count').textContent=`${rows.length} de ${products.length} productos`;
+    const all=products.map((p,i)=>({p,i}));
+    const sold=all.filter(({p})=>p.estado==='Agotado');
+    const rows=all.filter(({p})=>p.estado!=='Agotado'&&(!q||[p.nombre,p.marca,p.categoria,p.escala,p.etiqueta].join(' ').toLowerCase().includes(q)));
+    $('count').textContent=`${rows.length} de ${all.length-sold.length} productos disponibles`;
+    renderAgotados(sold);
     $('list').innerHTML=rows.map(({p,i})=>`
       <div class="item">
         <img src="${esc(p.imagen)}" alt="" loading="lazy" onerror="this.style.opacity=.3">
@@ -271,14 +289,50 @@
           <div class="name">${esc(p.nombre)}</div>
           <div class="meta">${esc(p.marca)} · ${esc(p.categoria)} · ${esc(p.escala)}${p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:''}${p.estado==='Agotado'?'<span class="tag out">Agotado</span>':''}</div>
           <div class="price">L. ${Number(p.precio).toLocaleString('es-HN')}${p.precioAnterior?` <s style="color:var(--muted);font-weight:500">L. ${Number(p.precioAnterior).toLocaleString('es-HN')}</s>`:''}</div>
+          <div class="meta">${p.dateAdded?'Agregado: '+fmtFecha(p.dateAdded):'Agregado: sin fecha registrada'}</div>
         </div>
         <div class="actions">
           <button class="btn" data-edit="${i}">Editar</button>
+          <button class="btn" data-sold="${i}">Marcar agotado</button>
           <button class="btn danger" data-del="${i}">Eliminar</button>
         </div>
       </div>`).join('');
     const cats=[...new Set(products.map(p=>p.categoria).filter(Boolean))].sort();
     $('cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  }
+
+  function renderAgotados(sold){
+    sold=sold.slice().sort((a,b)=>String(b.p.fechaAgotado||'').localeCompare(String(a.p.fechaAgotado||'')));
+    $('agoBadge').textContent=sold.length;
+    $('agoCount').textContent=sold.length?`${sold.length} producto${sold.length===1?'':'s'} agotado${sold.length===1?'':'s'}`:'No hay productos agotados.';
+    $('agoList').innerHTML=sold.map(({p,i})=>`
+      <div class="item">
+        <img src="${esc(p.imagen)}" alt="" loading="lazy" style="opacity:.75" onerror="this.style.opacity=.3">
+        <div class="info">
+          <div class="name">${esc(p.nombre)}</div>
+          <div class="meta">${esc(p.marca)} · ${esc(p.categoria)} · ${esc(p.escala)}<span class="tag out">Agotado</span></div>
+          <div class="price">L. ${Number(p.precio).toLocaleString('es-HN')}</div>
+          <div class="meta"><b>Se agotó:</b> ${p.fechaAgotado?fmtFecha(p.fechaAgotado):'sin fecha registrada'} · <b>Agregado:</b> ${p.dateAdded?fmtFecha(p.dateAdded):'sin fecha registrada'}</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-edit="${i}">Editar</button>
+          <button class="btn primary" data-avail="${i}">Marcar disponible</button>
+        </div>
+      </div>`).join('');
+  }
+  async function setEstado(i,estado){
+    const p=products[i];if(!p)return;
+    try{
+      products=await commitChange(list=>{
+        const k=list.findIndex(x=>sameProduct(x,p));
+        if(k<0) throw new Error('Ese producto ya no existe en el catálogo. Recarga la lista.');
+        list[k].estado=estado;
+        if(estado==='Agotado'){ if(!list[k].fechaAgotado) list[k].fechaAgotado=isoHonduras(); }
+        else delete list[k].fechaAgotado;
+        return list;
+      },(estado==='Agotado'?'Admin: agotado ':'Admin: disponible ')+p.nombre);
+      render();toast(estado==='Agotado'?'Marcado como agotado ✔ (pasó a la pestaña Agotados)':'Marcado como disponible ✔','ok');
+    }catch(err){toast(err.message,'err');}
   }
 
   async function load(){
@@ -377,12 +431,15 @@
           const i=list.findIndex(p=>sameProduct(p,orig));
           if(i<0) throw new Error('Ese producto ya no existe en el catálogo (¿lo borraron?). Recarga la lista.');
           const merged=Object.assign({},list[i],data);          // conserva dateAdded y cualquier otro dato
+          if(data.estado==='Agotado'){ if(!merged.fechaAgotado) merged.fechaAgotado=isoHonduras(); }   // fecha en que se marcó agotado
+          else delete merged.fechaAgotado;
           if(anterior===null) delete merged.precioAnterior; else merged.precioAnterior=Math.round(anterior);
           list[i]=merged;
         }else{
           const np=Object.assign({},data);
           if(anterior!==null) np.precioAnterior=Math.round(anterior);
           np.dateAdded=isoHonduras();                            // fecha y hora reales de ingreso
+          if(np.estado==='Agotado') np.fechaAgotado=np.dateAdded;
           list.unshift(np);                                      // los nuevos van arriba
         }
         return list;
@@ -420,8 +477,15 @@
   $('btnReload').onclick=load;
   $('btnNew').onclick=()=>{ if(!cfg.token){$('settings').hidden=false;toast('Primero configura la conexión.','err');return;} openForm(null); };
   $('q').addEventListener('input',render);
+  $('agoList').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(!cfg.token){toast('Primero configura la conexión.','err');return;}
+    if(b.dataset.edit!==undefined) openForm(products[+b.dataset.edit]);
+    if(b.dataset.avail!==undefined) setEstado(+b.dataset.avail,'Disponible');
+  });
   $('list').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sold!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} const p=products[+b.dataset.sold]; if(p&&confirm(`¿Marcar "${p.nombre}" como agotado?`)) setEstado(+b.dataset.sold,'Agotado'); return; }
     if(b.dataset.edit!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} openForm(products[+b.dataset.edit]); }
     if(b.dataset.del!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} onDelete(+b.dataset.del); }
   });
@@ -529,6 +593,7 @@
     const which=t.dataset.tab;
     document.querySelectorAll('.tab').forEach(x=>{const on=x===t;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});
     $('tabProductos').hidden=which!=='productos';
+    $('tabAgotados').hidden=which!=='agotados';
     $('tabEnvios').hidden=which!=='envios';
     if(which==='envios') loadEnvios(false);
   }));
