@@ -1195,7 +1195,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1.jpg"
+    "imagen": "assets/productos/r1.jpg",
+    "stock": 1
   },
   {
     "nombre": "Yamaha R1",
