@@ -485,16 +485,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/ford-ranger-azul-muov88ng.jpg"
   },
   {
-    "nombre": "Freight Rastra escala de Control remoto",
-    "marca": "Truck super speed",
-    "categoria": "Control Remoto",
-    "escala": "1:32",
-    "precio": 1150,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/freight-rastra-escala-de-control-remoto-muov6h8y.jpg"
-  },
-  {
     "nombre": "Ford Raptor blanca",
     "marca": "Maisto",
     "categoria": "Autos",
