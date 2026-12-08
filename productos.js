@@ -1013,7 +1013,8 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/22ra.png"
+    "imagen": "assets/productos/22ra.png",
+    "stock": 21
   },
   {
     "nombre": "Lexus Lx570 1/32",
