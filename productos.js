@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "McQueen grande",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:10",
+    "precio": 195,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mcqueen-grande-mxf94ia9.jpg",
+    "precioAnterior": 250,
+    "dateAdded": "2026-12-08T16:09:09-06:00",
+    "stock": 7
+  },
+  {
     "nombre": "Cibertruck negra",
     "marca": "generic",
     "categoria": "Autos",
