@@ -1016,7 +1016,8 @@ window.PRODUCTOS = [
     "precio": 225,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/chevy.png"
+    "imagen": "assets/productos/chevy.png",
+    "stock": 6
   },
   {
     "nombre": "Lamborghini Rapidos y Furiosos",
