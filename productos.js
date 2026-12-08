@@ -675,16 +675,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/rolld.jpg"
   },
   {
-    "nombre": "Filmore 1/64",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:64",
-    "precio": 325,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/filmore.jpg"
-  },
-  {
     "nombre": "Cabesal Transformer 1/24 Coleccionable",
     "marca": "Jada",
     "categoria": "Autos",
