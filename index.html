@@ -34,8 +34,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
+  <script>
+  /* Edición Navidad: activa solo en fechas navideñas. Desactivar con ?navidad=off */
+  (function(){try{var d=new Date(),y=d.getFullYear(),m=d.getMonth(),day=d.getDate();
+  var on=(m===10&&day>=20)||m===11||(m===0&&day<=7);
+  var q=location.search;if(/navidad=off/.test(q))on=false;if(/navidad=on/.test(q))on=true;
+  if(on)document.documentElement.classList.add('xmas');}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="./christmas.css">
 </head>
 <body>
+  <div class="xmas-lights" aria-hidden="true"></div>
 <div class="topbar">
   <div class="topbar__track">
     <span>🏆 <strong>CARLAND 1601</strong> — LA TIENDA #1 DE VEHÍCULOS DE COLECCIÓN EN HONDURAS</span>
@@ -366,5 +375,6 @@
   <script src="./honduras.js"></script>
   <script src="./productos.js"></script>
   <script src="./script.js"></script>
+  <script src="./christmas.js" defer></script>
 </body>
 </html>
