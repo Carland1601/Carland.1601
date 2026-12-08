@@ -276,18 +276,6 @@ window.PRODUCTOS = [
     "precioAnterior": 350
   },
   {
-    "nombre": "Pista Automática De dos niveles",
-    "marca": "Original",
-    "categoria": "Autos",
-    "escala": "1/32",
-    "precio": 485,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/pista-automatica-de-dos-niveles-mxa0vi6p.jpg",
-    "precioAnterior": 680,
-    "fechaAgotado": "2026-12-08T16:57:42-06:00"
-  },
-  {
     "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
     "marca": "MN",
     "categoria": "Control Remoto",
