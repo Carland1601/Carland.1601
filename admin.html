@@ -166,6 +166,7 @@
         <div class="field"><label for="fCategoria">Categoría</label><input id="fCategoria" list="cats" maxlength="40"><datalist id="cats"></datalist></div>
         <div class="field"><label for="fEscala">Escala</label><input id="fEscala" maxlength="30" placeholder="1:24"></div>
         <div class="field"><label for="fEstado">Estado</label><select id="fEstado"><option>Disponible</option><option>Agotado</option></select></div>
+        <div class="field"><label for="fStock">Unidades disponibles</label><input id="fStock" type="number" inputmode="numeric" min="0" step="1" placeholder="Vacío = sin control"><span class="hint">Si pones 0 pasa a Agotado; si pones 1 o más, a Disponible.</span></div>
         <div class="field"><label for="fPrecio">Precio (L.) *</label><input id="fPrecio" type="number" inputmode="numeric" min="0" step="1"></div>
         <div class="field"><label for="fAnterior">Precio anterior (opcional)</label><input id="fAnterior" type="number" inputmode="numeric" min="0" step="1" placeholder="Solo si hubo rebaja real"></div>
       </div>
@@ -289,7 +290,7 @@
           <div class="name">${esc(p.nombre)}</div>
           <div class="meta">${esc(p.marca)} · ${esc(p.categoria)} · ${esc(p.escala)}${p.etiqueta?`<span class="tag">${esc(p.etiqueta)}</span>`:''}${p.estado==='Agotado'?'<span class="tag out">Agotado</span>':''}</div>
           <div class="price">L. ${Number(p.precio).toLocaleString('es-HN')}${p.precioAnterior?` <s style="color:var(--muted);font-weight:500">L. ${Number(p.precioAnterior).toLocaleString('es-HN')}</s>`:''}</div>
-          <div class="meta">${p.dateAdded?'Agregado: '+fmtFecha(p.dateAdded):'Agregado: sin fecha registrada'}</div>
+          <div class="meta">${p.stock!==undefined&&p.stock!==null?`<b>Quedan: ${p.stock} ${p.stock===1?'unidad':'unidades'}</b> · `:''}${p.dateAdded?'Agregado: '+fmtFecha(p.dateAdded):'Agregado: sin fecha registrada'}</div>
         </div>
         <div class="actions">
           <button class="btn" data-edit="${i}">Editar</button>
@@ -312,21 +313,29 @@
           <div class="name">${esc(p.nombre)}</div>
           <div class="meta">${esc(p.marca)} · ${esc(p.categoria)} · ${esc(p.escala)}<span class="tag out">Agotado</span></div>
           <div class="price">L. ${Number(p.precio).toLocaleString('es-HN')}</div>
-          <div class="meta"><b>Se agotó:</b> ${p.fechaAgotado?fmtFecha(p.fechaAgotado):'sin fecha registrada'} · <b>Agregado:</b> ${p.dateAdded?fmtFecha(p.dateAdded):'sin fecha registrada'}</div>
+          <div class="meta"><b>Se agotó:</b> ${p.fechaAgotado?fmtFecha(p.fechaAgotado):'sin fecha registrada'} · <b>Agregado:</b> ${p.dateAdded?fmtFecha(p.dateAdded):'sin fecha registrada'}${p.stock!==undefined&&p.stock!==null?` · <b>Quedan:</b> ${p.stock}`:''}</div>
         </div>
         <div class="actions">
           <button class="btn" data-edit="${i}">Editar</button>
           <button class="btn primary" data-avail="${i}">Marcar disponible</button>
+          <button class="btn danger" data-del="${i}">Eliminar</button>
         </div>
       </div>`).join('');
   }
   async function setEstado(i,estado){
     const p=products[i];if(!p)return;
+    let units=null;
+    if(estado==='Disponible'&&p.stock!==undefined&&p.stock!==null){
+      const r=prompt('¿Cuántas unidades hay disponibles?','1');if(r===null)return;
+      units=Number(r);if(!Number.isInteger(units)||units<1){toast('Escribe un número entero de 1 o más.','err');return;}
+    }
     try{
       products=await commitChange(list=>{
         const k=list.findIndex(x=>sameProduct(x,p));
         if(k<0) throw new Error('Ese producto ya no existe en el catálogo. Recarga la lista.');
         list[k].estado=estado;
+        if(estado==='Agotado'&&list[k].stock!==undefined) list[k].stock=0;
+        if(units!==null) list[k].stock=units;
         if(estado==='Agotado'){ if(!list[k].fechaAgotado) list[k].fechaAgotado=isoHonduras(); }
         else delete list[k].fechaAgotado;
         return list;
@@ -368,6 +377,7 @@
     $('fEscala').value=p?p.escala:'';
     $('fEstado').value=p?p.estado:'Disponible';
     $('fPrecio').value=p?p.precio:'';
+    $('fStock').value=p&&p.stock!==undefined&&p.stock!==null?p.stock:'';
     $('fAnterior').value=p&&p.precioAnterior?p.precioAnterior:'';
     fillEtiqueta(p?p.etiqueta:'Nuevo');
     const pv=$('preview');
@@ -400,6 +410,9 @@
     const nombre=$('fNombre').value.trim().replace(/\s+/g,' ');
     const precio=Number($('fPrecio').value);
     const anterior=$('fAnterior').value===''?null:Number($('fAnterior').value);
+    const stockRaw=$('fStock').value.trim();
+    const stock=stockRaw===''?null:Number(stockRaw);
+    if(stock!==null&&!(Number.isInteger(stock)&&stock>=0)){st.textContent='⚠ Las unidades deben ser un número entero (0 o más).';return;}
     if(!nombre){st.textContent='⚠ Escribe el nombre.';return;}
     if(!(precio>=0)||$('fPrecio').value===''){st.textContent='⚠ Escribe un precio válido.';return;}
     if(anterior!==null&&!(anterior>precio)){st.textContent='⚠ El precio anterior debe ser mayor al precio actual (o déjalo vacío).';return;}
@@ -420,7 +433,7 @@
         categoria:$('fCategoria').value.trim()||'Autos',
         escala:$('fEscala').value.trim(),
         precio:Math.round(precio),
-        estado:$('fEstado').value,
+        estado:stock===null?$('fEstado').value:(stock===0?'Agotado':'Disponible'),
         etiqueta:$('fEtiqueta').value,
         imagen
       };
@@ -431,6 +444,7 @@
           const i=list.findIndex(p=>sameProduct(p,orig));
           if(i<0) throw new Error('Ese producto ya no existe en el catálogo (¿lo borraron?). Recarga la lista.');
           const merged=Object.assign({},list[i],data);          // conserva dateAdded y cualquier otro dato
+          if(stock===null) delete merged.stock; else merged.stock=stock;
           if(data.estado==='Agotado'){ if(!merged.fechaAgotado) merged.fechaAgotado=isoHonduras(); }   // fecha en que se marcó agotado
           else delete merged.fechaAgotado;
           if(anterior===null) delete merged.precioAnterior; else merged.precioAnterior=Math.round(anterior);
@@ -439,6 +453,7 @@
           const np=Object.assign({},data);
           if(anterior!==null) np.precioAnterior=Math.round(anterior);
           np.dateAdded=isoHonduras();                            // fecha y hora reales de ingreso
+          if(stock!==null) np.stock=stock;
           if(np.estado==='Agotado') np.fechaAgotado=np.dateAdded;
           list.unshift(np);                                      // los nuevos van arriba
         }
@@ -482,6 +497,7 @@
     if(!cfg.token){toast('Primero configura la conexión.','err');return;}
     if(b.dataset.edit!==undefined) openForm(products[+b.dataset.edit]);
     if(b.dataset.avail!==undefined) setEstado(+b.dataset.avail,'Disponible');
+    if(b.dataset.del!==undefined) onDelete(+b.dataset.del);
   });
   $('list').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -489,6 +505,7 @@
     if(b.dataset.edit!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} openForm(products[+b.dataset.edit]); }
     if(b.dataset.del!==undefined){ if(!cfg.token){toast('Primero configura la conexión.','err');return;} onDelete(+b.dataset.del); }
   });
+  $('fStock').addEventListener('input',()=>{const v=$('fStock').value.trim();if(v!==''&&Number(v)>=0)$('fEstado').value=Number(v)===0?'Agotado':'Disponible';});
   $('btnCancel').onclick=closeForm;
   $('modal').addEventListener('mousedown',e=>{if(e.target===$('modal'))closeForm();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm();});
