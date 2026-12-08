@@ -622,7 +622,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/minimackset.jpg"
+    "imagen": "assets/productos/minimackset.jpg",
+    "stock": 11
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
