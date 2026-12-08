@@ -1121,7 +1121,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/por.jpg"
+    "imagen": "assets/productos/por.jpg",
+    "stock": 1
   },
   {
     "nombre": "Cabezal Freightliner escala",
