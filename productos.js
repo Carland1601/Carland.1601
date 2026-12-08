@@ -745,16 +745,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/tverde.jpg"
   },
   {
-    "nombre": "Alfa Romero Giulia GTAm 2021 ",
-    "marca": "Alfa Romero",
-    "categoria": "Autos",
-    "escala": "1:18",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "",
-    "imagen": "assets/productos/alfa.jpg"
-  },
-  {
     "nombre": "Cybertruck Gris 1/32",
     "marca": "generic",
     "categoria": "autos",
