@@ -785,16 +785,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/sto.jpg"
   },
   {
-    "nombre": "Toyota Prado 1/24 blanca",
-    "marca": "CCA",
-    "categoria": "autos",
-    "escala": "1:24",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Oferta",
-    "imagen": "assets/productos/pradob.jpg"
-  },
-  {
     "nombre": "Toyota Prado 1/24 Gris",
     "marca": "CCA",
     "categoria": "autos",
