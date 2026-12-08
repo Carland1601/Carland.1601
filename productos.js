@@ -1227,7 +1227,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/haya.jpg"
+    "imagen": "assets/productos/haya.jpg",
+    "stock": 1
   },
   {
     "nombre": "H2R mini escala 1/18",
