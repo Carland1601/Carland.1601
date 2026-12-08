@@ -675,16 +675,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/rolld.jpg"
   },
   {
-    "nombre": "Chiks Hiks 1/64",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:64",
-    "precio": 325,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/chiks.jpg"
-  },
-  {
     "nombre": "Filmore 1/64",
     "marca": "generic",
     "categoria": "Autos",
