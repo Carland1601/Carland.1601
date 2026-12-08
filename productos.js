@@ -602,7 +602,8 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mcqueenrc.png"
+    "imagen": "assets/productos/mcqueenrc.png",
+    "stock": 5
   },
   {
     "nombre": "Mack Tractomula Plastica",
