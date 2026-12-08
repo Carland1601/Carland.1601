@@ -292,7 +292,8 @@ window.PRODUCTOS = [
     "precio": 4595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg"
+    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg",
+    "stock": 2
   },
   {
     "nombre": "Toyota Land Cruiser Ocre",
