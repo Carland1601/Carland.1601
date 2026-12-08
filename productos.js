@@ -1155,15 +1155,5 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/hondacb400x.jpg"
-  },
-  {
-    "nombre": "BMW - S1000RR",
-    "marca": "BMW",
-    "categoria": "Motos",
-    "escala": "1:12",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/bmws100rr.jpg"
   }
 ];
