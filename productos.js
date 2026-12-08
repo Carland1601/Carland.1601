@@ -998,7 +998,8 @@ window.PRODUCTOS = [
     "precio": 595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tb.jpg"
+    "imagen": "assets/productos/tb.jpg",
+    "stock": 5
   },
   {
     "nombre": "Tundra 1/28 negra 2da generacion",
