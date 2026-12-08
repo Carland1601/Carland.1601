@@ -950,7 +950,8 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/landb.png",
-    "precioAnterior": 295
+    "precioAnterior": 295,
+    "stock": 12
   },
   {
     "nombre": "Toyota land cruiser 70 1/32",
