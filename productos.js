@@ -1137,16 +1137,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/h2rmini.jpg"
   },
   {
-    "nombre": "KTM croos 690 1/12",
-    "marca": "Maisto",
-    "categoria": "Motocicletas",
-    "escala": "1:12",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/ktmcroos.jpg"
-  },
-  {
     "nombre": "Vstrom escala 1/12",
     "marca": "Maisto",
     "categoria": "Motocicletas",
