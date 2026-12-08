@@ -822,7 +822,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-negra.jpg"
+    "imagen": "assets/productos/tacoma-negra.jpg",
+    "stock": 2
   },
   {
     "nombre": "Toyota Tacoma 2025",
