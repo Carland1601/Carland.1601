@@ -467,7 +467,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-naranja-muow7222.jpg"
+    "imagen": "assets/productos/tacoma-3ra-gen-naranja-muow7222.jpg",
+    "stock": 2
   },
   {
     "nombre": "Tacoma 3ra gen negra",
