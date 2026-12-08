@@ -1259,6 +1259,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/hondacb400x.jpg"
+    "imagen": "assets/productos/hondacb400x.jpg",
+    "stock": 2
   }
 ];
