@@ -1067,16 +1067,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/rc1.png"
   },
   {
-    "nombre": "4x4 RC",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 1595,
-    "estado": "Agotado",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/4x4.png"
-  },
-  {
     "nombre": "Land Cruiser RC 4x2",
     "marca": "generic",
     "categoria": "Autos",
