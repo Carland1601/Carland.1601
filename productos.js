@@ -862,7 +862,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tverde.jpg"
+    "imagen": "assets/productos/tverde.jpg",
+    "stock": 2
   },
   {
     "nombre": "Cybertruck Gris 1/32",
