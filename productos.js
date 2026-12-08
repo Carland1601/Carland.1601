@@ -456,7 +456,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-gris-muow8e24.jpg"
+    "imagen": "assets/productos/tacoma-3ra-gen-gris-muow8e24.jpg",
+    "stock": 1
   },
   {
     "nombre": "Tacoma 3ra gen naranja",
