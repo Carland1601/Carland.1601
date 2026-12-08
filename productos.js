@@ -487,7 +487,8 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-hotwells-premium-mclaren-muovt18k.jpg"
+    "imagen": "assets/productos/f1-hotwells-premium-mclaren-muovt18k.jpg",
+    "stock": 2
   },
   {
     "nombre": "F1-Hotwells Premium Alphine",
