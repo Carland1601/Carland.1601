@@ -705,16 +705,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/tc.jpg"
   },
   {
-    "nombre": "Cabesal Transformer 1/24 Coleccionable",
-    "marca": "Jada",
-    "categoria": "Autos",
-    "escala": "1:32",
-    "precio": 1595,
-    "estado": "Agotado",
-    "etiqueta": "Oferta",
-    "imagen": "assets/productos/trans.jpg"
-  },
-  {
     "nombre": "Toyota Tacoma 2025",
     "marca": "Toyota",
     "categoria": "Autos",
