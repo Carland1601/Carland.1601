@@ -1097,16 +1097,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/mariorc.png"
   },
   {
-    "nombre": "Escabadora 4x4 RC",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 1495,
-    "estado": "Agotado",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/escavador.jpg"
-  },
-  {
     "nombre": "KTM Duke 1290",
     "marca": "CCA",
     "categoria": "Motocicletas",
