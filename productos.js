@@ -530,7 +530,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 695,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mistery-box-munuxv1z.jpg"
   },
