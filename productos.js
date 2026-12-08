@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Cibertruck dorada",
+    "marca": "Tesla",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/cibertruck-dorada-mxf8nf2j.jpg",
+    "precioAnterior": 455,
+    "dateAdded": "2026-12-08T15:55:52-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Repisa de 50 Hotwells con acrílico",
     "marca": "generic",
     "categoria": "Autos",
