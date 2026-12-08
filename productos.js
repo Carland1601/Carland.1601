@@ -788,7 +788,8 @@ window.PRODUCTOS = [
     "precio": 1550,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/rolld.jpg"
+    "imagen": "assets/productos/rolld.jpg",
+    "stock": 1
   },
   {
     "nombre": "Cabesal Transformer 1/24 Coleccionable",
