@@ -1077,7 +1077,8 @@ window.PRODUCTOS = [
     "precio": 195,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/lexus.png"
+    "imagen": "assets/productos/lexus.png",
+    "stock": 3
   },
   {
     "nombre": "Chevy clasico 1/32",
