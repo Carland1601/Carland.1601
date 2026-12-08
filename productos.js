@@ -1127,17 +1127,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/haya.jpg"
   },
   {
-    "nombre": "Kawasaki Croos 450 escala 1/12",
-    "marca": "Maisto",
-    "categoria": "Motocicletas",
-    "escala": "1:12",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/kawa.jpg",
-    "precioAnterior": 1500
-  },
-  {
     "nombre": "H2R mini escala 1/18",
     "marca": "CCA",
     "categoria": "Motocicletas",
