@@ -434,7 +434,8 @@ window.PRODUCTOS = [
     "precio": 1695,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-trailer-ferrari-muowz01k.jpg"
+    "imagen": "assets/productos/f1-trailer-ferrari-muowz01k.jpg",
+    "stock": 2
   },
   {
     "nombre": "Tacoma Harley Davison Exclusive",
