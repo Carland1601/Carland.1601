@@ -865,16 +865,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/zv.jpg"
   },
   {
-    "nombre": "Cabesal Clasico 1/32 blanco con luz y sonido",
-    "marca": "generic",
-    "categoria": "Rastras",
-    "escala": "1:32",
-    "precio": 1250,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cb.jpg"
-  },
-  {
     "nombre": "Cabesal Clasico 1/32 negro con luz y sonido",
     "marca": "generic",
     "categoria": "Rastras",
