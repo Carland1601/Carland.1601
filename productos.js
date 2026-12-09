@@ -881,7 +881,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/sto.jpg"
+    "imagen": "assets/productos/sto.jpg",
+    "stock": 1
   },
   {
     "nombre": "Toyota Prado 1/24 Gris",
