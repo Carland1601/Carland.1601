@@ -422,11 +422,12 @@ window.PRODUCTOS = [
     "marca": "MATTEL",
     "categoria": "Autos",
     "escala": "1:64",
-    "precio": 1500,
+    "precio": 1350,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
-    "stock": 3
+    "stock": 3,
+    "precioAnterior": 1500
   },
   {
     "nombre": "DELOREAN CON LUZ ORIGINAL DE LA PELICULA CERTIFICADO",
