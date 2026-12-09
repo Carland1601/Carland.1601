@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "mini biker rojo y negro",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Otros",
     "escala": "1:36",
     "precio": 295,
     "estado": "Disponible",
