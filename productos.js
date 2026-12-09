@@ -1125,11 +1125,10 @@ window.PRODUCTOS = [
     "categoria": "Motocicletas",
     "escala": "1:18",
     "precio": 395,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/duke1290.jpg",
-    "stock": 0,
-    "fechaAgotado": "2026-12-09T09:21:25-06:00"
+    "stock": 4
   },
   {
     "nombre": "Yamaha R1",
