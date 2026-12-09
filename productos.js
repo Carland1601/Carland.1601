@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "mini biker rojo y negro",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:36",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mini-biker-rojo-y-negro-mxg9jyg4.jpg",
+    "dateAdded": "2026-12-09T09:08:57-06:00",
+    "stock": 11
+  },
+  {
     "nombre": "Hilux Doble cabina",
     "marca": "generic",
     "categoria": "Autos",
