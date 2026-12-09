@@ -19,11 +19,12 @@ window.PRODUCTOS = [
     "categoria": "Otros",
     "escala": "1:1",
     "precio": 195,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-casco-llavero-mxga7he9.jpg",
     "dateAdded": "2026-12-09T09:27:15-06:00",
-    "stock": 4
+    "stock": 0,
+    "fechaAgotado": "2026-12-09T12:55:13-06:00"
   },
   {
     "nombre": "mini biker rojo y negro",
