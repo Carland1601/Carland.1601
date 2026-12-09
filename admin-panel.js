@@ -531,11 +531,12 @@
     if (current === 'clientes') renderClients();
     if (current === 'inventario') renderInventory();
     if (current === 'analitica') renderAnalytics();
+    if (current === 'hoy' && !window.CarlandExtra) $('hoyList').innerHTML = '<p class="empty">⚠ No se cargó admin-extra.js. Sube ese archivo (con ese nombre exacto) junto a admin.html.</p>';
     if (window.CarlandExtra) window.CarlandExtra.render(current);
   }
   async function activate(which) {
     if (!PANES.includes(which)) return;
-    current = which;
+    current = which; syncVDate();
     renderAll();
     if (NEEDS_SALES.includes(which) && CONFIGURED && session && !salesLoaded) { await loadSales(); if (current === which) renderAll(); }
     if (!prods().length) { await A.ensureProducts(); if (current === which) renderAll(); }
@@ -568,6 +569,9 @@
   });
   $('vConfirm').addEventListener('click', confirmSale);
   $('vDate').value = today();
+  let vAuto = today();                                          // la "Fecha de venta" avanza sola al cambiar el día (Honduras), salvo que la hayas cambiado a mano
+  function syncVDate() { const t = today(); if (t !== vAuto) { if ($('vDate').value === vAuto) $('vDate').value = t; vAuto = t; } }
+  setInterval(syncVDate, 30000);
   ['hQ', 'hFrom', 'hTo', 'hPay', 'hBank', 'hState'].forEach(id => $(id).addEventListener('input', renderHistory));
   $('hQuick').addEventListener('click', (e) => {
     const b = e.target.closest('[data-range]'); if (!b) return; const r = b.dataset.range, t = today();
