@@ -160,12 +160,26 @@
   }
   @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
+<link rel="stylesheet" href="./admin-panel.css">
+<script src="./supabase-config.js"></script>
 </head>
 <body>
+<div class="gate" id="authGate" hidden>
+  <form class="gate__box" id="authForm">
+    <h2>CARLAND <em>1601</em></h2>
+    <p>Panel administrativo. Entra con tu correo y contraseña.</p>
+    <div class="field"><label for="authEmail">Correo</label><input id="authEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="authPass">Contraseña</label><input id="authPass" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary" id="authBtn" type="submit">Entrar</button>
+    <div class="gate__msg" id="authMsg" role="alert"></div>
+  </form>
+</div>
 <header>
   <h1>CARLAND <em>1601</em> · Admin</h1>
-  <div style="display:flex;gap:8px">
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="who" id="whoEmail"></span>
     <button class="btn" id="btnSettings">⚙ Conexión</button>
+    <button class="btn" id="btnLogout" hidden>Salir</button>
     <a class="btn" href="./index.html" style="text-decoration:none;color:inherit">Ver tienda</a>
   </div>
 </header>
@@ -188,12 +202,93 @@
   </section>
 
   <div class="tabs" role="tablist">
-    <button class="tab active" role="tab" data-tab="productos" aria-selected="true">Productos</button>
+    <button class="tab active" role="tab" data-tab="dashboard" aria-selected="true">📊 Dashboard</button>
+    <button class="tab" role="tab" data-tab="ventas" aria-selected="false">🧾 Nueva venta</button>
+    <button class="tab" role="tab" data-tab="historial" aria-selected="false">📚 Historial</button>
+    <button class="tab" role="tab" data-tab="clientes" aria-selected="false">👥 Clientes</button>
+    <button class="tab" role="tab" data-tab="inventario" aria-selected="false">📦 Inventario</button>
+    <button class="tab" role="tab" data-tab="analitica" aria-selected="false">📈 Analítica</button>
+    <i class="sep"></i>
+    <button class="tab" role="tab" data-tab="productos" aria-selected="false">Productos</button>
     <button class="tab" role="tab" data-tab="agotados" aria-selected="false">Agotados <span id="agoBadge" class="tag" style="margin-left:4px">0</span></button>
     <button class="tab" role="tab" data-tab="envios" aria-selected="false">Fotos de Envíos</button>
   </div>
 
-  <div id="tabProductos">
+  <div class="notice" id="dbNotice" hidden></div>
+
+  <div data-pane="dashboard">
+    <div class="rowhead"><h2>Dashboard</h2><button class="btn sm" id="dashReload">↻ Actualizar</button></div>
+    <div class="kpis" id="dashKpis"></div>
+    <div class="grid-2">
+      <div class="box"><h3>Ventas · últimos 14 días</h3><div id="dashSalesChart"></div></div>
+      <div class="box"><h3>Más vendidos</h3><div id="dashTop"></div></div>
+    </div>
+    <div class="box"><h3>⚠ Agotados y con poco stock</h3><div id="dashAlerts"></div></div>
+  </div>
+
+  <div data-pane="ventas" hidden>
+    <div class="rowhead"><h2>Registrar venta</h2></div>
+    <div class="sellgrid">
+      <div class="box">
+        <div class="grid2">
+          <div class="field"><label for="vName">Nombre del cliente *</label><input id="vName" maxlength="80" autocomplete="off" placeholder="Ej.: Juan Pérez"></div>
+          <div class="field"><label for="vPhone">Teléfono *</label><input id="vPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="9999-9999"></div>
+          <div class="field"><label for="vDate">Fecha de venta *</label><input id="vDate" type="date"></div>
+          <div class="field"><label for="vNote">Nota (opcional)</label><input id="vNote" maxlength="200" placeholder="Ej.: entrega en Santa Bárbara"></div>
+        </div>
+        <h3 style="margin:6px 0 0;font-family:var(--font-display);font-size:20px">Productos de la venta</h3>
+        <div id="vLines"></div>
+        <div class="sumbar"><div><span id="vUnits">0 unidades</span><br><span>Total de la compra</span></div><strong id="vTotal">L. 0</strong></div>
+        <div class="status" id="vStatus" role="status"></div>
+        <div class="row-btns"><button type="button" class="btn primary" id="vConfirm">Confirmar venta y descontar inventario</button></div>
+      </div>
+      <div class="box">
+        <h3>Agregar productos</h3>
+        <input id="vSearch" type="search" placeholder="Buscar producto…">
+        <div class="pickbox" id="vPick"></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-pane="historial" hidden>
+    <div class="rowhead"><h2>Historial de ventas</h2><button class="btn sm" id="hReload">↻ Recargar</button></div>
+    <div class="filters">
+      <div class="field"><label for="hQ">Buscar por nombre o teléfono</label><input id="hQ" type="search" placeholder="Nombre o teléfono…"></div>
+      <div class="field"><label for="hFrom">Desde</label><input id="hFrom" type="date"></div>
+      <div class="field"><label for="hTo">Hasta</label><input id="hTo" type="date"></div>
+    </div>
+    <p class="summary" id="hSummary"></p>
+    <div id="hList"></div>
+  </div>
+
+  <div data-pane="clientes" hidden>
+    <div class="rowhead"><h2>Clientes</h2><button class="btn sm" id="cReload">↻ Recargar</button></div>
+    <div class="field"><label for="cQ">Buscar por nombre o teléfono</label><input id="cQ" type="search" placeholder="Nombre o teléfono…"></div>
+    <p class="summary" id="cSummary"></p>
+    <div id="cList"></div>
+  </div>
+
+  <div data-pane="inventario" hidden>
+    <div class="rowhead"><h2>Inventario de bodega</h2></div>
+    <div class="box" style="margin-bottom:14px"><h3>Valor total de bodega</h3><div id="wh"></div></div>
+    <p class="notice" id="invNoData" hidden></p>
+    <div class="chips" id="invChips"></div>
+    <div class="field"><input id="invQ" type="search" placeholder="Buscar en el inventario…"></div>
+    <p class="count" id="invCount"></p>
+    <div class="list" id="invList"></div>
+  </div>
+
+  <div data-pane="analitica" hidden>
+    <div class="rowhead"><h2>Analítica de productos</h2></div>
+    <div class="grid-2">
+      <div class="box"><h3>Unidades disponibles por tipo</h3><div id="anUnits"></div></div>
+      <div class="box"><h3>Estado del inventario</h3><div id="anStatus"></div></div>
+    </div>
+    <div class="box"><h3>Modelos disponibles por tipo</h3><div id="anModels"></div></div>
+    <div id="anTypes"></div>
+  </div>
+
+  <div id="tabProductos" data-pane="productos" hidden>
   <div class="toolbar">
     <input id="q" type="search" placeholder="Buscar producto, marca o categoría…">
     <button class="btn" id="btnReload">↻ Recargar</button>
@@ -203,7 +298,7 @@
   <div class="list" id="list"></div>
   </div>
 
-  <div id="tabAgotados" hidden>
+  <div id="tabAgotados" data-pane="agotados" hidden>
     <section class="panel">
       <h2>Autos y modelos agotados</h2>
       <p>Aquí aparecen los productos marcados como <b>Agotado</b>, con la fecha en que se agotaron y la fecha en que se agregaron al catálogo. Al marcarlos como disponibles vuelven a la pestaña Productos. Los agotados no se muestran para comprar en la tienda.</p>
@@ -212,7 +307,7 @@
     <div class="list" id="agoList"></div>
   </div>
 
-  <div id="tabEnvios" hidden>
+  <div id="tabEnvios" data-pane="envios" hidden>
     <section class="panel">
       <h2>Fotografías del apartado de Envíos</h2>
       <p>Aquí subes fotos reales de paquetes, pedidos preparados, embalajes y entregas. Se muestran en el primer carrusel de la tienda ("Así recibes tus pedidos"). No modifican las fotos del catálogo. Los cambios se publican al pulsar <b>Guardar cambios</b>.</p>
@@ -383,6 +478,7 @@
       </div>`).join('');
     const cats=[...new Set(products.map(p=>p.categoria).filter(Boolean))].sort();
     $('cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+    document.dispatchEvent(new CustomEvent('carland:products'));
   }
 
   function renderAgotados(sold){
@@ -692,10 +788,9 @@
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     const which=t.dataset.tab;
     document.querySelectorAll('.tab').forEach(x=>{const on=x===t;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});
-    $('tabProductos').hidden=which!=='productos';
-    $('tabAgotados').hidden=which!=='agotados';
-    $('tabEnvios').hidden=which!=='envios';
+    document.querySelectorAll('[data-pane]').forEach(p=>{p.hidden=p.dataset.pane!==which;});
     if(which==='envios') loadEnvios(false);
+    document.dispatchEvent(new CustomEvent('carland:pane',{detail:which}));
   }));
   $('eFiles').addEventListener('change',async e=>{
     const files=[...e.target.files];if(!files.length)return;
@@ -727,10 +822,31 @@
   $('envDiscard').onclick=()=>{if(!env.dirty||confirm('¿Descartar los cambios sin guardar?'))loadEnvios(true);};
   window.addEventListener('beforeunload',e=>{if(env.dirty){e.preventDefault();e.returnValue='';}});
 
-  fillCfgFields();
-  if(cfg.token&&cfg.owner&&cfg.repo){load();}
-  else{$('settings').hidden=false;$('count').textContent='Configura la conexión para ver y editar tu catálogo.';}
+  /* ---------- Puente para el panel de ventas e inventario (admin-panel.js) ---------- */
+  const DBCFG=window.CARLAND_DB||{};
+  const gated=!!(DBCFG.url&&DBCFG.anonKey);
+  function start(){
+    fillCfgFields();
+    if(cfg.token&&cfg.owner&&cfg.repo){load();}
+    else{$('settings').hidden=false;$('count').textContent='Configura la conexión para ver y editar tu catálogo.';}
+  }
+  async function readPublicCatalog(){
+    const r=await fetch('productos.js?t='+Date.now(),{cache:'no-store'});
+    const t=await r.text();const a=t.indexOf('['),b=t.lastIndexOf(']');
+    return JSON.parse(t.slice(a,b+1));
+  }
+  window.CarlandAdmin={
+    esc,toast,isoHonduras,commitChange,fetchProducts:fetchProductsFile,start,
+    get products(){return products;},
+    setProducts(list){products=list;render();},
+    hasToken(){return !!(cfg.token&&cfg.owner&&cfg.repo);},
+    async ensureProducts(){ if(products.length) return; try{products=await readPublicCatalog();render();}catch(e){} },
+    async reloadProducts(){ if(cfg.token&&cfg.owner&&cfg.repo){try{const r=await fetchProductsFile();products=r.list;render();return;}catch(e){}} try{products=await readPublicCatalog();render();}catch(e){} }
+  };
+  let hasSess=false;try{hasSess=!!localStorage.getItem('carland_sb_session');}catch(e){}
+  if(!gated||hasSess) start();
 })();
 </script>
+<script src="./admin-panel.js"></script>
 </body>
 </html>
