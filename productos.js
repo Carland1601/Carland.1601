@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pista de Tren Navideña",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1/32",
+    "precio": 485,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
+    "dateAdded": "2026-12-09T13:13:05-06:00",
+    "stock": 22
+  },
+  {
     "nombre": "MCQUEEN DINICO",
     "marca": "generic",
     "categoria": "Autos",
