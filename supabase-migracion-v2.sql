@@ -1,256 +1,159 @@
 -- =====================================================================
--- CARLAND 1601 · MIGRACIÓN v2
--- Métodos de pago, facturas con número correlativo y cierre de caja.
+-- CARLAND 1601 · MIGRACIÓN v3
+-- Pago con TARJETA y AGENDA DE APARTADOS (abonos, saldo, 10 días hábiles).
 --
 -- Pega TODO este archivo en Supabase > SQL Editor > New query > Run.
 -- Es seguro ejecutarlo más de una vez y NO borra ningún dato existente.
--- Requisito: haber ejecutado antes supabase-schema.sql (tablas base).
+-- Requisito: haber ejecutado antes supabase-schema.sql y supabase-migracion-v2.sql.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 1) VENTAS: método de pago, banco y referencia
---    Las ventas antiguas quedan con metodo_pago = NULL (se muestran como
---    "Sin dato"); no se supone que fueran en efectivo.
+-- 1) TARJETA como método de pago en ventas, facturas y cierres de caja
+--    (banco sigue siendo solo para Transferencia; la referencia puede ser
+--    el N.º de transferencia o la autorización de la tarjeta).
 -- ---------------------------------------------------------------------
-alter table public.ventas add column if not exists metodo_pago      text;
-alter table public.ventas add column if not exists banco            text;
-alter table public.ventas add column if not exists referencia_pago  text;
+alter table public.ventas drop constraint if exists ventas_metodo_pago_chk;
+alter table public.ventas add constraint ventas_metodo_pago_chk
+  check (metodo_pago is null or metodo_pago in ('Efectivo','Transferencia','Tarjeta'));
 
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conname = 'ventas_metodo_pago_chk') then
-    alter table public.ventas add constraint ventas_metodo_pago_chk
-      check (metodo_pago is null or metodo_pago in ('Efectivo','Transferencia'));
-  end if;
+alter table public.ventas drop constraint if exists ventas_referencia_chk;
+alter table public.ventas add constraint ventas_referencia_chk
+  check (referencia_pago is null
+         or (coalesce(metodo_pago,'') in ('Transferencia','Tarjeta')
+             and char_length(referencia_pago) between 1 and 40));
 
-  if not exists (select 1 from pg_constraint where conname = 'ventas_banco_chk') then
-    -- Transferencia => banco obligatorio y válido. Cualquier otro caso => sin banco.
-    alter table public.ventas add constraint ventas_banco_chk
-      check (
-        (coalesce(metodo_pago,'') = 'Transferencia'
-           and coalesce(banco in ('BAC','OCCIDENTE','BAMPAIS','ATLÁNTIDA'), false))
-        or (coalesce(metodo_pago,'') <> 'Transferencia' and banco is null)
-      );
-  end if;
+alter table public.facturas drop constraint if exists facturas_metodo_pago_check;
+alter table public.facturas add constraint facturas_metodo_pago_check
+  check (metodo_pago is null or metodo_pago in ('Efectivo','Transferencia','Tarjeta'));
 
-  if not exists (select 1 from pg_constraint where conname = 'ventas_referencia_chk') then
-    alter table public.ventas add constraint ventas_referencia_chk
-      check (referencia_pago is null
-             or (coalesce(metodo_pago,'') = 'Transferencia'
-                 and char_length(referencia_pago) between 1 and 40));
-  end if;
-end $$;
-
-create index if not exists ventas_metodo_idx on public.ventas (metodo_pago, fecha desc);
+alter table public.cierres_caja add column if not exists tarjeta_total numeric(12,2) not null default 0 check (tarjeta_total >= 0);
+alter table public.cierres_caja add column if not exists tarjeta_n     integer       not null default 0 check (tarjeta_n >= 0);
+alter table public.cierres_caja drop constraint if exists cierres_total_chk;
+alter table public.cierres_caja add constraint cierres_total_chk
+  check (total_vendido = efectivo_ventas + transferencias_total + tarjeta_total + sin_dato_total);
 
 -- ---------------------------------------------------------------------
--- 2) VENTA_ITEMS: categoría (para "Clientes potenciales")
---    Las líneas antiguas quedan en NULL; el panel las clasifica leyendo
---    el catálogo actual por nombre/imagen.
+-- 2) APARTADOS
+--    · apartados        : el pedido (cliente, total, fecha y fecha límite)
+--    · apartado_items   : productos apartados (su inventario se reserva)
+--    · apartado_abonos  : cada pago del cliente (método, banco, referencia)
+--    Lo abonado y lo que debe se calculan sumando los abonos.
 -- ---------------------------------------------------------------------
-alter table public.venta_items add column if not exists categoria text;
-
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conname = 'venta_items_categoria_chk') then
-    alter table public.venta_items add constraint venta_items_categoria_chk
-      check (categoria is null
-             or categoria in ('Autos','Control Remoto','Motocicletas','Rastras','Otros'));
-  end if;
-end $$;
-
--- ---------------------------------------------------------------------
--- 3) FACTURAS
--- ---------------------------------------------------------------------
--- 3a) Datos del negocio que salen en la factura (una sola fila).
---     RTN, CAI y rango quedan VACÍOS: los llenas tú en la pestaña Facturas.
-create table if not exists public.factura_config (
-  id               integer primary key default 1 check (id = 1),
-  nombre_comercial text not null default 'CARLAND.1601' check (char_length(nombre_comercial) between 1 and 80),
-  razon_social     text not null default '' check (char_length(razon_social) <= 120),
-  rtn              text not null default '' check (char_length(rtn) <= 30),
-  cai              text not null default '' check (char_length(cai) <= 60),
-  rango_desde      text not null default '' check (char_length(rango_desde) <= 40),
-  rango_hasta      text not null default '' check (char_length(rango_hasta) <= 40),
-  fecha_limite     date,
-  direccion        text not null default '' check (char_length(direccion) <= 200),
-  telefono         text not null default '' check (char_length(telefono) <= 40),
-  correo           text not null default '' check (char_length(correo) <= 120),
-  prefijo          text not null default '' check (char_length(prefijo) <= 20),
-  pie              text not null default '' check (char_length(pie) <= 300),
-  updated_at       timestamptz not null default now()
-);
-insert into public.factura_config (id) values (1) on conflict (id) do nothing;
-
--- 3b) Contador correlativo (nadie fuera de la función puede tocarlo).
-create table if not exists public.factura_contador (
-  id     integer primary key default 1 check (id = 1),
-  ultimo bigint  not null default 0 check (ultimo >= 0)
-);
-insert into public.factura_contador (id, ultimo) values (1, 0) on conflict (id) do nothing;
-
--- 3c) Facturas emitidas (copia fija de los datos al momento de emitir).
-create table if not exists public.facturas (
+create table if not exists public.apartados (
   id               uuid primary key default gen_random_uuid(),
-  numero           bigint      not null unique,
-  numero_fmt       text        not null unique,
-  venta_id         uuid        not null unique references public.ventas(id) on delete restrict,
-  fecha            date        not null,
-  cliente_nombre   text        not null,
-  cliente_telefono text        not null,
-  total            numeric(12,2) not null check (total >= 0),
-  metodo_pago      text        check (metodo_pago is null or metodo_pago in ('Efectivo','Transferencia')),
-  banco            text        check (banco is null or banco in ('BAC','OCCIDENTE','BAMPAIS','ATLÁNTIDA')),
-  referencia_pago  text,
-  detalle          jsonb       not null,
-  emisor           jsonb       not null default '{}'::jsonb,
-  estado           text        not null default 'emitida' check (estado in ('emitida','anulada')),
-  created_at       timestamptz not null default now()
+  cliente_nombre   text not null,
+  cliente_telefono text not null,
+  fecha            date not null,
+  fecha_limite     date not null,
+  total            numeric(12,2) not null check (total > 0),
+  estado           text not null default 'activo' check (estado in ('activo','completado','perdido','cancelado')),
+  stock_devuelto   boolean not null default false,
+  venta_id         uuid references public.ventas(id) on delete set null,
+  nota             text check (nota is null or char_length(nota) <= 200),
+  created_at       timestamptz not null default now(),
+  constraint apartados_limite_chk check (fecha_limite >= fecha)
 );
-create index if not exists facturas_fecha_idx on public.facturas (fecha desc);
+create index if not exists apartados_estado_idx on public.apartados (estado, fecha_limite);
+create index if not exists apartados_tel_idx    on public.apartados (cliente_telefono);
 
--- Una factura emitida solo puede cambiar de estado (emitida -> anulada).
-create or replace function public.facturas_solo_estado()
+create table if not exists public.apartado_items (
+  id               uuid primary key default gen_random_uuid(),
+  apartado_id      uuid not null references public.apartados(id) on delete cascade,
+  producto_nombre  text not null,
+  producto_imagen  text,
+  precio           numeric(12,2) not null check (precio >= 0),
+  cantidad         integer not null check (cantidad > 0),
+  subtotal         numeric(12,2) not null check (subtotal >= 0),
+  descontado       boolean not null default false,
+  categoria        text check (categoria is null or categoria in ('Autos','Control Remoto','Motocicletas','Rastras','Otros'))
+);
+create index if not exists apartado_items_idx on public.apartado_items (apartado_id);
+
+create table if not exists public.apartado_abonos (
+  id               uuid primary key default gen_random_uuid(),
+  apartado_id      uuid not null references public.apartados(id) on delete cascade,
+  fecha            date not null,
+  monto            numeric(12,2) not null check (monto > 0),
+  metodo_pago      text not null check (metodo_pago in ('Efectivo','Transferencia','Tarjeta')),
+  banco            text,
+  referencia_pago  text,
+  created_at       timestamptz not null default now(),
+  constraint abonos_banco_chk check (
+    (metodo_pago = 'Transferencia' and coalesce(banco in ('BAC','OCCIDENTE','BAMPAIS','ATLÁNTIDA'), false))
+    or (metodo_pago <> 'Transferencia' and banco is null)),
+  constraint abonos_ref_chk check (
+    referencia_pago is null
+    or (metodo_pago in ('Transferencia','Tarjeta') and char_length(referencia_pago) between 1 and 40))
+);
+create index if not exists apartado_abonos_idx on public.apartado_abonos (apartado_id);
+create index if not exists apartado_abonos_fecha_idx on public.apartado_abonos (fecha);
+
+-- Un abono nunca puede pasar de lo que falta por pagar, ni entrar a un apartado cerrado.
+create or replace function public.apartado_abono_valida()
+returns trigger language plpgsql as $$
+declare a public.apartados%rowtype; pagado numeric;
+begin
+  select * into a from public.apartados where id = new.apartado_id for update;
+  if not found then raise exception 'El apartado no existe.'; end if;
+  if a.estado <> 'activo' then raise exception 'El apartado no está activo.'; end if;
+  select coalesce(sum(monto), 0) into pagado from public.apartado_abonos where apartado_id = new.apartado_id;
+  if pagado + new.monto > a.total then raise exception 'El abono es mayor que el saldo pendiente.'; end if;
+  return new;
+end $$;
+
+drop trigger if exists trg_apartado_abono_valida on public.apartado_abonos;
+create trigger trg_apartado_abono_valida
+  before insert on public.apartado_abonos
+  for each row execute function public.apartado_abono_valida();
+
+-- Del apartado solo puede cambiar el estado (y la marca de inventario devuelto).
+create or replace function public.apartados_solo_estado()
 returns trigger language plpgsql as $$
 begin
-  if (new.numero, new.numero_fmt, new.venta_id, new.fecha, new.cliente_nombre, new.cliente_telefono,
-      new.total, new.metodo_pago, new.banco, new.referencia_pago, new.detalle, new.emisor)
+  if (new.cliente_nombre, new.cliente_telefono, new.fecha, new.fecha_limite, new.total)
      is distinct from
-     (old.numero, old.numero_fmt, old.venta_id, old.fecha, old.cliente_nombre, old.cliente_telefono,
-      old.total, old.metodo_pago, old.banco, old.referencia_pago, old.detalle, old.emisor)
+     (old.cliente_nombre, old.cliente_telefono, old.fecha, old.fecha_limite, old.total)
   then
-    raise exception 'Las facturas emitidas no se pueden modificar.';
+    raise exception 'Los datos del apartado no se pueden modificar.';
+  end if;
+  if old.estado <> 'activo' and new.estado is distinct from old.estado then
+    raise exception 'Este apartado ya está cerrado.';
   end if;
   return new;
 end $$;
 
-drop trigger if exists trg_facturas_solo_estado on public.facturas;
-create trigger trg_facturas_solo_estado
-  before update on public.facturas
-  for each row execute function public.facturas_solo_estado();
-
--- Si anulas la venta, su factura queda anulada automáticamente.
-create or replace function public.ventas_anula_factura()
-returns trigger language plpgsql security definer set search_path = public as $$
-begin
-  if new.estado = 'anulada' and old.estado is distinct from 'anulada' then
-    update public.facturas set estado = 'anulada' where venta_id = new.id and estado <> 'anulada';
-  end if;
-  return new;
-end $$;
-
-drop trigger if exists trg_ventas_anula_factura on public.ventas;
-create trigger trg_ventas_anula_factura
-  after update of estado on public.ventas
-  for each row execute function public.ventas_anula_factura();
-
--- 3d) Emisión con número correlativo SIN duplicados.
---     La fila del contador se bloquea al actualizarla, así que dos facturas
---     simultáneas nunca reciben el mismo número. Si la venta ya tiene
---     factura, devuelve esa misma (no crea otra).
-create or replace function public.crear_factura(p_venta_id uuid)
-returns public.facturas
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v   public.ventas%rowtype;
-  cfg public.factura_config%rowtype;
-  f   public.facturas%rowtype;
-  n   bigint;
-  det jsonb;
-begin
-  if auth.uid() is null then
-    raise exception 'Debes iniciar sesión.';
-  end if;
-
-  select * into v from public.ventas where id = p_venta_id for update;
-  if not found then raise exception 'La venta no existe.'; end if;
-  if v.estado = 'anulada' then raise exception 'No se puede facturar una venta anulada.'; end if;
-
-  select * into f from public.facturas where venta_id = p_venta_id;
-  if found then return f; end if;
-
-  select * into cfg from public.factura_config where id = 1;
-
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'producto', producto_nombre, 'cantidad', cantidad,
-           'precio', precio, 'subtotal', subtotal) order by producto_nombre), '[]'::jsonb)
-    into det from public.venta_items where venta_id = p_venta_id;
-
-  update public.factura_contador set ultimo = ultimo + 1 where id = 1 returning ultimo into n;
-
-  insert into public.facturas
-    (numero, numero_fmt, venta_id, fecha, cliente_nombre, cliente_telefono, total,
-     metodo_pago, banco, referencia_pago, detalle, emisor)
-  values
-    (n, coalesce(cfg.prefijo,'') || lpad(n::text, 8, '0'), v.id, v.fecha, v.cliente_nombre,
-     v.cliente_telefono, v.total, v.metodo_pago, v.banco, v.referencia_pago, det,
-     to_jsonb(cfg) - 'id' - 'updated_at')
-  returning * into f;
-
-  return f;
-end $$;
-
-revoke all on function public.crear_factura(uuid) from public, anon;
-grant execute on function public.crear_factura(uuid) to authenticated;
+drop trigger if exists trg_apartados_solo_estado on public.apartados;
+create trigger trg_apartados_solo_estado
+  before update on public.apartados
+  for each row execute function public.apartados_solo_estado();
 
 -- ---------------------------------------------------------------------
--- 4) CIERRE DE CAJA (un cierre por fecha; no se puede editar ni borrar
---    desde el panel. Si te equivocas, corrígelo en Supabase > Table editor).
+-- 3) SEGURIDAD: solo usuarios con sesión (authenticated). anon = nada.
+--    Nada se borra desde el panel; los abonos e items no se editan.
 -- ---------------------------------------------------------------------
-create table if not exists public.cierres_caja (
-  id                   uuid primary key default gen_random_uuid(),
-  fecha                date not null unique,
-  ventas_n             integer       not null check (ventas_n >= 0),
-  efectivo_ventas      numeric(12,2) not null check (efectivo_ventas >= 0),
-  efectivo_n           integer       not null default 0 check (efectivo_n >= 0),
-  transferencias_total numeric(12,2) not null check (transferencias_total >= 0),
-  transferencias_n     integer       not null default 0 check (transferencias_n >= 0),
-  por_banco            jsonb         not null default '{}'::jsonb,
-  sin_dato_total       numeric(12,2) not null default 0 check (sin_dato_total >= 0),
-  sin_dato_n           integer       not null default 0 check (sin_dato_n >= 0),
-  total_vendido        numeric(12,2) not null check (total_vendido >= 0),
-  fondo_inicial        numeric(12,2) not null default 0 check (fondo_inicial >= 0),
-  efectivo_esperado    numeric(12,2) not null check (efectivo_esperado >= 0),
-  efectivo_contado     numeric(12,2) not null check (efectivo_contado >= 0),
-  diferencia           numeric(12,2) not null,
-  notas                text check (notas is null or char_length(notas) <= 500),
-  cerrado_por          text,
-  created_at           timestamptz not null default now(),
-  constraint cierres_total_chk check (total_vendido = efectivo_ventas + transferencias_total + sin_dato_total),
-  constraint cierres_esperado_chk check (efectivo_esperado = fondo_inicial + efectivo_ventas),
-  constraint cierres_diferencia_chk check (diferencia = efectivo_contado - efectivo_esperado)
-);
-create index if not exists cierres_fecha_idx on public.cierres_caja (fecha desc);
+alter table public.apartados       enable row level security;
+alter table public.apartado_items  enable row level security;
+alter table public.apartado_abonos enable row level security;
 
--- ---------------------------------------------------------------------
--- 5) SEGURIDAD: solo usuarios con sesión (authenticated). anon = nada.
--- ---------------------------------------------------------------------
-alter table public.factura_config   enable row level security;
-alter table public.factura_contador enable row level security;
-alter table public.facturas         enable row level security;
-alter table public.cierres_caja     enable row level security;
+drop policy if exists "admin apartados select"       on public.apartados;
+drop policy if exists "admin apartados insert"       on public.apartados;
+drop policy if exists "admin apartados update"       on public.apartados;
+drop policy if exists "admin apartado_items select"  on public.apartado_items;
+drop policy if exists "admin apartado_items insert"  on public.apartado_items;
+drop policy if exists "admin apartado_abonos select" on public.apartado_abonos;
+drop policy if exists "admin apartado_abonos insert" on public.apartado_abonos;
 
-drop policy if exists "admin factura_config select" on public.factura_config;
-drop policy if exists "admin factura_config update" on public.factura_config;
-drop policy if exists "admin facturas select"       on public.facturas;
-drop policy if exists "admin cierres select"        on public.cierres_caja;
-drop policy if exists "admin cierres insert"        on public.cierres_caja;
+create policy "admin apartados select"       on public.apartados       for select to authenticated using (true);
+create policy "admin apartados insert"       on public.apartados       for insert to authenticated with check (true);
+create policy "admin apartados update"       on public.apartados       for update to authenticated using (true) with check (true);
+create policy "admin apartado_items select"  on public.apartado_items  for select to authenticated using (true);
+create policy "admin apartado_items insert"  on public.apartado_items  for insert to authenticated with check (true);
+create policy "admin apartado_abonos select" on public.apartado_abonos for select to authenticated using (true);
+create policy "admin apartado_abonos insert" on public.apartado_abonos for insert to authenticated with check (true);
 
-create policy "admin factura_config select" on public.factura_config for select to authenticated using (true);
-create policy "admin factura_config update" on public.factura_config for update to authenticated using (true) with check (id = 1);
-create policy "admin facturas select"       on public.facturas       for select to authenticated using (true);
-create policy "admin cierres select"        on public.cierres_caja   for select to authenticated using (true);
-create policy "admin cierres insert"        on public.cierres_caja   for insert to authenticated with check (true);
--- factura_contador: sin políticas => ningún usuario del panel puede leerlo ni cambiarlo directo.
+revoke all on public.apartados, public.apartado_items, public.apartado_abonos from anon;
+revoke delete, truncate on public.apartados from authenticated;
+revoke update, delete, truncate on public.apartado_items, public.apartado_abonos from authenticated;
 
-revoke all on public.factura_config, public.factura_contador, public.facturas, public.cierres_caja from anon;
-revoke all on public.factura_contador from authenticated;
-revoke insert, delete, truncate on public.factura_config from authenticated;
-revoke insert, update, delete, truncate on public.facturas from authenticated;
-revoke update, delete, truncate on public.cierres_caja from authenticated;
-
--- Avisa a la API de Supabase que hay columnas/tablas/funciones nuevas.
+-- Avisa a la API de Supabase que hay columnas/tablas nuevas.
 notify pgrst, 'reload schema';
