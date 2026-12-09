@@ -1167,7 +1167,8 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/minibiker.jpg"
+    "imagen": "assets/productos/mini-biker-mxg9pmua.jpg",
+    "stock": 14
   },
   {
     "nombre": "Hayabusa escala 1/12",
