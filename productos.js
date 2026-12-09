@@ -768,7 +768,8 @@ window.PRODUCTOS = [
     "precio": 2995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/baja1.10rc.jpg"
+    "imagen": "assets/productos/baja1.10rc.jpg",
+    "stock": 3
   },
   {
     "nombre": "Antorcha Minecraft decoracion de habitacion",
