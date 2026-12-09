@@ -751,31 +751,35 @@ function createProductModal() {
   modal.className = 'product-modal';
   modal.setAttribute('aria-hidden', 'true');
   modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'productModalName');
   modal.innerHTML = `
     <div class="product-modal__overlay" id="productModalOverlay"></div>
     <div class="product-modal__content">
-      <button class="product-modal__close" id="productModalClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <button class="product-modal__close" id="productModalClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <div class="product-modal__body">
-        <div class="product-modal__image" id="productModalImage"><img src="" alt="" id="productModalImg"></div>
+        <div class="product-modal__image" id="productModalImage"><img src="" alt="" id="productModalImg" decoding="async"></div>
         <div class="product-modal__details">
           <div class="product-modal__label" id="productModalLabel"></div>
           <h2 class="product-modal__name" id="productModalName"></h2>
           <p class="product-modal__brand" id="productModalBrand"></p>
+          <div class="product-modal__price"><span class="price-label">Precio</span><span class="price-value" id="productModalPrice">L. 0</span></div>
           <div class="product-modal__specs">
             <div class="spec-item"><span class="spec-label">Categoría</span><span class="spec-value" id="productModalCategory"></span></div>
-            <div class="spec-item"><span class="spec-label">Escala</span><span class="spec-value" id="productModalScale"></span></div>
+            <div class="spec-item" id="productModalScaleItem"><span class="spec-label">Escala</span><span class="spec-value" id="productModalScale"></span></div>
             <div class="spec-item"><span class="spec-label">Estado</span><span class="spec-value" id="productModalStatus"></span></div>
+            <div class="spec-item" id="productModalStockItem" hidden><span class="spec-label">Unidades</span><span class="spec-value" id="productModalStock"></span></div>
           </div>
+          <p class="product-modal__desc" id="productModalDesc" hidden></p>
           <div class="product-modal__buy">
-          <div class="product-modal__price"><span class="price-label">Precio</span><span class="price-value" id="productModalPrice">L. 0</span></div>
-          <div class="product-modal__buttons">
-            <button class="product-modal__addBtn" id="productModalAddBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Agregar al carrito
-            </button>
-            <button class="product-modal__buyBtn" id="productModalBuyBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Comprar por WhatsApp
-            </button>
-          </div>
+            <div class="product-modal__buttons">
+              <button class="product-modal__addBtn" id="productModalAddBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Agregar al carrito
+              </button>
+              <button class="product-modal__buyBtn" id="productModalBuyBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Comprar por WhatsApp
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -816,6 +820,18 @@ function openProductModal(product) {
   document.getElementById('productModalCategory').textContent = product.categoria;
   document.getElementById('productModalScale').textContent = product.escala;
   document.getElementById('productModalStatus').textContent = product.estado;
+  document.getElementById('productModalStatus').dataset.state = product.estado === 'Agotado' ? 'out' : 'ok';
+  document.getElementById('productModalScaleItem').hidden = !product.escala;
+  // Opcionales: descripción y unidades (solo se muestran si el producto las trae)
+  const descTxt = String(product.descripcion || product.descripción || '').trim();
+  const descEl = document.getElementById('productModalDesc');
+  descEl.textContent = descTxt; descEl.hidden = !descTxt;
+  const unitsRaw = product.unidades ?? product.stock ?? product.existencias;
+  const unitsN = (unitsRaw === '' || unitsRaw == null) ? NaN : Number(unitsRaw);
+  const stockItem = document.getElementById('productModalStockItem');
+  const showUnits = Number.isFinite(unitsN) && unitsN > 0 && product.estado !== 'Agotado';
+  stockItem.hidden = !showUnits;
+  if (showUnits) document.getElementById('productModalStock').textContent = unitsN === 1 ? 'Última unidad' : unitsN + ' disponibles';
   const modalPrice = document.getElementById('productModalPrice');
   const disc = discountInfo(product);
   modalPrice.innerHTML = disc
