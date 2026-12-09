@@ -266,7 +266,8 @@ window.PRODUCTOS = [
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/maquinaria-de-construccion-escavadora-y--mxa59i3m.jpg",
     "precioAnterior": 1250,
-    "dateAdded": "2026-12-05T02:22:14-06:00"
+    "dateAdded": "2026-12-05T02:22:14-06:00",
+    "stock": 4
   },
   {
     "nombre": "McQueen, Cruz Ramires escala Grande plástico de control remoto, llantas de goma recargable",
