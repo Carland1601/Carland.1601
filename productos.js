@@ -1107,7 +1107,8 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/cab.jpg"
+    "imagen": "assets/productos/cab.jpg",
+    "stock": 1
   },
   {
     "nombre": "Mario RC 4x2",
