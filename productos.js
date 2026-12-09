@@ -429,16 +429,6 @@ window.PRODUCTOS = [
     "stock": 2
   },
   {
-    "nombre": "Tacoma Harley Davison Exclusive",
-    "marca": "Maisto",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 1150,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-harley-davison-exclusive-muoweasl.jpg"
-  },
-  {
     "nombre": "Tacoma 3ra gen Gris",
     "marca": "Maisto",
     "categoria": "Autos",
