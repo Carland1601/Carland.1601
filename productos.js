@@ -277,7 +277,8 @@ window.PRODUCTOS = [
     "etiqueta": "Precio especial",
     "imagen": "assets/productos/toyota-prado-2025-2026-mxa53hbj.jpg",
     "precioAnterior": 2225,
-    "dateAdded": "2026-12-05T02:17:45-06:00"
+    "dateAdded": "2026-12-05T02:17:45-06:00",
+    "stock": 1
   },
   {
     "nombre": "Mack Tractomula Xon 6 personajes de la película en plástico",
