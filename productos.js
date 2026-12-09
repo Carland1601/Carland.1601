@@ -265,7 +265,8 @@ window.PRODUCTOS = [
     "etiqueta": "Más vendido",
     "imagen": "assets/productos/volqueta-cargadora-con-toldera-mxa55klx.jpg",
     "precioAnterior": 995,
-    "dateAdded": "2026-12-05T02:19:10-06:00"
+    "dateAdded": "2026-12-05T02:19:10-06:00",
+    "stock": 2
   },
   {
     "nombre": "Toyota Prado blanca 2025-2026",
