@@ -324,16 +324,6 @@ window.PRODUCTOS = [
     "precioAnterior": 350
   },
   {
-    "nombre": "Toyota Land Cruiser Profesional Modificada Negra",
-    "marca": "MN",
-    "categoria": "Control Remoto",
-    "escala": "1:12",
-    "precio": 4995,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-profesional-modifica-mx5i8u6o.jpg"
-  },
-  {
     "nombre": "Toyota Land Cruiser RC Café Calsico",
     "marca": "MN",
     "categoria": "Control Remoto",
