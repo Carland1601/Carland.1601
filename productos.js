@@ -672,16 +672,6 @@ window.PRODUCTOS = [
     "stock": 5
   },
   {
-    "nombre": "Mack Tractomula Plastica",
-    "marca": "Mcqueen",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 395,
-    "estado": "Disponible",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/macktractomula.jpg"
-  },
-  {
     "nombre": "Mack Set plastico",
     "marca": "Mcqueen",
     "categoria": "Autos",
