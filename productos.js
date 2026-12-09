@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "par de baterisa doble AA",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Otros",
     "escala": "X",
     "precio": 15,
     "estado": "Disponible",
