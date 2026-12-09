@@ -756,7 +756,8 @@ window.PRODUCTOS = [
     "precio": 295,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/antorcha.png"
+    "imagen": "assets/productos/antorcha.png",
+    "stock": 21
   },
   {
     "nombre": "Rolls-Royce Spectre",
