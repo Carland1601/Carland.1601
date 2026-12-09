@@ -324,7 +324,8 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
-    "precioAnterior": 55
+    "precioAnterior": 55,
+    "stock": 100
   },
   {
     "nombre": "Mini coca Colas",
