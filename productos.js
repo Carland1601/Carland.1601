@@ -1087,7 +1087,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Novedades",
     "imagen": "assets/productos/cr.jpg",
-    "stock": 1
+    "stock": 2
   },
   {
     "nombre": "Cabezal Freightliner escala",
