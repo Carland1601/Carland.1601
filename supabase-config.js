@@ -11,6 +11,6 @@
    (productos, agotados y fotos de envíos).
    ========================================================= */
 window.CARLAND_DB = {
-  url: "",      // ej.: "https://olrkzspkliempwnmtowg.supabase.co/rest/v1/"
-  anonKey: ""   // ej.: "sb_publishable_RwcybgBQAtmD0FCKVODB9w_4YZXiUT2"
+  url: "https://olrkzspkliempwnmtowg.supabase.co",
+  anonKey: "sb_publishable_RwcybgBQAtmD0FCKVODB9w_4YZXiUT2"
 };
