@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T23:13:51-06:00",
+  "actualizado": "2026-12-09T02:21:01-06:00",
   "fotos": [
     {
       "imagen": "assets/envios/envio-mxe0afq1-x3k9.jpg",
@@ -24,6 +24,11 @@
     {
       "imagen": "assets/envios/envio-mxe0amlp-fn6h.jpg",
       "texto": "Así o más claro ?",
+      "activo": true
+    },
+    {
+      "imagen": "assets/envios/envio-mxfuzdmi-qrrr.jpg",
+      "texto": "",
       "activo": true
     }
   ]
