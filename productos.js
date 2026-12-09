@@ -742,16 +742,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/baja1.10rc.jpg"
   },
   {
-    "nombre": "Rolls-Royce Spectre",
-    "marca": "Rolls-Royce",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 1550,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/roll.jpg"
-  },
-  {
     "nombre": "Antorcha Minecraft decoracion de habitacion",
     "marca": "Minecraft",
     "categoria": "Otros",
