@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-biker-rojo-y-negro-mxg9jyg4.jpg",
     "dateAdded": "2026-12-09T09:08:57-06:00",
-    "stock": 11
+    "stock": 10
   },
   {
     "nombre": "Hilux Doble cabina",
@@ -325,7 +325,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 100
+    "stock": 99
   },
   {
     "nombre": "Mini coca Colas",
@@ -1133,10 +1133,11 @@ window.PRODUCTOS = [
     "categoria": "Motocicletas",
     "escala": "1:18",
     "precio": 395,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/duke1290.jpg",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-09T09:21:25-06:00"
   },
   {
     "nombre": "Yamaha R1",
