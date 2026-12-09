@@ -1,6 +1,7 @@
 /* =========================================================
    CARLAND 1601 — PANEL DE VENTAS E INVENTARIO
-   Dashboard, registro de ventas, historial, clientes, inventario y analítica.
+   Dashboard, ventas, historial, clientes, inventario y analítica.
+   v2: método de pago, factura, ventas diarias (los módulos nuevos están en admin-extra.js).
    · Existencias y precios: productos.js (vía la conexión de GitHub del admin).
    · Ventas y clientes: Supabase (REST directo, sin librerías), protegido con
      contraseña (Supabase Auth) y reglas de seguridad RLS.
@@ -33,6 +34,11 @@
     if (cat === 'Control Remoto' || /(^|[^a-z0-9])rc([^a-z0-9]|$)/.test(name) || name.includes('control remoto')) return 'Control Remoto';
     return cat;
   }
+  const BANKS = ['BAC', 'OCCIDENTE', 'BAMPAIS', 'ATLÁNTIDA'];
+  const GROUPS = ['Autos', 'Control Remoto', 'Motocicletas', 'Rastras', 'Otros'];
+  function groupOf(p) { const t = typeOf(p); return GROUPS.includes(t) ? t : 'Otros'; }   // F1, Repisas, Maquinaria… => Otros
+  const payOf = (s) => s.metodo_pago || 'Sin dato';
+  const invOf = (s) => { const f = s.facturas; return Array.isArray(f) ? (f[0] || null) : (f || null); };
   /* existencias reales: número o null (sin control) */
   function stockOf(p) {
     if (!p) return null;
@@ -62,6 +68,7 @@
     return /^[2389]\d{7}$/.test(d) ? d.slice(0, 4) + '-' + d.slice(4) : null;
   }
   const today = () => A.isoHonduras().slice(0, 10);
+  function addDays(d, n) { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
   function fmtDate(d) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; }
   const imgTag = (src, cls) => `<img class="${cls || 'pimg'}" src="${esc(src)}" alt="" loading="lazy" onerror="this.style.opacity=.25">`;
 
@@ -102,7 +109,7 @@
     if (r.status === 401) { try { await refresh(); r = await go(); } catch (e) { showGate('Tu sesión venció. Entra de nuevo.'); throw new Error('Sesión vencida'); } }
     if (!r.ok) {
       let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch (e) {}
-      if (/relation .* does not exist|schema cache/i.test(m)) m = 'Las tablas no existen todavía. Ejecuta supabase-schema.sql en Supabase (SQL Editor).';
+      if (/schema cache|could not find|does not exist/i.test(m)) m = 'Falta ejecutar la migración en Supabase (SQL Editor): primero supabase-schema.sql (si es la primera vez) y luego supabase-migracion-v2.sql. Detalle: ' + m;
       throw new Error(m || 'Error de base de datos (' + r.status + ').');
     }
     const t = await r.text();
@@ -125,20 +132,28 @@
   /* =========================================================
      DATOS: ventas (con sus productos)
      ========================================================= */
-  let sales = [], salesLoaded = false, salesError = '';
+  let sales = [], salesLoaded = false, salesError = '', v2 = true;   // v2 = false => falta supabase-migracion-v2.sql
+  async function fetchAllSales(sel) {
+    let all = [], off = 0;
+    for (let i = 0; i < 50; i++) {
+      const page = await db(`ventas?select=${sel}&order=fecha.desc,created_at.desc&limit=1000&offset=${off}`);
+      all = all.concat(page || []);
+      if (!page || page.length < 1000) break;
+      off += 1000;
+    }
+    return all;
+  }
   async function loadSales(force) {
     if (!CONFIGURED || !session) return;
     if (salesLoaded && !force) return;
     salesError = '';
     try {
-      let all = [], off = 0;
-      for (let i = 0; i < 50; i++) {
-        const page = await db(`ventas?select=*,venta_items(*)&order=fecha.desc,created_at.desc&limit=1000&offset=${off}`);
-        all = all.concat(page || []);
-        if (!page || page.length < 1000) break;
-        off += 1000;
+      try { sales = await fetchAllSales('*,venta_items(*),facturas(id,numero_fmt,estado)'); v2 = true; }
+      catch (e) {
+        if (!/migraci/i.test(e.message)) throw e;                 // solo si falta la migración v2
+        sales = await fetchAllSales('*,venta_items(*)'); v2 = false;
       }
-      sales = all; salesLoaded = true;
+      salesLoaded = true;
     } catch (e) { salesError = e.message; sales = []; salesLoaded = false; }
   }
   const okSales = () => sales.filter(s => s.estado !== 'anulada');
@@ -303,6 +318,12 @@
      REGISTRAR VENTA
      ========================================================= */
   let lines = [];
+  let payMethod = null;
+  function renderPay() {
+    document.querySelectorAll('#vPaySeg [data-pay]').forEach(b => { const on = b.dataset.pay === payMethod; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $('vTransfer').hidden = payMethod !== 'Transferencia';
+  }
+  function resetPay() { payMethod = null; $('vBank').value = ''; $('vRef').value = ''; $('vInvoice').checked = false; renderPay(); }
   function renderPicker() {
     const q = norm($('vSearch').value);
     const list = prods().filter(p => p.estado !== 'Agotado' && stockOf(p) !== 0 && (!q || norm([p.nombre, p.marca, p.categoria].join(' ')).includes(q))).slice(0, 40);
@@ -339,6 +360,16 @@
     if (!tel) { st.textContent = '⚠ Teléfono inválido (8 dígitos, ej.: 9999-9999).'; return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { st.textContent = '⚠ Elige la fecha de venta.'; return; }
     if (!lines.length) { st.textContent = '⚠ Agrega al menos un producto.'; return; }
+    if (payMethod !== 'Efectivo' && payMethod !== 'Transferencia') { st.textContent = '⚠ Elige el método de pago (Efectivo o Transferencia).'; return; }
+    let banco = null, refPago = null;
+    if (payMethod === 'Transferencia') {
+      banco = $('vBank').value;
+      if (!BANKS.includes(banco)) { st.textContent = '⚠ Elige el banco de la transferencia.'; return; }
+      refPago = $('vRef').value.trim().replace(/\s+/g, ' ').slice(0, 40) || null;
+      if (refPago && !/^[\w\-./ #]+$/.test(refPago)) { st.textContent = '⚠ La referencia solo puede llevar letras, números y - . / #'; return; }
+      if (refPago && sales.some(x => x.estado !== 'anulada' && x.banco === banco && x.referencia_pago === refPago) && !confirm('Ya existe una venta con la referencia "' + refPago + '" en ' + banco + '.\n¿Registrar de todos modos?')) return;
+    }
+    const wantInvoice = $('vInvoice').checked;
     for (const l of lines) {
       if (!(l.q >= 1) || !Number.isInteger(l.q)) { st.textContent = '⚠ Revisa las cantidades.'; return; }
       if (!(l.price >= 0)) { st.textContent = '⚠ Revisa los precios.'; return; }
@@ -362,10 +393,10 @@
       const total = Math.round(lineTotal() * 100) / 100;
       const cl = await db('clientes?on_conflict=telefono', { method: 'POST', prefer: 'resolution=merge-duplicates,return=representation', body: { nombre, telefono: tel } });
       const clienteId = cl && cl[0] ? cl[0].id : null;
-      const v = await db('ventas', { method: 'POST', prefer: 'return=representation', body: { cliente_id: clienteId, cliente_nombre: nombre, cliente_telefono: tel, fecha, total, nota: $('vNote').value.trim() || null, stock_aplicado: !trackedLines.length } });
+      const v = await db('ventas', { method: 'POST', prefer: 'return=representation', body: { cliente_id: clienteId, cliente_nombre: nombre, cliente_telefono: tel, fecha, total, nota: $('vNote').value.trim() || null, metodo_pago: payMethod, banco, referencia_pago: refPago, stock_aplicado: !trackedLines.length } });
       saleId = v[0].id;
       try {
-        await db('venta_items', { method: 'POST', body: lines.map(l => ({ venta_id: saleId, producto_nombre: l.p.nombre, producto_imagen: l.p.imagen, precio: l.price, cantidad: l.q, subtotal: Math.round(l.price * l.q * 100) / 100, descontado: l.max !== null })) });
+        await db('venta_items', { method: 'POST', body: lines.map(l => ({ venta_id: saleId, producto_nombre: l.p.nombre, producto_imagen: l.p.imagen, precio: l.price, cantidad: l.q, subtotal: Math.round(l.price * l.q * 100) / 100, descontado: l.max !== null, categoria: groupOf(l.p) })) });
       } catch (e) { await db(`ventas?id=eq.${saleId}`, { method: 'DELETE' }).catch(() => {}); throw e; }
       // 3) descontar inventario
       let warn = '';
@@ -376,11 +407,21 @@
           await db(`ventas?id=eq.${saleId}`, { method: 'PATCH', body: { stock_aplicado: true } });
         } catch (e) { warn = 'La venta se guardó, pero NO se pudo descontar el inventario (' + e.message + '). Pulsa "Reintentar descuento" en el Historial.'; }
       }
+      // 4) factura (opcional)
+      let invoice = null;
+      if (wantInvoice) {
+        setBusy(true, 'Generando factura…');
+        try {
+          if (!window.CarlandExtra) throw new Error('módulo de facturas no cargado');
+          invoice = await window.CarlandExtra.createInvoice(saleId);
+        } catch (e) { warn += (warn ? ' ' : '') + 'La venta se guardó, pero la factura NO se generó (' + e.message + '). Puedes generarla desde el Historial.'; }
+      }
       lines = []; $('vName').value = ''; $('vPhone').value = ''; $('vNote').value = ''; $('vDate').value = today();
-      renderLines(); renderPicker();
+      resetPay(); renderLines(); renderPicker();
       await loadSales(true);
-      A.toast(warn || 'Venta registrada ✔ Inventario actualizado', warn ? 'err' : 'ok');
+      A.toast(warn || ('Venta registrada ✔' + (invoice ? ' Factura ' + invoice.numero_fmt : ' Inventario actualizado')), warn ? 'err' : 'ok');
       $('vStatus').textContent = warn ? '⚠ ' + warn : '';
+      if (invoice) window.CarlandExtra.showInvoice(invoice);
     } catch (e) { st.textContent = '⚠ ' + e.message; }
     finally { $('vConfirm').disabled = false; if (!$('vStatus').textContent.startsWith('⚠')) $('vStatus').textContent = ''; }
   }
@@ -403,21 +444,33 @@
   /* =========================================================
      HISTORIAL
      ========================================================= */
+  function historyFiltered() {
+    const q = norm($('hQ').value), qd = $('hQ').value.replace(/\D/g, ''), from = $('hFrom').value, to = $('hTo').value;
+    const m = $('hPay').value, b = $('hBank').value, e = $('hState').value;
+    return sales.filter(s =>
+      (!q || norm(s.cliente_nombre).includes(q) || (qd.length >= 3 && s.cliente_telefono.replace(/\D/g, '').includes(qd))) &&
+      (!from || s.fecha >= from) && (!to || s.fecha <= to) &&
+      (!m || payOf(s) === m) && (!b || s.banco === b) && (!e || s.estado === e));
+  }
+  function saleCardHTML(s) {
+    const items = s.venta_items || [], void_ = s.estado === 'anulada', f = invOf(s);
+    const pay = s.metodo_pago ? s.metodo_pago + (s.banco ? ' · ' + s.banco : '') : 'Sin dato de pago';
+    const invBtn = !v2 ? '' : (f ? '<button class="btn sm" data-fview>Ver / imprimir factura</button>' : (!void_ ? '<button class="btn sm" data-fnew>Generar factura</button>' : ''));
+    return `<details class="sale${void_ ? ' sale--void' : ''}" data-id="${esc(s.id)}"><summary>
+      <span class="sale__d">${fmtDate(s.fecha)}</span><span class="sale__c"><b>${esc(s.cliente_nombre)}</b><small>${esc(s.cliente_telefono)} · ${esc(pay)}</small></span>
+      <span class="sale__t">${money(s.total)}</span>
+      ${void_ ? '<span class="badge badge--out">Anulada</span>' : (s.stock_aplicado ? '' : '<span class="badge badge--low">Stock pendiente</span>')}${f ? `<span class="badge badge--ok">Fact. ${esc(f.numero_fmt)}</span>` : ''}</summary>
+      <div class="sale__b">${items.map(i => `<div class="mini">${imgTag(i.producto_imagen)}<div><b>${esc(i.producto_nombre)}</b><small>${num(i.cantidad)} × ${money(i.precio)} = <b>${money(i.subtotal)}</b></small></div></div>`).join('')}
+        ${s.referencia_pago ? `<p class="hint">Referencia de transferencia: ${esc(s.referencia_pago)}</p>` : ''}
+        ${s.nota ? `<p class="hint">Nota: ${esc(s.nota)}</p>` : ''}
+        <div class="sale__act">${!void_ && !s.stock_aplicado && items.some(i => i.descontado) ? '<button class="btn sm primary" data-retry>Reintentar descuento</button>' : ''}${invBtn}${!void_ ? '<button class="btn sm danger" data-void>Anular venta</button>' : ''}</div></div></details>`;
+  }
   function renderHistory() {
-    const q = norm($('hQ').value), from = $('hFrom').value, to = $('hTo').value;
-    const list = sales.filter(s => (!q || norm(s.cliente_nombre + ' ' + s.cliente_telefono).includes(q) || q.replace(/\D/g, '').length >= 3 && s.cliente_telefono.replace(/\D/g, '').includes(q.replace(/\D/g, ''))) && (!from || s.fecha >= from) && (!to || s.fecha <= to));
-    const ok = list.filter(s => s.estado !== 'anulada');
-    $('hSummary').innerHTML = `<b>${num(list.length)}</b> venta${list.length === 1 ? '' : 's'} · total <b>${money(ok.reduce((s, x) => s + Number(x.total), 0))}</b>`;
-    $('hList').innerHTML = salesError ? `<p class="empty">${esc(salesError)}</p>` : (list.map(s => {
-      const items = s.venta_items || [], void_ = s.estado === 'anulada';
-      return `<details class="sale${void_ ? ' sale--void' : ''}" data-id="${esc(s.id)}"><summary>
-        <span class="sale__d">${fmtDate(s.fecha)}</span><span class="sale__c"><b>${esc(s.cliente_nombre)}</b><small>${esc(s.cliente_telefono)}</small></span>
-        <span class="sale__t">${money(s.total)}</span>
-        ${void_ ? '<span class="badge badge--out">Anulada</span>' : (s.stock_aplicado ? '' : '<span class="badge badge--low">Stock pendiente</span>')}</summary>
-        <div class="sale__b">${items.map(i => `<div class="mini">${imgTag(i.producto_imagen)}<div><b>${esc(i.producto_nombre)}</b><small>${num(i.cantidad)} × ${money(i.precio)} = <b>${money(i.subtotal)}</b></small></div></div>`).join('')}
-          ${s.nota ? `<p class="hint">Nota: ${esc(s.nota)}</p>` : ''}
-          <div class="sale__act">${!void_ && !s.stock_aplicado && items.some(i => i.descontado) ? '<button class="btn sm primary" data-retry>Reintentar descuento</button>' : ''}${!void_ ? '<button class="btn sm danger" data-void>Anular venta</button>' : ''}</div></div></details>`;
-    }).join('') || '<p class="empty">No hay ventas con esos filtros.</p>');
+    const list = historyFiltered(), ok = list.filter(s => s.estado !== 'anulada');
+    const sum = (arr) => arr.reduce((t, x) => t + Number(x.total), 0);
+    const ef = ok.filter(s => s.metodo_pago === 'Efectivo'), tr = ok.filter(s => s.metodo_pago === 'Transferencia'), sd = ok.filter(s => !s.metodo_pago);
+    $('hSummary').innerHTML = `<b>${num(list.length)}</b> venta${list.length === 1 ? '' : 's'} · total <b>${money(sum(ok))}</b> · Efectivo <b>${money(sum(ef))}</b> · Transferencia <b>${money(sum(tr))}</b>${sd.length ? ` · Sin dato <b>${money(sum(sd))}</b>` : ''}`;
+    $('hList').innerHTML = salesError ? `<p class="empty">${esc(salesError)}</p>` : (list.map(saleCardHTML).join('') || '<p class="empty">No hay ventas con esos filtros.</p>');
   }
   function findSale(id) { return sales.find(s => s.id === id); }
   function itemsOf(s) { return (s.venta_items || []).filter(i => i.descontado).map(i => ({ p: { nombre: i.producto_nombre, imagen: i.producto_imagen }, q: i.cantidad })); }
@@ -429,7 +482,7 @@
   }
   async function voidSale(id) {
     const s = findSale(id); if (!s) return;
-    if (!confirm(`¿Anular la venta de ${s.cliente_nombre} por ${money(s.total)}?\n\nSe devolverán las unidades al inventario y dejará de contarse en las estadísticas.`)) return;
+    if (!confirm(`¿Anular la venta de ${s.cliente_nombre} por ${money(s.total)}?\n\nSe devolverán las unidades al inventario y dejará de contarse en las estadísticas.${invOf(s) ? '\nSu factura ' + invOf(s).numero_fmt + ' quedará ANULADA (el número no se reutiliza).' : ''}`)) return;
     try {
       if (s.stock_aplicado && itemsOf(s).length) {
         if (!A.hasToken()) { A.toast('Conecta GitHub (⚙ Conexión) para devolver el inventario.', 'err'); return; }
@@ -444,6 +497,7 @@
      CLIENTES
      ========================================================= */
   function renderClients() {
+    if (window.CarlandExtra && window.CarlandExtra.renderClients) return window.CarlandExtra.renderClients();
     const q = norm($('cQ').value), qd = $('cQ').value.replace(/\D/g, '');
     const all = clientsFromSales();
     const list = all.filter(c => !q || norm(c.nombre).includes(q) || (qd.length >= 3 && c.telefono.replace(/\D/g, '').includes(qd)));
@@ -459,12 +513,14 @@
      NAVEGACIÓN / RENDER
      ========================================================= */
   let current = 'dashboard';
-  const PANES = ['dashboard', 'ventas', 'historial', 'clientes', 'inventario', 'analitica'];
+  const PANES = ['dashboard', 'hoy', 'ventas', 'historial', 'caja', 'facturas', 'clientes', 'potenciales', 'inventario', 'analitica'];
+  const NEEDS_SALES = ['dashboard', 'hoy', 'historial', 'caja', 'facturas', 'clientes', 'potenciales'];
   function setupNotice() {
     const n = $('dbNotice');
     if (!n) return;
     if (!CONFIGURED) { n.hidden = false; n.innerHTML = '<b>Ventas y clientes: falta conectar Supabase.</b> Sigue la guía LEEME-VENTAS.md (5 minutos): crea el proyecto, ejecuta supabase-schema.sql y pega tu URL y tu llave pública en supabase-config.js. El inventario y la analítica ya funcionan con tus productos reales.'; }
     else if (salesError) { n.hidden = false; n.textContent = '⚠ ' + salesError; }
+    else if (!v2) { n.hidden = false; n.innerHTML = '<b>Falta ejecutar supabase-migracion-v2.sql</b> en Supabase (SQL Editor). Mientras tanto no se pueden guardar métodos de pago, facturas ni cierres de caja.'; }
     else n.hidden = true;
   }
   function renderAll() {
@@ -475,12 +531,13 @@
     if (current === 'clientes') renderClients();
     if (current === 'inventario') renderInventory();
     if (current === 'analitica') renderAnalytics();
+    if (window.CarlandExtra) window.CarlandExtra.render(current);
   }
   async function activate(which) {
     if (!PANES.includes(which)) return;
     current = which;
     renderAll();
-    if (['dashboard', 'historial', 'clientes'].includes(which) && CONFIGURED && session && !salesLoaded) { await loadSales(); if (current === which) renderAll(); }
+    if (NEEDS_SALES.includes(which) && CONFIGURED && session && !salesLoaded) { await loadSales(); if (current === which) renderAll(); }
     if (!prods().length) { await A.ensureProducts(); if (current === which) renderAll(); }
   }
   document.addEventListener('carland:pane', (e) => activate(e.detail));
@@ -511,12 +568,25 @@
   });
   $('vConfirm').addEventListener('click', confirmSale);
   $('vDate').value = today();
-  ['hQ', 'hFrom', 'hTo'].forEach(id => $(id).addEventListener('input', renderHistory));
-  $('hReload').addEventListener('click', async () => { await loadSales(true); renderAll(); });
-  $('hList').addEventListener('click', (e) => {
-    const d = e.target.closest('.sale'); if (!d) return;
-    if (e.target.closest('[data-void]')) voidSale(d.dataset.id); else if (e.target.closest('[data-retry]')) retryDeduct(d.dataset.id);
+  ['hQ', 'hFrom', 'hTo', 'hPay', 'hBank', 'hState'].forEach(id => $(id).addEventListener('input', renderHistory));
+  $('hQuick').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-range]'); if (!b) return; const r = b.dataset.range, t = today();
+    $('hTo').value = r === 'all' ? '' : t;
+    $('hFrom').value = r === 'all' ? '' : (r === 'today' ? t : addDays(t, -(Number(r) - 1)));
+    renderHistory();
   });
+  $('hCsv').addEventListener('click', () => { if (window.CarlandExtra) window.CarlandExtra.exportCsv(historyFiltered()); });
+  $('vPaySeg').addEventListener('click', (e) => { const b = e.target.closest('[data-pay]'); if (!b) return; payMethod = b.dataset.pay; renderPay(); });
+  $('hReload').addEventListener('click', async () => { await loadSales(true); renderAll(); });
+  function saleActionHandler(e) {
+    const d = e.target.closest('.sale'); if (!d) return;
+    const X = window.CarlandExtra;
+    if (e.target.closest('[data-void]')) voidSale(d.dataset.id);
+    else if (e.target.closest('[data-retry]')) retryDeduct(d.dataset.id);
+    else if (e.target.closest('[data-fview]') && X) X.viewInvoiceBySale(d.dataset.id);
+    else if (e.target.closest('[data-fnew]') && X) X.newInvoiceForSale(d.dataset.id);
+  }
+  $('hList').addEventListener('click', saleActionHandler);
   $('cQ').addEventListener('input', renderClients);
   $('cReload').addEventListener('click', async () => { await loadSales(true); renderAll(); });
   $('dashReload').addEventListener('click', async () => { await loadSales(true); await A.reloadProducts(); renderAll(); });
@@ -538,5 +608,11 @@
     if (!session) showGate(''); else { updateWho(); }
   }
   if (!CONFIGURED || session) activate('dashboard');
-  window.CarlandSales = { stockOf, level, typeOf, ready: true };
+  window.CarlandSales = {
+    ready: true, A, db, esc, money, num, fmtDate, today, addDays, norm, imgTag, hbars, stockOf, level, typeOf, groupOf, payOf, invOf, phoneNorm,
+    BANKS, GROUPS, prods, okSales, clientsFromSales, loadSales, saleCardHTML, saleActionHandler,
+    getSales: () => sales, getError: () => salesError, isLoaded: () => salesLoaded, isV2: () => v2,
+    configured: CONFIGURED, email: () => (session && session.email) || '', current: () => current, refresh: renderAll
+  };
+  if (window.CarlandExtra && window.CarlandExtra.ready) renderAll();
 })();
