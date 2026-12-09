@@ -683,7 +683,8 @@ window.PRODUCTOS = [
     "precio": 95,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/cars95.jpg"
+    "imagen": "assets/productos/cars95.jpg",
+    "stock": 1
   },
   {
     "nombre": "Mcqueen Set plastico",
