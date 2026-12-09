@@ -16,7 +16,12 @@
   const num = (n) => Number(n || 0).toLocaleString('es-HN');
   const CFG = window.CARLAND_DB || {};
   const CONFIGURED = !!(CFG.url && CFG.anonKey);
-  const BASE = String(CFG.url || '').replace(/\/+$/, '');
+  // Normaliza: solo origen (https://xxxx.supabase.co), sin /rest/v1, sin barra final ni espacios
+  const BASE = (function(){
+    var u = String(CFG.url || '').trim().replace(/^["']|["']$/g, '');
+    try { return new URL(u).origin; } catch(e) { return u.replace(/\/+$/, ''); }
+  })();
+  if (CFG.anonKey) CFG.anonKey = String(CFG.anonKey).trim();
 
   /* ---------- clasificación de productos (igual que la tienda) ---------- */
   function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
