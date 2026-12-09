@@ -1056,17 +1056,6 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:32",
     "precio": 325,
-    "estado": "Agotado",
-    "etiqueta": "Oferta",
-    "imagen": "assets/productos/22rb.png",
-    "fechaAgotado": "2026-12-08T17:06:07-06:00"
-  },
-  {
-    "nombre": "Toyota 22r 1/32",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:32",
-    "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/22ra.png",
