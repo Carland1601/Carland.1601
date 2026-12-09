@@ -613,7 +613,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/ford-raptor-blanca-muov2z3v.jpg"
+    "imagen": "assets/productos/ford-raptor-blanca-muov2z3v.jpg",
+    "stock": 1
   },
   {
     "nombre": "KTM DUKE 1290",
