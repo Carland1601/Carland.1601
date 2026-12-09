@@ -59,7 +59,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-grande-mxfarlpb.jpg",
     "dateAdded": "2026-12-08T16:55:07-06:00",
-    "stock": 16
+    "stock": 15
   },
   {
     "nombre": "Set de McQueen plástico 6 unidades y un Mack cajones corto",
