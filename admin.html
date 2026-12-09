@@ -203,9 +203,13 @@
 
   <div class="tabs" role="tablist">
     <button class="tab active" role="tab" data-tab="dashboard" aria-selected="true">📊 Dashboard</button>
+    <button class="tab" role="tab" data-tab="hoy" aria-selected="false">☀️ Hoy</button>
     <button class="tab" role="tab" data-tab="ventas" aria-selected="false">🧾 Nueva venta</button>
     <button class="tab" role="tab" data-tab="historial" aria-selected="false">📚 Historial</button>
+    <button class="tab" role="tab" data-tab="caja" aria-selected="false">💰 Caja</button>
+    <button class="tab" role="tab" data-tab="facturas" aria-selected="false">🧾 Facturas</button>
     <button class="tab" role="tab" data-tab="clientes" aria-selected="false">👥 Clientes</button>
+    <button class="tab" role="tab" data-tab="potenciales" aria-selected="false">🎯 Potenciales</button>
     <button class="tab" role="tab" data-tab="inventario" aria-selected="false">📦 Inventario</button>
     <button class="tab" role="tab" data-tab="analitica" aria-selected="false">📈 Analítica</button>
     <i class="sep"></i>
@@ -219,11 +223,20 @@
   <div data-pane="dashboard">
     <div class="rowhead"><h2>Dashboard</h2><button class="btn sm" id="dashReload">↻ Actualizar</button></div>
     <div class="kpis" id="dashKpis"></div>
+    <div id="dashExtra"></div>
     <div class="grid-2">
-      <div class="box"><h3>Ventas · últimos 14 días</h3><div id="dashSalesChart"></div></div>
+      <div class="box"><h3 id="dashSalesTitle">Ventas · últimos 14 días</h3><div id="dashSalesChart"></div></div>
       <div class="box"><h3>Más vendidos</h3><div id="dashTop"></div></div>
     </div>
     <div class="box"><h3>⚠ Agotados y con poco stock</h3><div id="dashAlerts"></div></div>
+  </div>
+
+  <div data-pane="hoy" hidden>
+    <div class="rowhead"><h2>Ventas del día</h2><button class="btn sm" id="hoyReload">↻ Actualizar</button></div>
+    <div class="daynav"><button class="btn sm" id="hoyPrev" aria-label="Día anterior">‹</button><input type="date" id="hoyDate" aria-label="Fecha"><button class="btn sm" id="hoyNext" aria-label="Día siguiente">›</button><button class="btn sm" id="hoyToday">Hoy</button></div>
+    <div class="kpis" id="hoyKpis"></div>
+    <div class="box" id="hoyMix" style="margin-bottom:14px"></div>
+    <div id="hoyList"></div>
   </div>
 
   <div data-pane="ventas" hidden>
@@ -235,6 +248,18 @@
           <div class="field"><label for="vPhone">Teléfono *</label><input id="vPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="9999-9999"></div>
           <div class="field"><label for="vDate">Fecha de venta *</label><input id="vDate" type="date"></div>
           <div class="field"><label for="vNote">Nota (opcional)</label><input id="vNote" maxlength="200" placeholder="Ej.: entrega en Santa Bárbara"></div>
+        </div>
+        <div class="paybox">
+          <span class="lbl">Método de pago *</span>
+          <div class="seg" id="vPaySeg" role="group" aria-label="Método de pago">
+            <button type="button" data-pay="Efectivo" aria-pressed="false">💵 Efectivo</button>
+            <button type="button" data-pay="Transferencia" aria-pressed="false">🏦 Transferencia</button>
+          </div>
+          <div class="grid2" id="vTransfer" hidden>
+            <div class="field"><label for="vBank">Banco *</label><select id="vBank"><option value="">Elige el banco…</option><option value="BAC">BAC</option><option value="OCCIDENTE">OCCIDENTE</option><option value="BAMPAIS">BAMPAIS</option><option value="ATLÁNTIDA">ATLÁNTIDA</option></select></div>
+            <div class="field"><label for="vRef">Referencia / N.º de transferencia (opcional)</label><input id="vRef" maxlength="40" autocomplete="off" placeholder="Ej.: 0012345678"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="vInvoice"> Generar factura de esta venta</label>
         </div>
         <h3 style="margin:6px 0 0;font-family:var(--font-display);font-size:20px">Productos de la venta</h3>
         <div id="vLines"></div>
@@ -252,20 +277,54 @@
 
   <div data-pane="historial" hidden>
     <div class="rowhead"><h2>Historial de ventas</h2><button class="btn sm" id="hReload">↻ Recargar</button></div>
-    <div class="filters">
-      <div class="field"><label for="hQ">Buscar por nombre o teléfono</label><input id="hQ" type="search" placeholder="Nombre o teléfono…"></div>
+    <div class="quick" id="hQuick"><button class="chip" data-range="today">Hoy</button><button class="chip" data-range="7">Últimos 7 días</button><button class="chip" data-range="30">Últimos 30 días</button><button class="chip" data-range="all">Todo</button></div>
+    <div class="filters filters--hist">
+      <div class="field"><label for="hQ">Cliente (nombre o teléfono)</label><input id="hQ" type="search" placeholder="Nombre o teléfono…"></div>
       <div class="field"><label for="hFrom">Desde</label><input id="hFrom" type="date"></div>
       <div class="field"><label for="hTo">Hasta</label><input id="hTo" type="date"></div>
+      <div class="field"><label for="hPay">Método de pago</label><select id="hPay"><option value="">Todos</option><option>Efectivo</option><option>Transferencia</option><option>Sin dato</option></select></div>
+      <div class="field"><label for="hBank">Banco</label><select id="hBank"><option value="">Todos</option><option value="BAC">BAC</option><option value="OCCIDENTE">OCCIDENTE</option><option value="BAMPAIS">BAMPAIS</option><option value="ATLÁNTIDA">ATLÁNTIDA</option></select></div>
+      <div class="field"><label for="hState">Estado</label><select id="hState"><option value="">Todos</option><option value="completada">Completada</option><option value="anulada">Anulada</option></select></div>
     </div>
-    <p class="summary" id="hSummary"></p>
+    <div class="rowhead"><p class="summary" id="hSummary" style="margin:0"></p><button class="btn sm" id="hCsv">⬇ Exportar CSV</button></div>
     <div id="hList"></div>
+  </div>
+
+  <div data-pane="caja" hidden>
+    <div class="rowhead"><h2>Cierre de caja</h2><button class="btn sm" id="cajaReload">↻ Actualizar</button></div>
+    <div class="daynav"><button class="btn sm" id="cajaPrev" aria-label="Día anterior">‹</button><input type="date" id="cajaDate" aria-label="Fecha del cierre"><button class="btn sm" id="cajaNext" aria-label="Día siguiente">›</button><button class="btn sm" id="cajaToday">Hoy</button></div>
+    <div id="cajaBody"></div>
+    <h3 class="subh">Cierres anteriores</h3>
+    <div id="cajaList"></div>
+  </div>
+
+  <div data-pane="facturas" hidden>
+    <div class="rowhead"><h2>Facturas</h2><button class="btn sm" id="fReload">↻ Actualizar</button></div>
+    <div class="box" style="margin-bottom:14px"><h3>Datos del negocio en la factura</h3><div id="fCfg"></div></div>
+    <h3 class="subh">Facturas emitidas</h3>
+    <div id="fList"></div>
   </div>
 
   <div data-pane="clientes" hidden>
     <div class="rowhead"><h2>Clientes</h2><button class="btn sm" id="cReload">↻ Recargar</button></div>
-    <div class="field"><label for="cQ">Buscar por nombre o teléfono</label><input id="cQ" type="search" placeholder="Nombre o teléfono…"></div>
+    <div class="filters filters--cli">
+      <div class="field"><label for="cQ">Buscar por nombre o teléfono</label><input id="cQ" type="search" placeholder="Nombre o teléfono…"></div>
+      <div class="field"><label for="cSort">Ordenar por</label><select id="cSort"><option value="total">Mayor monto comprado</option><option value="compras">Más compras</option><option value="ultima">Compra más reciente</option><option value="ticket">Mayor ticket promedio</option></select></div>
+      <label class="check check--filter"><input type="checkbox" id="cFreq"> Solo frecuentes</label>
+    </div>
     <p class="summary" id="cSummary"></p>
+    <p class="hint" id="cRule"></p>
     <div id="cList"></div>
+  </div>
+
+  <div data-pane="potenciales" hidden>
+    <div class="rowhead"><h2>Clientes potenciales</h2><button class="btn sm" id="potReload">↻ Actualizar</button></div>
+    <div class="box" id="potCriteria" style="margin-bottom:14px"></div>
+    <div class="filters filters--pot">
+      <div class="field"><label for="potInactive">Días sin comprar para considerarlo "con tiempo sin comprar"</label><input id="potInactive" type="number" min="1" max="3650" step="1" value="60" inputmode="numeric"></div>
+      <div class="field"><label for="potNew">Un producto es "nuevo" si se agregó hace menos de (días)</label><input id="potNew" type="number" min="1" max="3650" step="1" value="45" inputmode="numeric"></div>
+    </div>
+    <div id="potBody"></div>
   </div>
 
   <div data-pane="inventario" hidden>
@@ -848,5 +907,6 @@
 })();
 </script>
 <script src="./admin-panel.js"></script>
+<script src="./admin-extra.js"></script>
 </body>
 </html>
