@@ -539,7 +539,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-alphine-muovjfd6.jpg"
+    "imagen": "assets/productos/f1-alphine-muovjfd6.jpg",
+    "stock": 1
   },
   {
     "nombre": "F1-Aston Martin",
