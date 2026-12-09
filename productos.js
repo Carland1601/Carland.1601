@@ -858,7 +858,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cnegra.jpg"
+    "imagen": "assets/productos/cnegra.jpg",
+    "stock": 2
   },
   {
     "nombre": "Cybertruck dorada 1/32",
