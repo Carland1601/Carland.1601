@@ -1158,18 +1158,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/cab.jpg"
   },
   {
-    "nombre": "Land Cruiser RC 4x2",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 395,
-    "estado": "Agotado",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/landrc.png",
-    "stock": 0,
-    "fechaAgotado": "2026-12-08T17:26:03-06:00"
-  },
-  {
     "nombre": "Mario RC 4x2",
     "marca": "generic",
     "categoria": "Autos",
