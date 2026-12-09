@@ -392,7 +392,8 @@ window.PRODUCTOS = [
     "precio": 1595,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/harry-poter-auto-escala-peliculas-y-fant-mvbaywe1.jpg"
+    "imagen": "assets/productos/harry-poter-auto-escala-peliculas-y-fant-mvbaywe1.jpg",
+    "stock": 1
   },
   {
     "nombre": "Bingo Juego de mesa",
