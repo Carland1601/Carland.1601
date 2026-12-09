@@ -149,7 +149,7 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Repisa de 50 Hotwells con acrílico",
+    "nombre": "Repisa de 50 Hotwells con leds",
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1:64",
