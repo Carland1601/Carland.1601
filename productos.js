@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mack set de 4",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1/56",
+    "precio": 1500,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mack-set-de-4-mxgs92xm.jpg",
+    "precioAnterior": 1750,
+    "dateAdded": "2026-12-09T17:52:21-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "par de baterisa doble AA",
     "marca": "generic",
     "categoria": "Otros",
