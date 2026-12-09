@@ -867,7 +867,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cdorada.jpg"
+    "imagen": "assets/productos/cdorada.jpg",
+    "stock": 1
   },
   {
     "nombre": "Lamborghini STO",
