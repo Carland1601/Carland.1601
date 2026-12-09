@@ -419,7 +419,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mcqueen-llanta-blanca-mup6unvu.jpg",
-    "stock": 2
+    "stock": 4
   },
   {
     "nombre": "MACK Y MCQUEEN DE METAL",
