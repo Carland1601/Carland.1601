@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "MCQUEEN DINICO",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:56",
+    "precio": 325,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mcqueen-dinico-mxgb52ls.jpg",
+    "dateAdded": "2026-12-09T09:53:22-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Mini casco Llavero",
     "marca": "generic",
     "categoria": "Otros",
