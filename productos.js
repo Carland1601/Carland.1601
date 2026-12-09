@@ -1099,7 +1099,8 @@ window.PRODUCTOS = [
     "precio": 895,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/mariorc.png"
+    "imagen": "assets/productos/mariorc.png",
+    "stock": 3
   },
   {
     "nombre": "KTM Duke 1290",
