@@ -425,7 +425,8 @@ window.PRODUCTOS = [
     "precio": 1500,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg"
+    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
+    "stock": 3
   },
   {
     "nombre": "DELOREAN CON LUZ ORIGINAL DE LA PELICULA CERTIFICADO",
