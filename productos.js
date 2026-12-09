@@ -1097,16 +1097,6 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/ca.jpg"
-  },
-  {
-    "nombre": "Cabezal Freightliner escala",
-    "marca": "generic",
-    "categoria": "Rastras",
-    "escala": "1:64",
-    "precio": 395,
-    "estado": "Disponible",
-    "etiqueta": "Novedades",
     "imagen": "assets/productos/cab.jpg",
     "stock": 1
   },
