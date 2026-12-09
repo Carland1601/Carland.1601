@@ -113,8 +113,9 @@
   /* =========================================================
      VENTAS DE HOY / POR FECHA
      ========================================================= */
-  let hoyDate = '';
+  let hoyDate = '', hoyFollow = true;                           // hoyFollow: mientras se mira "hoy", la fecha avanza sola al cambiar el día (hora de Honduras)
   function renderHoy() {
+    if (hoyFollow) hoyDate = today();
     const d = hoyDate || (hoyDate = today()); $('hoyDate').value = d;
     const list = $('hoyList');
     if (!gate(list)) { $('hoyKpis').innerHTML = ''; $('hoyMix').hidden = true; return; }
@@ -129,13 +130,23 @@
     $('hoyMix').innerHTML = `<h3>Cómo se pagó</h3>${mixRows(m, 'used')}`;
     list.innerHTML = day.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).map(S.saleCardHTML).join('') || `<p class="empty">No hay ventas registradas el ${fmtDate(d)}.</p>`;
   }
-  const setHoy = (d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { hoyDate = d; renderHoy(); } };
+  const setHoy = (d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { hoyDate = d; hoyFollow = (d === today()); renderHoy(); } };
   $('hoyPrev').addEventListener('click', () => setHoy(addDays(hoyDate || today(), -1)));
   $('hoyNext').addEventListener('click', () => setHoy(addDays(hoyDate || today(), 1)));
   $('hoyToday').addEventListener('click', () => setHoy(today()));
   $('hoyDate').addEventListener('change', (e) => setHoy(e.target.value));
   $('hoyReload').addEventListener('click', async () => { await S.loadSales(true); S.refresh(); });
   $('hoyList').addEventListener('click', S.saleActionHandler);
+  /* Cambio de día automático (hora de Honduras) y datos frescos al abrir "Hoy" */
+  let lastDay = today();
+  async function dayWatch() {
+    const t = today(); if (t === lastDay) return; lastDay = t;
+    if (S.isLoaded()) await S.loadSales(true);
+    S.refresh();
+  }
+  setInterval(dayWatch, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) dayWatch(); });
+  document.addEventListener('carland:pane', (e) => { if (e.detail === 'hoy' && S.isLoaded()) S.loadSales(true).then(() => { if (S.current() === 'hoy') S.refresh(); }); });
 
   /* =========================================================
      DOCUMENTOS IMPRIMIBLES (factura y reporte de caja)
