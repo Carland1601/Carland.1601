@@ -519,7 +519,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-mclaren-muovnp5i.jpg"
+    "imagen": "assets/productos/f1-mclaren-muovnp5i.jpg",
+    "stock": 2
   },
   {
     "nombre": "F1-Redbull",
