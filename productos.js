@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-biker-rojo-y-negro-mxg9jyg4.jpg",
     "dateAdded": "2026-12-09T09:08:57-06:00",
-    "stock": 10
+    "stock": 11
   },
   {
     "nombre": "Hilux Doble cabina",
@@ -1132,11 +1132,10 @@ window.PRODUCTOS = [
     "categoria": "Motocicletas",
     "escala": "1:18",
     "precio": 395,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/duke1290.jpg",
-    "stock": 0,
-    "fechaAgotado": "2026-12-09T09:16:52-06:00"
+    "stock": 1
   },
   {
     "nombre": "Yamaha R1",
