@@ -206,6 +206,7 @@
     <button class="tab" role="tab" data-tab="hoy" aria-selected="false">☀️ Hoy</button>
     <button class="tab" role="tab" data-tab="ventas" aria-selected="false">🧾 Nueva venta</button>
     <button class="tab" role="tab" data-tab="historial" aria-selected="false">📚 Historial</button>
+    <button class="tab" role="tab" data-tab="apartados" aria-selected="false">🔖 Apartados</button>
     <button class="tab" role="tab" data-tab="caja" aria-selected="false">💰 Caja</button>
     <button class="tab" role="tab" data-tab="facturas" aria-selected="false">🧾 Facturas</button>
     <button class="tab" role="tab" data-tab="clientes" aria-selected="false">👥 Clientes</button>
@@ -289,6 +290,8 @@
     <div class="rowhead"><p class="summary" id="hSummary" style="margin:0"></p><button class="btn sm" id="hCsv">⬇ Exportar CSV</button></div>
     <div id="hList"></div>
   </div>
+
+  <div data-pane="apartados" hidden></div>
 
   <div data-pane="caja" hidden>
     <div class="rowhead"><h2>Cierre de caja</h2><button class="btn sm" id="cajaReload">↻ Actualizar</button></div>
@@ -908,5 +911,6 @@
 </script>
 <script src="./admin-panel.js"></script>
 <script src="./admin-extra.js"></script>
+<script src="./admin-apartados.js"></script>
 </body>
 </html>
