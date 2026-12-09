@@ -847,7 +847,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Novedad",
-    "imagen": "assets/productos/cgris.jpg"
+    "imagen": "assets/productos/cgris.jpg",
+    "stock": 1
   },
   {
     "nombre": "Cybertruck negra 1/32",
