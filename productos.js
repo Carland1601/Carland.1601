@@ -983,17 +983,6 @@ window.PRODUCTOS = [
     "stock": 6
   },
   {
-    "nombre": "Dodge charger srt escala 1969 azul",
-    "marca": "Maisto",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Oferta",
-    "imagen": "assets/productos/srt.jpg",
-    "fechaAgotado": "2026-12-08T17:23:38-06:00"
-  },
-  {
     "nombre": "Tundra 1/28 blanca 2da generacion",
     "marca": "generic",
     "categoria": "Autos",
