@@ -893,7 +893,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Oferta",
-    "imagen": "assets/productos/pradog.jpg"
+    "imagen": "assets/productos/pradog.jpg",
+    "stock": 2
   },
   {
     "nombre": "Plymouth taxi escala",
