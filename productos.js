@@ -2,6 +2,17 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "par de baterisa doble AA",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "X",
+    "precio": 15,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
+    "dateAdded": "2026-12-09T14:28:24-06:00"
+  },
+  {
     "nombre": "Pista de Tren Navideña",
     "marca": "generic",
     "categoria": "Autos",
