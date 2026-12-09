@@ -280,7 +280,8 @@ window.PRODUCTOS = [
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/mcqueen-cruz-ramires-escala-grande-plast-mxa57pb4.jpg",
     "precioAnterior": 1150,
-    "dateAdded": "2026-12-05T02:20:49-06:00"
+    "dateAdded": "2026-12-05T02:20:49-06:00",
+    "stock": 1
   },
   {
     "nombre": "Volqueta Cargadora Con toldera",
