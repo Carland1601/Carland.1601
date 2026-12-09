@@ -407,7 +407,8 @@ window.PRODUCTOS = [
     "precio": 325,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mcqueen-ruzteze-mup6v9d5.jpg"
+    "imagen": "assets/productos/mcqueen-ruzteze-mup6v9d5.jpg",
+    "stock": 4
   },
   {
     "nombre": "MCQUEEN LLANTA BLANCA",
