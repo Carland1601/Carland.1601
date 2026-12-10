@@ -888,7 +888,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/troja.jpg"
+    "imagen": "assets/productos/troja.jpg",
+    "stock": 5
   },
   {
     "nombre": "Toyota Tundra 2025",
