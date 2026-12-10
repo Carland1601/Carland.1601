@@ -551,7 +551,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/tacoma-3ra-gen-negra-muow4nk3.jpg"
+    "imagen": "assets/productos/tacoma-3ra-gen-negra-muow4nk3.jpg",
+    "stock": 3
   },
   {
     "nombre": "F1-Hotwells Premium Mclaren",
