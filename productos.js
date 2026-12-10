@@ -617,7 +617,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-redbull-muoveqqx.jpg"
+    "imagen": "assets/productos/f1-redbull-muoveqqx.jpg",
+    "stock": 2
   },
   {
     "nombre": "F1-Ferrari",
