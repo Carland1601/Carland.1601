@@ -633,7 +633,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-mercedes-muovbbjr.jpg"
+    "imagen": "assets/productos/f1-mercedes-muovbbjr.jpg",
+    "stock": 1
   },
   {
     "nombre": "Ford Bronco Azul",
