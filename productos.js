@@ -319,7 +319,8 @@ window.PRODUCTOS = [
     "etiqueta": "Más vendido",
     "imagen": "assets/productos/set-de-f1-ferrari-completo-de-metal-con--mxa5br0g.jpg",
     "precioAnterior": 2795,
-    "dateAdded": "2026-12-05T02:23:59-06:00"
+    "dateAdded": "2026-12-05T02:23:59-06:00",
+    "stock": 1
   },
   {
     "nombre": "Maquinaria de construcción Escavadora y aplanadora elige una de estas por L 795",
