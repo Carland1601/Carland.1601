@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Honda Civic rojo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/honda-civic-rojo-mxhrnncz.jpg",
+    "precioAnterior": 595,
+    "dateAdded": "2026-12-10T10:23:27-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Honda cívic Grey",
     "marca": "generic",
     "categoria": "Autos",
