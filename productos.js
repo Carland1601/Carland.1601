@@ -406,7 +406,8 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-coca-colas-mxa3chti.jpg",
-    "precioAnterior": 350
+    "precioAnterior": 350,
+    "stock": 1
   },
   {
     "nombre": "Toyota Land Cruiser RC Café Calsico",
