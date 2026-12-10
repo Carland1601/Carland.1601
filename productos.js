@@ -7,12 +7,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1/56",
     "precio": 1500,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mack-set-de-4-mxgs92xm.jpg",
     "precioAnterior": 1750,
     "dateAdded": "2026-12-09T17:52:21-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-09T20:52:23-06:00"
   },
   {
     "nombre": "par de baterisa doble AA",
