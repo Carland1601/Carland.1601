@@ -716,7 +716,8 @@ window.PRODUCTOS = [
     "precio": 695,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mistery-box-munuxv1z.jpg"
+    "imagen": "assets/productos/mistery-box-munuxv1z.jpg",
+    "stock": 15
   },
   {
     "nombre": "HILUX CLASICA ROJA",
