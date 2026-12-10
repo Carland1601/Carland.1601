@@ -140,7 +140,7 @@
   pane.innerHTML = `
     <div class="apt-head"><h2>Apartados</h2>
       <div class="apt-btns"><button type="button" class="btn sm" id="aptReload">↻ Actualizar</button><button type="button" class="btn sm primary" id="aptNew">+ Nuevo apartado</button></div></div>
-    <p class="apt-note">Productos reservados por clientes que pagan por abonos. Las unidades se descuentan del inventario al apartar y <b>no cuentan como venta</b> ni en los ingresos hasta que tú decidas lo contrario: los apartados están separados del Historial, Caja y Dashboard.</p>
+    <p class="apt-note">Productos reservados por clientes que pagan por abonos. Las unidades se descuentan del inventario al apartar. Mientras estén abiertos <b>no cuentan como venta</b>. Al <b>completar</b> un apartado, lo abonado se registra como venta con la fecha de hoy (una por cada forma de pago usada) y entra al Historial, Caja y Dashboard.</p>
     <div class="apt-kpis" id="aptKpis"></div>
     <p class="apt-note" id="aptToday"></p>
     <div class="apt-bar"><div class="apt-chips" id="aptChips"></div><input id="aptQ" type="search" placeholder="Buscar cliente, teléfono o producto…"></div>
@@ -151,14 +151,14 @@
   document.body.appendChild(modal);
   const drawer = $('aptDrawer');
 
-  /* ---------- forma de pago de los abonos (Efectivo / Tarjeta / Transferencia + banco) ---------- */
-  const METODOS = ['Efectivo', 'Tarjeta', 'Transferencia'];
+  /* ---------- forma de pago de los abonos (Efectivo / Transferencia + banco) ---------- */
+  const METODOS = ['Efectivo', 'Transferencia'];
   const payTxt = (b) => b.metodo_pago ? b.metodo_pago + (b.banco ? ' · ' + b.banco : '') : 'Sin dato';
   const payFields = (pre, label) => `<div class="field"><label for="${pre}Met">${label}</label><select id="${pre}Met"><option value="">Elige…</option>${METODOS.map(m => `<option>${m}</option>`).join('')}</select></div>
         <div class="field" id="${pre}BankW" style="display:none"><label for="${pre}Bank">Banco *</label><select id="${pre}Bank"><option value="">Elige…</option>${BANKS.map(b => `<option>${esc(b)}</option>`).join('')}</select></div>`;
   function readPay(pre) {                                       // devuelve { metodo, banco } o lanza un error claro
     const metodo = $(pre + 'Met').value, banco = $(pre + 'Bank').value;
-    if (!METODOS.includes(metodo)) throw new Error('Elige la forma de pago del abono (Efectivo, Tarjeta o Transferencia).');
+    if (!METODOS.includes(metodo)) throw new Error('Elige la forma de pago del abono (Efectivo o Transferencia).');
     if (metodo === 'Transferencia' && !BANKS.includes(banco)) throw new Error('Elige el banco de la transferencia.');
     return { metodo, banco: metodo === 'Transferencia' ? banco : null };
   }
@@ -266,7 +266,7 @@
     const k = (l, v, sub, cls) => `<div class="apt-kpi ${cls || ''}"><span>${esc(l)}</span><strong>${v}</strong>${sub ? `<small>${sub}</small>` : ''}</div>`;
     $('aptKpis').innerHTML = loaded
       ? k('Saldo por cobrar', money(saldo), 'En apartados activos', 'apt-kpi--hero') + k('Apartados activos', num(act.length), `${num(act.reduce((s, a) => s + a.cantidad, 0))} unidades reservadas`) +
-        k('Abonado (activos)', money(abon), 'Aún no es venta') + k('Completados', num(items.filter(a => a.estado === 'completado').length), `${num(items.filter(a => a.estado === 'cancelado').length)} cancelado${items.filter(a => a.estado === 'cancelado').length === 1 ? '' : 's'}`)
+        k('Abonado (activos)', money(abon), 'Se vuelve venta al completar') + k('Completados', num(items.filter(a => a.estado === 'completado').length), `${num(items.filter(a => a.estado === 'cancelado').length)} cancelado${items.filter(a => a.estado === 'cancelado').length === 1 ? '' : 's'}`)
       : '';
     const hoy = hnDay(new Date().toISOString()), by = {}; let tot = 0;
     items.forEach(a => (a.apartado_abonos || []).forEach(b => { if (hnDay(b.fecha) === hoy) { const m = b.metodo_pago || 'Sin dato'; by[m] = r2((by[m] || 0) + Number(b.monto)); tot = r2(tot + Number(b.monto)); } }));
@@ -373,9 +373,13 @@
   function complete() {
     return guarded(async () => {
       const a = byId(openId); if (!a) return;
-      if (!confirm(`¿Marcar como COMPLETADO el apartado de ${a.cliente_nombre}?\n\nYa no se podrá cancelar ni abonar.`)) return;
+      const por = {}; abonosOf(a).forEach(b => { const k = payTxt(b); por[k] = Math.round(((por[k] || 0) + Number(b.monto)) * 100) / 100; });
+      const desglose = Object.keys(por).map(k => `   • ${k}: ${money(por[k])}`).join('\n');
+      if (!confirm(`¿Marcar como COMPLETADO el apartado de ${a.cliente_nombre}?\n\nSe registrará como VENTA con la fecha de HOY:\n${desglose}\nTotal: ${money(a.precio_total)}\n\nYa no se podrá cancelar ni abonar.`)) return;
+      dStatus('Completando y registrando la venta…');
       await db('rpc/apartado_completar', { method: 'POST', body: { p_id: a.id } });
-      await refreshAll(true); A.toast('Apartado COMPLETADO ✔', 'ok');
+      try { await S.loadSales(true); S.refresh(); } catch (_) {}                 // "Hoy", Caja e Historial se actualizan al instante
+      await refreshAll(true); A.toast('Apartado COMPLETADO ✔ · venta registrada con la fecha de hoy', 'ok');
     });
   }
   function cancelApt() {
