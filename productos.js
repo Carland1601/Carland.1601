@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux Cabina y media",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cabina-y-media-mxhrgva3.jpg",
+    "dateAdded": "2026-12-10T10:18:11-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Repisa 40 Hotwells con acrilico",
     "marca": "generic",
     "categoria": "Autos",
