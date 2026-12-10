@@ -971,7 +971,8 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/taxi.jpg"
+    "imagen": "assets/productos/taxi.jpg",
+    "stock": 1
   },
   {
     "nombre": "LC300 Blanca",
