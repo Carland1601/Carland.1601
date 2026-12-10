@@ -12,7 +12,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/toyota-hilux-1-25-mxi1ivvt.jpg",
     "precioAnterior": 1295,
     "dateAdded": "2026-12-10T14:59:41-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Chevy SS 454 negro",
