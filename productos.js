@@ -396,7 +396,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 98
+    "stock": 97
   },
   {
     "nombre": "Mini coca Colas",
@@ -739,7 +739,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/mcqueenrc.png",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
