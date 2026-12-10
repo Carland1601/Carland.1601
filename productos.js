@@ -595,7 +595,8 @@ window.PRODUCTOS = [
     "precio": 495,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/f1-redbull-muovlbka.jpg"
+    "imagen": "assets/productos/f1-redbull-muovlbka.jpg",
+    "stock": 7
   },
   {
     "nombre": "F1-Alphine",
