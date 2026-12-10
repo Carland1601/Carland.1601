@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Honda cívic Grey",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/honda-civic-grey-mxhrmh86.jpg",
+    "precioAnterior": 595,
+    "dateAdded": "2026-12-10T10:22:33-06:00",
+    "stock": 5
+  },
+  {
     "nombre": "Hilux cabina y media rojo",
     "marca": "generic",
     "categoria": "Autos",
