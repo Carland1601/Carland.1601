@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux cabina y media rojo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cabina-y-media-rojo-mxhriyq8.jpg",
+    "dateAdded": "2026-12-10T10:19:50-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Hilux Cabina y media",
     "marca": "generic",
     "categoria": "Autos",
