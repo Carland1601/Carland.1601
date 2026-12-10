@@ -391,11 +391,32 @@
     if (!v && a.estado === 'cancelado') return '';                // un apartado cancelado ya no emite avisos nuevos
     return `<div class="apt-ab__act"><button type="button" class="btn sm" data-act="aviso" data-abono="${esc(b.id)}">${v ? '🧾 Ver aviso ' + esc(avNo(v.numero)) : '🧾 Generar aviso de pago'}</button></div>`;
   }
+  /* Visor del documento: usa el de las facturas si está disponible; si el navegador aún tiene
+     una versión vieja de admin-extra.js, usa este equivalente (mismas clases y mismo diseño). */
+  function brandOf(e) {
+    const X = window.CarlandExtra; if (X && X.brandHTML) return X.brandHTML(e);
+    const li = (t) => t ? `<p>${esc(t)}</p>` : '';
+    return `<div class="doc-brand"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><div><h1>${esc(e.nombre_comercial || 'CARLAND.1601')}</h1>${li(e.razon_social)}${e.rtn ? `<p>RTN: ${esc(e.rtn)}</p>` : ''}${li(e.direccion)}${li([e.telefono, e.correo].filter(Boolean).join(' · '))}</div></div>`;
+  }
+  function showDocSafe(html) {
+    const X = window.CarlandExtra; if (X && X.showDoc) { X.showDoc(html); return; }
+    let el = $('docModal');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'docModal'; el.className = 'docmodal'; el.hidden = true;
+      el.innerHTML = '<div class="doc-bar"><button type="button" class="btn primary" data-print>🖨 Imprimir / Guardar PDF</button><button type="button" class="btn" data-close>Cerrar</button></div><div class="doc-scroll"><div class="doc-sheet" id="docSheet"></div></div>';
+      document.body.appendChild(el);
+      const close = () => { el.hidden = true; document.body.classList.remove('print-doc'); const g = $('authGate'); if (!g || g.hidden) document.body.classList.remove('is-locked'); };
+      el.addEventListener('click', (ev) => { if (ev.target.closest('[data-close]')) close(); else if (ev.target.closest('[data-print]')) window.print(); });
+      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !el.hidden) close(); });
+    }
+    $('docSheet').innerHTML = html; el.hidden = false;
+    document.body.classList.add('print-doc', 'is-locked'); el.querySelector('.doc-scroll').scrollTop = 0;
+  }
   function avisoHTML(v) {
-    const d = v.datos || {}, e = d.emisor || {}, X = window.CarlandExtra;
+    const d = v.datos || {}, e = d.emisor || {};
     const saldo = Number(d.saldo) || 0;
     return `<div class="inv-doc">
-      <div class="doc-head">${X.brandHTML(e)}
+      <div class="doc-head">${brandOf(e)}
         <div class="doc-no doc-no--aviso"><h2>AVISO DE CANCELACIÓN DE APARTADO</h2><p class="doc-num">N.º ${esc(avNo(v.numero))}</p><p>Fecha del abono: ${esc(fmtDT(d.abono_fecha))}</p></div></div>
       <div class="doc-aviso-meta">
         <p><b>Cliente:</b> ${esc(d.cliente_nombre)}</p><p><b>Código del apartado:</b> ${d.apartado_numero ? esc(aptNo(d.apartado_numero)) : '—'}</p>
@@ -418,7 +439,6 @@
   }
   function avisoDe(abonoId) {
     return guarded(async () => {
-      if (!window.CarlandExtra || !window.CarlandExtra.showDoc) throw new Error('No se cargó el visor de documentos: sube también la versión nueva de admin-extra.js.');
       let v = avisoByAbono[abonoId];
       if (!v) {
         const a = byId(openId), b = a && abonosOf(a).find(x => x.id === abonoId);
@@ -437,7 +457,7 @@
         dStatus(''); if (mode === 'detail') renderDetail();
         A.toast('Aviso generado ✔', 'ok');
       }
-      window.CarlandExtra.showDoc(avisoHTML(v));
+      showDocSafe(avisoHTML(v));
     });
   }
 
