@@ -699,7 +699,8 @@ window.PRODUCTOS = [
     "precio": 2995,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/set-de-f1-ferrari-muo8r2z4.jpg"
+    "imagen": "assets/productos/set-de-f1-ferrari-muo8r2z4.jpg",
+    "stock": 1
   },
   {
     "nombre": "Mistery Box",
