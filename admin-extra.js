@@ -498,6 +498,6 @@
     else if (pane === 'facturas') renderFacturas();
     else if (pane === 'potenciales') renderPot();
   }
-  window.CarlandExtra = { ready: true, render, renderClients, createInvoice, showInvoice, newInvoiceForSale, viewInvoiceBySale, exportCsv };
+  window.CarlandExtra = { ready: true, render, renderClients, createInvoice, showInvoice, newInvoiceForSale, viewInvoiceBySale, exportCsv, showDoc, brandHTML };
   S.refresh();
 })();
