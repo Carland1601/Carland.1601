@@ -228,12 +228,13 @@ window.PRODUCTOS = [
     "categoria": "Repisas",
     "escala": "1:64",
     "precio": 1095,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/repisa-para-100-hotwells-mxdwo29w.jpg",
     "precioAnterior": 1195,
     "dateAdded": "2026-12-07T17:32:40-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-09T22:33:37-06:00"
   },
   {
     "nombre": "Repisa para 60 Hotwells",
