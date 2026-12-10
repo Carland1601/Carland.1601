@@ -626,7 +626,8 @@ window.PRODUCTOS = [
     "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/f1-ferrari-muovdcq6.jpg"
+    "imagen": "assets/productos/f1-ferrari-muovdcq6.jpg",
+    "stock": 1
   },
   {
     "nombre": "F1-Mercedes",
