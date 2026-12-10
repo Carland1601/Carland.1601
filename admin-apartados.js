@@ -16,6 +16,7 @@
   if (!pane) return;
   const { db, esc, money, num, norm, stockOf, phoneNorm, groupOf, prods } = S;
   const A = S.A;
+  const BANKS = S.BANKS || ['BAC', 'OCCIDENTE', 'BAMPAIS', 'ATLÁNTIDA'];
   const $ = (id) => document.getElementById(id);
   const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
   const sameP = (a, b) => a && b && a.imagen === b.imagen && a.nombre === b.nombre;
@@ -141,6 +142,7 @@
       <div class="apt-btns"><button type="button" class="btn sm" id="aptReload">↻ Actualizar</button><button type="button" class="btn sm primary" id="aptNew">+ Nuevo apartado</button></div></div>
     <p class="apt-note">Productos reservados por clientes que pagan por abonos. Las unidades se descuentan del inventario al apartar y <b>no cuentan como venta</b> ni en los ingresos hasta que tú decidas lo contrario: los apartados están separados del Historial, Caja y Dashboard.</p>
     <div class="apt-kpis" id="aptKpis"></div>
+    <p class="apt-note" id="aptToday"></p>
     <div class="apt-bar"><div class="apt-chips" id="aptChips"></div><input id="aptQ" type="search" placeholder="Buscar cliente, teléfono o producto…"></div>
     <div id="aptList"></div>`;
   const modal = document.createElement('div');
@@ -148,6 +150,19 @@
   modal.innerHTML = '<div class="apt-drawer" id="aptDrawer"></div>';
   document.body.appendChild(modal);
   const drawer = $('aptDrawer');
+
+  /* ---------- forma de pago de los abonos (Efectivo / Tarjeta / Transferencia + banco) ---------- */
+  const METODOS = ['Efectivo', 'Tarjeta', 'Transferencia'];
+  const payTxt = (b) => b.metodo_pago ? b.metodo_pago + (b.banco ? ' · ' + b.banco : '') : 'Sin dato';
+  const payFields = (pre, label) => `<div class="field"><label for="${pre}Met">${label}</label><select id="${pre}Met"><option value="">Elige…</option>${METODOS.map(m => `<option>${m}</option>`).join('')}</select></div>
+        <div class="field" id="${pre}BankW" style="display:none"><label for="${pre}Bank">Banco *</label><select id="${pre}Bank"><option value="">Elige…</option>${BANKS.map(b => `<option>${esc(b)}</option>`).join('')}</select></div>`;
+  function readPay(pre) {                                       // devuelve { metodo, banco } o lanza un error claro
+    const metodo = $(pre + 'Met').value, banco = $(pre + 'Bank').value;
+    if (!METODOS.includes(metodo)) throw new Error('Elige la forma de pago del abono (Efectivo, Tarjeta o Transferencia).');
+    if (metodo === 'Transferencia' && !BANKS.includes(banco)) throw new Error('Elige el banco de la transferencia.');
+    return { metodo, banco: metodo === 'Transferencia' ? banco : null };
+  }
+  const hnDay = (iso) => { const t = Date.parse(iso); return isNaN(t) ? '' : new Date(t - 6 * 3600e3).toISOString().slice(0, 10); };
 
   /* ---------- fechas (hora de Honduras, UTC-6) ---------- */
   function fmtDT(iso) {
@@ -253,6 +268,11 @@
       ? k('Saldo por cobrar', money(saldo), 'En apartados activos', 'apt-kpi--hero') + k('Apartados activos', num(act.length), `${num(act.reduce((s, a) => s + a.cantidad, 0))} unidades reservadas`) +
         k('Abonado (activos)', money(abon), 'Aún no es venta') + k('Completados', num(items.filter(a => a.estado === 'completado').length), `${num(items.filter(a => a.estado === 'cancelado').length)} cancelado${items.filter(a => a.estado === 'cancelado').length === 1 ? '' : 's'}`)
       : '';
+    const hoy = hnDay(new Date().toISOString()), by = {}; let tot = 0;
+    items.forEach(a => (a.apartado_abonos || []).forEach(b => { if (hnDay(b.fecha) === hoy) { const m = b.metodo_pago || 'Sin dato'; by[m] = r2((by[m] || 0) + Number(b.monto)); tot = r2(tot + Number(b.monto)); } }));
+    $('aptToday').innerHTML = !loaded ? '' : tot > 0
+      ? `Abonos recibidos hoy: <b>${money(tot)}</b> · ${[...METODOS, 'Sin dato'].filter(m => by[m]).map(m => `${m} ${money(by[m])}`).join(' · ')}`
+      : 'Hoy no se han recibido abonos.';
   }
   function renderChips() {
     const c = (k) => k === 'all' ? items.length : items.filter(a => a.estado === k).length;
@@ -296,11 +316,12 @@
       <div class="apt-money"><div><span>Precio total</span><strong>${money(a.precio_total)}</strong></div><div><span>Total abonado</span><strong>${money(a.total_abonado)}</strong></div><div class="pend${saldo === 0 ? ' zero' : ''}"><span>Saldo pendiente</span><strong>${money(saldo)}</strong></div></div>
       <div class="apt-prog" aria-label="${pct}% pagado"><i style="width:${pct}%"></i></div><p class="hint" style="margin:0">${pct}% pagado</p>`;
     if (activo && !a.stock_descontado) h += `<div class="apt-alert">⚠ <b>El inventario de este apartado aún no se descuenta</b> (falló la conexión con GitHub al registrarlo). Pulsa el botón para descontar las ${num(a.cantidad)} unidad${a.cantidad === 1 ? '' : 'es'}; solo se descontará una vez.<br><button type="button" class="btn sm primary" data-act="retry">Reintentar descuento</button></div>`;
-    h += `<h3 class="apt-sec">Historial de abonos</h3><div class="apt-abonos">${abonos.length ? abonos.map(b => `<div class="apt-ab"><span>${esc(fmtDT(b.fecha))}</span><b>+ ${money(b.monto)}</b><small>${b.nota ? esc(b.nota) : '—'}</small><small>Saldo: ${money(b.saldo_despues)}</small>${avisoBtn(a, b)}</div>`).join('') : '<p class="hint" style="margin:0">Aún no hay abonos registrados.</p>'}</div>`;
+    h += `<h3 class="apt-sec">Historial de abonos</h3><div class="apt-abonos">${abonos.length ? abonos.map(b => `<div class="apt-ab"><span>${esc(fmtDT(b.fecha))}</span><b>+ ${money(b.monto)}</b><small>${esc(payTxt(b))}${b.nota ? ' · ' + esc(b.nota) : ''}</small><small>Saldo: ${money(b.saldo_despues)}</small>${avisoBtn(a, b)}</div>`).join('') : '<p class="hint" style="margin:0">Aún no hay abonos registrados.</p>'}</div>`;
     if (activo && saldo > 0) {
       h += `<h3 class="apt-sec">Registrar abono</h3><div class="apt-abform">
         <div class="field"><label for="aptAbMonto">Monto del abono (L.) *</label><input id="aptAbMonto" type="number" inputmode="decimal" min="0.01" max="${saldo}" step="0.01" placeholder="Máx. ${saldo}"></div>
-        <div class="field"><label for="aptAbNota">Nota (opcional)</label><input id="aptAbNota" maxlength="200" autocomplete="off" placeholder="Ej.: pago en efectivo"></div>
+        <div class="field"><label for="aptAbNota">Nota (opcional)</label><input id="aptAbNota" maxlength="200" autocomplete="off" placeholder="Ej.: abono de la quincena"></div>
+        ${payFields('aptAb', 'Forma de pago *')}
         <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-act="full">Pagar saldo completo</button><button type="button" class="btn primary" data-act="abono" style="flex:1">Registrar abono</button></div></div>
         <div class="status" id="aptDStatus"></div>`;
     } else h += '<div class="status" id="aptDStatus"></div>';
@@ -332,8 +353,9 @@
       const monto = r2($('aptAbMonto').value), nota = $('aptAbNota').value.trim();
       if (!(monto > 0)) throw new Error('Escribe un monto mayor que cero.');
       if (monto > Number(a.saldo)) throw new Error(`El abono no puede ser mayor que el saldo pendiente (${money(a.saldo)}).`);
+      const pay = readPay('aptAb');
       dStatus('Guardando abono…');
-      await db('rpc/apartado_abonar', { method: 'POST', body: { p_id: a.id, p_monto: monto, p_nota: nota || null } });
+      await db('rpc/apartado_abonar', { method: 'POST', body: { p_id: a.id, p_monto: monto, p_nota: nota || null, p_metodo: pay.metodo, p_banco: pay.banco } });
       await refreshAll(true);
       const n = byId(openId);
       A.toast(n && Number(n.saldo) === 0 ? 'Abono registrado ✔ El saldo quedó en L. 0: ya puedes marcarlo COMPLETADO.' : 'Abono registrado ✔ Saldo actualizado.', 'ok');
@@ -431,6 +453,7 @@
         <div><span>Total acumulado de abonos</span><b>${money(d.total_abonado)}</b></div>
         <div class="doc-sum--saldo"><span>Saldo restante por pagar</span><b>${money(saldo)}</b></div>
       </div>
+      ${d.abono_metodo ? `<p class="doc-pay"><b>Forma de pago:</b> ${esc(d.abono_metodo)}${d.abono_banco ? ' · ' + esc(d.abono_banco) : ''}</p>` : ''}
       ${d.abono_nota ? `<p class="doc-pay"><b>Concepto:</b> ${esc(d.abono_nota)}</p>` : ''}
       ${saldo === 0 ? '<p class="doc-pay"><b>El apartado quedó pagado en su totalidad con este abono.</b></p>' : ''}
       ${e.pie ? `<p class="doc-foot">${esc(e.pie)}</p>` : ''}
@@ -480,6 +503,7 @@
           <div class="field"><label for="aptFQty">Cantidad de unidades *</label><input id="aptFQty" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="hint" id="aptFQtyHint"></span></div>
           <div class="field"><label for="aptFTotal">Precio total del producto (L.) *</label><input id="aptFTotal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span class="hint">Se calcula solo (precio × cantidad); puedes cambiarlo.</span></div>
           <div class="field"><label for="aptFPaid">Cantidad abonada (L.)</label><input id="aptFPaid" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+          ${payFields('aptF', 'Forma de pago del abono *')}
           <div class="field"><label>Fecha y hora del apartado</label><input id="aptFWhen" readonly tabindex="-1"><span class="hint">Se registra automáticamente (hora de Honduras).</span></div>
         </div>
         <div class="apt-calc"><span>Saldo pendiente por pagar</span><strong id="aptFBal">L. 0</strong></div>
@@ -532,6 +556,8 @@
     if (!(total > 0)) { st.textContent = '⚠ Escribe el precio total.'; return; }
     if (paid < 0) { st.textContent = '⚠ El abono no puede ser negativo.'; return; }
     if (paid > total) { st.textContent = '⚠ El abono no puede ser mayor que el precio total.'; return; }
+    let pay = { metodo: null, banco: null };
+    if (paid > 0) { try { pay = readPay('aptF'); } catch (e) { st.textContent = '⚠ ' + e.message; return; } }
     if (!A.hasToken()) { st.textContent = '⚠ Para descontar inventario conecta GitHub (⚙ Conexión).'; return; }
     busy = true; save.disabled = true;
     try {
@@ -541,7 +567,7 @@
       const n = stockOf(f);
       if (n === null || n < q) throw new Error(`No hay existencias suficientes: solo ${n || 0} de "${sel.nombre}".`);
       st.textContent = 'Guardando apartado…';
-      const r = await db('rpc/crear_apartado', { method: 'POST', body: { p_cliente_nombre: nombre, p_cliente_telefono: tel, p_producto_nombre: sel.nombre, p_producto_imagen: sel.imagen, p_categoria: groupOf(sel), p_cantidad: q, p_precio_total: total, p_abono: paid, p_nota: $('aptFNote').value.trim() || null } });
+      const r = await db('rpc/crear_apartado', { method: 'POST', body: { p_cliente_nombre: nombre, p_cliente_telefono: tel, p_producto_nombre: sel.nombre, p_producto_imagen: sel.imagen, p_categoria: groupOf(sel), p_cantidad: q, p_precio_total: total, p_abono: paid, p_nota: $('aptFNote').value.trim() || null, p_metodo: pay.metodo, p_banco: pay.banco } });
       const a = Array.isArray(r) ? r[0] : r;
       let warn = '';
       st.textContent = 'Descontando inventario…';
@@ -588,6 +614,10 @@
       if (sel) { const max = stockOf(sel); if (max !== null && Number(e.target.value) > max) { e.target.value = max; A.toast(`Solo hay ${max} disponible${max === 1 ? '' : 's'}.`, 'err'); } }
       recalc();
     } else if (e.target.id === 'aptFPaid') recalc();
+  });
+  drawer.addEventListener('change', (e) => {                      // el banco solo aparece si la forma de pago es Transferencia
+    const m = /^(aptAb|aptF)Met$/.exec(e.target.id);
+    if (m && $(m[1] + 'BankW')) $(m[1] + 'BankW').style.display = e.target.value === 'Transferencia' ? '' : 'none';
   });
   drawer.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'aptForm') submitNew(); });
   drawer.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'aptAbMonto') { e.preventDefault(); addAbono(); } });
