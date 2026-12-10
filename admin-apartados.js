@@ -85,7 +85,24 @@
   .apt-abonos{display:flex;flex-direction:column;gap:6px}
   .apt-ab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;font-size:13px}
   .apt-ab b{font-family:var(--font-mono);color:var(--ok-soft);text-align:right}
-  .apt-ab small{color:var(--muted);font-size:12px} .apt-ab small:last-child{text-align:right}
+  .apt-ab small{color:var(--muted);font-size:12px} .apt-ab small:nth-of-type(2){text-align:right}
+  .apt-ab__act{grid-column:1/-1;margin-top:6px} .apt-ab__act .btn{min-height:36px}
+  /* aviso de cancelación de apartado (se ve dentro del visor de documentos de las facturas) */
+  .doc-no--aviso h2{font-size:17px;line-height:1.2;max-width:250px;margin-left:auto}
+  .doc-aviso-meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:14px 0}
+  .doc-aviso-meta p{font-size:14px;color:#1a1416}
+  .doc-prod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;color:#1a1416}
+  .doc-prod img{width:64px;height:64px;object-fit:contain;border:1px solid #e4dcde;border-radius:6px;background:#fff;padding:2px}
+  .doc-prod b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere} .doc-prod small{display:block;font-size:12px;color:#6a5f64}
+  .doc-prod strong{font-family:var(--font-mono);font-size:14px;white-space:nowrap}
+  .doc-sum{margin-top:14px;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+  .doc-sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-bottom:1px solid #eee;font-size:14px;color:#1a1416}
+  .doc-sum div:last-child{border-bottom:none}
+  .doc-sum b{font-family:var(--font-mono);font-size:15px}
+  .doc-sum .doc-sum--abono{background:#f3eeef;font-weight:700} .doc-sum .doc-sum--abono b{font-size:20px;color:#b4505a}
+  .doc-sum .doc-sum--saldo{background:#1a1416;color:#fff} .doc-sum .doc-sum--saldo span,.doc-sum .doc-sum--saldo b{color:#fff} .doc-sum .doc-sum--saldo b{font-size:22px}
+  .doc-sum--abono,.doc-sum--saldo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @media(max-width:560px){.doc-aviso-meta{grid-template-columns:1fr}.doc-no--aviso h2{max-width:none}}
   .apt-abform{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
   .apt-abform .full{grid-column:1/-1}
   .apt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -155,6 +172,7 @@
 
   /* ---------- datos ---------- */
   let items = [], loaded = false, error = '', needMig = false, filter = 'activo', query = '';
+  let avisoByAbono = {}, avisosOk = false;                       // avisos de pago ya generados (uno por abono)
   let openId = null, mode = null, busy = false;       // mode: 'new' | 'detail' | null
 
   async function load() {
@@ -169,6 +187,10 @@
         off += 1000;
       }
       items = all; loaded = true;
+      try {
+        const av = await db('apartado_avisos?select=*&order=numero.asc&limit=1000');
+        avisoByAbono = {}; (av || []).forEach(v => { avisoByAbono[v.abono_id] = v; }); avisosOk = true;
+      } catch (_) { avisoByAbono = {}; avisosOk = false; }
     } catch (e) {
       loaded = false; items = [];
       if (/apartado|migraci|schema cache|could not find|does not exist/i.test(e.message) && !/Sesi|Inicia/i.test(e.message)) needMig = true;
@@ -270,11 +292,11 @@
     let h = `<div class="apt-dh"><h2>Apartado <span class="apt-badge apt-badge--${a.estado}" style="vertical-align:4px">${ESTADOS[a.estado]}</span></h2><button type="button" class="apt-x" data-act="close" aria-label="Cerrar">✕</button></div><div class="apt-db">
       <div class="apt-who"><img class="apt-img apt-img--lg" src="${esc(a.producto_imagen || '')}" alt="" onerror="this.style.opacity=.25">
         <div><b>${esc(a.producto_nombre)}</b><small>${num(a.cantidad)} unidad${a.cantidad === 1 ? '' : 'es'}</small><small>👤 ${esc(a.cliente_nombre)} · ${esc(a.cliente_telefono)}</small>
-        <small>Apartado: ${esc(fmtDT(a.fecha_apartado))} · ${agoSpan(a.fecha_apartado)}</small>${a.nota ? `<small>Nota: ${esc(a.nota)}</small>` : ''}</div></div>
+        <small>${a.numero ? esc(aptNo(a.numero)) + ' · ' : ''}Apartado: ${esc(fmtDT(a.fecha_apartado))} · ${agoSpan(a.fecha_apartado)}</small>${a.nota ? `<small>Nota: ${esc(a.nota)}</small>` : ''}</div></div>
       <div class="apt-money"><div><span>Precio total</span><strong>${money(a.precio_total)}</strong></div><div><span>Total abonado</span><strong>${money(a.total_abonado)}</strong></div><div class="pend${saldo === 0 ? ' zero' : ''}"><span>Saldo pendiente</span><strong>${money(saldo)}</strong></div></div>
       <div class="apt-prog" aria-label="${pct}% pagado"><i style="width:${pct}%"></i></div><p class="hint" style="margin:0">${pct}% pagado</p>`;
     if (activo && !a.stock_descontado) h += `<div class="apt-alert">⚠ <b>El inventario de este apartado aún no se descuenta</b> (falló la conexión con GitHub al registrarlo). Pulsa el botón para descontar las ${num(a.cantidad)} unidad${a.cantidad === 1 ? '' : 'es'}; solo se descontará una vez.<br><button type="button" class="btn sm primary" data-act="retry">Reintentar descuento</button></div>`;
-    h += `<h3 class="apt-sec">Historial de abonos</h3><div class="apt-abonos">${abonos.length ? abonos.map(b => `<div class="apt-ab"><span>${esc(fmtDT(b.fecha))}</span><b>+ ${money(b.monto)}</b><small>${b.nota ? esc(b.nota) : '—'}</small><small>Saldo: ${money(b.saldo_despues)}</small></div>`).join('') : '<p class="hint" style="margin:0">Aún no hay abonos registrados.</p>'}</div>`;
+    h += `<h3 class="apt-sec">Historial de abonos</h3><div class="apt-abonos">${abonos.length ? abonos.map(b => `<div class="apt-ab"><span>${esc(fmtDT(b.fecha))}</span><b>+ ${money(b.monto)}</b><small>${b.nota ? esc(b.nota) : '—'}</small><small>Saldo: ${money(b.saldo_despues)}</small>${avisoBtn(a, b)}</div>`).join('') : '<p class="hint" style="margin:0">Aún no hay abonos registrados.</p>'}</div>`;
     if (activo && saldo > 0) {
       h += `<h3 class="apt-sec">Registrar abono</h3><div class="apt-abform">
         <div class="field"><label for="aptAbMonto">Monto del abono (L.) *</label><input id="aptAbMonto" type="number" inputmode="decimal" min="0.01" max="${saldo}" step="0.01" placeholder="Máx. ${saldo}"></div>
@@ -351,6 +373,71 @@
         }
       }
       await refreshAll(true); A.toast(msg, 'ok');
+    });
+  }
+
+  /* =========================================================
+     AVISO DE CANCELACIÓN DE APARTADO (comprobante informativo de abono)
+     · NO es factura ni venta: no toca ventas, facturas, inventario ni abonos.
+     · Se genera solo cuando tú pulsas el botón; queda guardado con los valores
+       y la fecha de ESE abono (copia fija en la tabla apartado_avisos).
+     · Reutiliza el visor/diseño de facturas (CarlandExtra.showDoc / brandHTML).
+     ========================================================= */
+  const pad = (n, w) => String(n).padStart(w, '0');
+  const aptNo = (n) => 'AP-' + pad(n, 4);
+  const avNo = (n) => 'AV-' + pad(n, 4);
+  function avisoBtn(a, b) {
+    const v = avisoByAbono[b.id];
+    if (!v && a.estado === 'cancelado') return '';                // un apartado cancelado ya no emite avisos nuevos
+    return `<div class="apt-ab__act"><button type="button" class="btn sm" data-act="aviso" data-abono="${esc(b.id)}">${v ? '🧾 Ver aviso ' + esc(avNo(v.numero)) : '🧾 Generar aviso de pago'}</button></div>`;
+  }
+  function avisoHTML(v) {
+    const d = v.datos || {}, e = d.emisor || {}, X = window.CarlandExtra;
+    const saldo = Number(d.saldo) || 0;
+    return `<div class="inv-doc">
+      <div class="doc-head">${X.brandHTML(e)}
+        <div class="doc-no doc-no--aviso"><h2>AVISO DE CANCELACIÓN DE APARTADO</h2><p class="doc-num">N.º ${esc(avNo(v.numero))}</p><p>Fecha del abono: ${esc(fmtDT(d.abono_fecha))}</p></div></div>
+      <div class="doc-aviso-meta">
+        <p><b>Cliente:</b> ${esc(d.cliente_nombre)}</p><p><b>Código del apartado:</b> ${d.apartado_numero ? esc(aptNo(d.apartado_numero)) : '—'}</p>
+        <p><b>Teléfono:</b> ${esc(d.cliente_telefono)}</p><p><b>Fecha del apartado:</b> ${d.apartado_fecha ? esc(fmtDT(d.apartado_fecha)) : '—'}</p>
+      </div>
+      <div class="doc-items"><div class="doc-row doc-th" style="grid-template-columns:minmax(0,1fr) 110px"><span>Producto apartado</span><span>Precio total</span></div>
+        <div class="doc-prod">${d.producto_imagen ? `<img src="${esc(d.producto_imagen)}" alt="" onerror="this.style.visibility='hidden'">` : '<span></span>'}
+          <div><b>${esc(d.producto_nombre)}</b><small>Cantidad: ${num(d.cantidad)} unidad${Number(d.cantidad) === 1 ? '' : 'es'}</small></div><strong>${money(d.precio_total)}</strong></div></div>
+      <div class="doc-sum">
+        <div><span>Precio total del producto</span><b>${money(d.precio_total)}</b></div>
+        <div class="doc-sum--abono"><span>Abono realizado en esta ocasión</span><b>${money(d.abono_monto)}</b></div>
+        <div><span>Total acumulado de abonos</span><b>${money(d.total_abonado)}</b></div>
+        <div class="doc-sum--saldo"><span>Saldo restante por pagar</span><b>${money(saldo)}</b></div>
+      </div>
+      ${d.abono_nota ? `<p class="doc-pay"><b>Concepto:</b> ${esc(d.abono_nota)}</p>` : ''}
+      ${saldo === 0 ? '<p class="doc-pay"><b>El apartado quedó pagado en su totalidad con este abono.</b></p>' : ''}
+      ${e.pie ? `<p class="doc-foot">${esc(e.pie)}</p>` : ''}
+      <p class="doc-note">Comprobante informativo de abono a un apartado. No es una factura de venta: la venta se concreta al pagar el saldo total. Aviso generado el ${esc(fmtDT(v.created_at))}.</p>
+      <div class="doc-sign"><div>Recibido por</div><div>Cliente</div></div></div>`;
+  }
+  function avisoDe(abonoId) {
+    return guarded(async () => {
+      if (!window.CarlandExtra || !window.CarlandExtra.showDoc) throw new Error('No se cargó el visor de documentos: sube también la versión nueva de admin-extra.js.');
+      let v = avisoByAbono[abonoId];
+      if (!v) {
+        const a = byId(openId), b = a && abonosOf(a).find(x => x.id === abonoId);
+        if (!b) return;
+        if (!confirm(`¿Generar el aviso de pago de este abono (${money(b.monto)}, ${fmtDT(b.fecha)})?\n\nQuedará guardado con estos valores y no cambia ventas, inventario ni abonos.`)) return;
+        dStatus('Generando aviso…');
+        try {
+          const r = await db('rpc/apartado_generar_aviso', { method: 'POST', body: { p_abono_id: abonoId } });
+          v = Array.isArray(r) ? r[0] : r;
+        } catch (e) {
+          if (/apartado_generar_aviso|apartado_avisos|schema cache|could not find|does not exist/i.test(e.message)) throw new Error('Falta ejecutar supabase-migracion-v4-avisos-apartados.sql en Supabase (SQL Editor > New query > pegar todo > Run).');
+          throw e;
+        }
+        if (!v || !v.id) throw new Error('No se pudo generar el aviso.');
+        avisoByAbono[abonoId] = v; avisosOk = true;
+        dStatus(''); if (mode === 'detail') renderDetail();
+        A.toast('Aviso generado ✔', 'ok');
+      }
+      window.CarlandExtra.showDoc(avisoHTML(v));
     });
   }
 
@@ -468,6 +555,7 @@
       else if (act === 'retry') retryDeduct();
       else if (act === 'complete') complete();
       else if (act === 'cancel') cancelApt();
+      else if (act === 'aviso') avisoDe(b.dataset.abono);
       return;
     }
     const pk = e.target.closest('.apt-pk');
