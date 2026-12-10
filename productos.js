@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Hilux 1/25",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:25",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-hilux-1-25-mxi1ivvt.jpg",
+    "precioAnterior": 1295,
+    "dateAdded": "2026-12-10T14:59:41-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Chevy SS 454 negro",
     "marca": "Maisto",
     "categoria": "Autos",
