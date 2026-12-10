@@ -14,7 +14,7 @@ window.PRODUCTOS = [
     "stock": 4
   },
   {
-    "nombre": "Hilux Cabina y media",
+    "nombre": "Hilux Cabina y media blanco",
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1:32",
