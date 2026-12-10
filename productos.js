@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Batimovil escala 1/18 con personaje incluido",
+    "marca": "Jada",
+    "categoria": "Autos",
+    "escala": "1:18",
+    "precio": 1595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/batimovil-escala-1-18-con-personaje-incl-mxhruom7.jpg",
+    "precioAnterior": 1995,
+    "dateAdded": "2026-12-10T10:28:56-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Honda Civic rojo",
     "marca": "generic",
     "categoria": "Autos",
