@@ -199,7 +199,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-dible-cabina-azul-1-32-mxfbf37x.jpg",
     "dateAdded": "2026-12-08T17:13:21-06:00",
-    "stock": 7
+    "stock": 6
   },
   {
     "nombre": "22R gris",
