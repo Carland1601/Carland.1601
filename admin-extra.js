@@ -157,7 +157,7 @@
     docEl = document.createElement('div'); docEl.id = 'docModal'; docEl.className = 'docmodal'; docEl.hidden = true;
     docEl.innerHTML = '<div class="doc-bar"><button type="button" class="btn primary" data-print>🖨 Imprimir / Guardar PDF</button><button type="button" class="btn" data-close>Cerrar</button></div><div class="doc-scroll"><div class="doc-sheet" id="docSheet"></div></div>';
     document.body.appendChild(docEl);
-    docEl.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDoc(); else if (e.target.closest('[data-print]')) window.print(); });
+    docEl.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDoc(); else if (e.target.closest('[data-print]')) printDoc(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !docEl.hidden) closeDoc(); });
     return docEl;
   }
@@ -169,6 +169,19 @@
   const li = (v) => v ? `<p>${esc(v)}</p>` : '';
   const brandHTML = (e) => `<div class="doc-brand"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><div><h1>${esc(e.nombre_comercial || 'CARLAND.1601')}</h1>${li(e.razon_social)}${e.rtn ? `<p>RTN: ${esc(e.rtn)}</p>` : ''}${li(e.direccion)}${li([e.telefono, e.correo].filter(Boolean).join(' · '))}</div></div>`;
 
+  /* Fotos de la factura: se toman de venta_items.producto_imagen (misma ruta que usa el catálogo) */
+  const imgSrc = (f, i) => i.imagen || i.producto_imagen || (f._imgs && f._imgs[String(i.producto || '').trim().toLowerCase()]) || '';
+  async function attachImgs(f) {
+    if (!f || !f.venta_id || f._imgs) return f;
+    try {
+      const rows = await db('venta_items?venta_id=eq.' + encodeURIComponent(f.venta_id) + '&select=producto_nombre,producto_imagen');
+      f._imgs = {}; (rows || []).forEach(r => { if (r.producto_imagen) f._imgs[String(r.producto_nombre || '').trim().toLowerCase()] = r.producto_imagen; });
+    } catch (e) { f._imgs = {}; }
+    return f;
+  }
+  const waitImgs = (root) => Promise.all([...root.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); setTimeout(r, 4000); })));
+  async function printDoc() { const sh = $('docSheet'); if (sh) await waitImgs(sh); window.print(); }
+
   function invoiceHTML(f) {
     const e = f.emisor || {}, fiscal = !!String(e.cai || '').trim(), det = Array.isArray(f.detalle) ? f.detalle : [];
     const pago = f.metodo_pago ? f.metodo_pago + (f.banco ? ' · ' + f.banco : '') : 'Sin dato';
@@ -177,14 +190,14 @@
         <div class="doc-no"><h2>${fiscal ? 'FACTURA' : 'COMPROBANTE DE VENTA'}</h2><p class="doc-num">N.º ${esc(f.numero_fmt)}</p><p>Fecha: ${fmtDate(f.fecha)}</p></div></div>
       ${fiscal ? `<div class="doc-cai"><p>CAI: ${esc(e.cai)}</p>${(e.rango_desde || e.rango_hasta) ? `<p>Rango autorizado: ${esc(e.rango_desde)} al ${esc(e.rango_hasta)}</p>` : ''}${e.fecha_limite ? `<p>Fecha límite de emisión: ${fmtDate(e.fecha_limite)}</p>` : ''}</div>` : ''}
       <div class="doc-cli"><p><b>Cliente:</b> ${esc(f.cliente_nombre)}</p><p><b>Teléfono:</b> ${esc(f.cliente_telefono)}</p></div>
-      <div class="doc-items"><div class="doc-row doc-th"><span>Descripción</span><span>Cant.</span><span>Precio</span><span>Subtotal</span></div>
-        ${det.map(i => `<div class="doc-row"><span>${esc(i.producto)}</span><span>${num(i.cantidad)}</span><span>${money(i.precio)}</span><span>${money(i.subtotal)}</span></div>`).join('')}</div>
+      <div class="doc-items"><div class="doc-row has-img doc-th"><span>Foto</span><span>Descripción</span><span>Cant.</span><span>Precio</span><span>Subtotal</span></div>
+        ${det.map(i => { const im = imgSrc(f, i); return `<div class="doc-row has-img"><span>${im ? `<img class="doc-img" src="${esc(im)}" alt="" loading="eager" decoding="sync" onerror="this.style.visibility='hidden'">` : ''}</span><span>${esc(i.producto)}</span><span>${num(i.cantidad)}</span><span>${money(i.precio)}</span><span>${money(i.subtotal)}</span></div>`; }).join('')}</div>
       <div class="doc-total"><span>TOTAL</span><b>${money(f.total)}</b></div>
       <p class="doc-pay"><b>Forma de pago:</b> ${esc(pago)}${f.referencia_pago ? ` · Ref.: ${esc(f.referencia_pago)}` : ''}</p>
       ${e.pie ? `<p class="doc-foot">${esc(e.pie)}</p>` : ''}
       ${fiscal ? '' : '<p class="doc-note">Documento sin validez fiscal: los datos fiscales (RTN / CAI / rango autorizado) todavía no están configurados.</p>'}</div>`;
   }
-  const showInvoice = (f) => showDoc(invoiceHTML(f));
+  const showInvoice = async (f) => { await attachImgs(f); showDoc(invoiceHTML(f)); };
 
   function cierreHTML(c) {
     const m = closingMix(c), e = fcfg || {};
@@ -232,7 +245,7 @@
     catch (e) { A.toast(e.message, 'err'); }
   }
   async function viewInvoice(filter) {
-    try { const rows = await db('facturas?' + filter + '&select=*'); if (!rows || !rows[0]) throw new Error('No se encontró la factura.'); if (!fcfg && !factLoaded) loadFacturas(); showInvoice(rows[0]); }
+    try { const rows = await db('facturas?' + filter + '&select=*'); if (!rows || !rows[0]) throw new Error('No se encontró la factura.'); if (!fcfg && !factLoaded) loadFacturas(); await showInvoice(rows[0]); }
     catch (e) { A.toast(e.message, 'err'); }
   }
   const viewInvoiceBySale = (id) => viewInvoice('venta_id=eq.' + encodeURIComponent(id));
@@ -500,4 +513,6 @@
   }
   window.CarlandExtra = { ready: true, render, renderClients, createInvoice, showInvoice, newInvoiceForSale, viewInvoiceBySale, exportCsv, showDoc, brandHTML };
   S.refresh();
+  /* módulo de entregas y recordatorios (se carga solo; no hace falta tocar admin.html) */
+  if (!window.CarlandEntrega) { const sc = document.createElement('script'); sc.src = 'admin-entregas.js?v=8'; document.body.appendChild(sc); }
 })();
