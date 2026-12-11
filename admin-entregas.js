@@ -1,3 +1,4 @@
+
 /* =========================================================
    CARLAND 1601 — Entregas (envío / pasa por tienda), panel de pendientes
    y recordatorios. Se carga solo desde admin-extra.js.
@@ -11,8 +12,7 @@
   const A = S.A;
   const $ = (id) => document.getElementById(id);
   const TZ = 'America/Tegucigalpa';
-  const HORAS = { envio: 1, tienda: 18 };                         // cada cuántas horas se repite el recordatorio
-  /* Plazo del apartado en días. Si tu módulo de apartados ya expone el suyo, se usa ese. */
+  const HORAS = { envio: 1, tienda: 18 };
   const PLAZO = Number((window.CarlandApartados && window.CarlandApartados.plazoDias) || window.CARLAND_APARTADO_PLAZO_DIAS) || 30;
 
   const fmtDT = (iso) => iso ? new Date(iso).toLocaleString('es-HN', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) : '';
@@ -24,6 +24,7 @@
 
   /* ---------------- A) Opción de entrega al facturar ---------------- */
   let tipo = 'ninguna';
+
   function buildForm() {
     if ($('entBox')) return;
     const note = $('vNote'); if (!note) return;
@@ -51,20 +52,52 @@
         : tipo === 'envio' ? 'Se te recordará cada hora hasta que confirmes el envío. No cambia el total.' : 'No cambia precios, descuentos ni el total.';
     });
   }
+
   const val = (id) => ($(id).value || '').trim().replace(/\s+/g, ' ');
+
   function read() {
-    if (tipo === 'ninguna') return { entrega_tipo: 'ninguna' };
-    if (tipo === 'tienda') {
-      return { entrega_tipo: 'tienda', entrega_estado: 'pendiente', entrega_nombre: $('vName').value.trim().replace(/\s+/g, ' ') || null, entrega_telefono: phoneNorm($('vPhone').value) };
+    if (tipo === 'ninguna') {
+      const datos = { entrega_tipo: 'ninguna' };
+      console.log('CARLAND - DATOS DE ENTREGA:', datos);
+      return datos;
     }
-    const nombre = val('entNombre') || $('vName').value.trim(), tel = phoneNorm($('entTel').value || $('vPhone').value);
-    const ciudad = val('entCiudad'), depto = val('entDepto'), notas = ($('entNotas').value || '').trim();
+
+    if (tipo === 'tienda') {
+      const datos = {
+        entrega_tipo: 'tienda',
+        entrega_estado: 'pendiente',
+        entrega_nombre: $('vName').value.trim().replace(/\s+/g, ' ') || null,
+        entrega_telefono: phoneNorm($('vPhone').value)
+      };
+      console.log('CARLAND - DATOS DE ENTREGA:', datos);
+      return datos;
+    }
+
+    const nombre = val('entNombre') || $('vName').value.trim();
+    const tel = phoneNorm($('entTel').value || $('vPhone').value);
+    const ciudad = val('entCiudad');
+    const depto = val('entDepto');
+    const notas = ($('entNotas').value || '').trim();
+
     if (!nombre) return { error: 'Escribe el nombre de quien recibe el envío.' };
     if (!tel) return { error: 'Teléfono del envío inválido (8 dígitos, ej.: 9999-9999).' };
     if (!ciudad && !depto) return { error: 'Escribe la ciudad o el departamento del envío.' };
     if (notas.length > 300) return { error: 'Las notas del envío admiten hasta 300 caracteres.' };
-    return { entrega_tipo: 'envio', entrega_estado: 'pendiente', entrega_nombre: nombre, entrega_telefono: tel, entrega_ciudad: ciudad || null, entrega_departamento: depto || null, entrega_notas: notas || null };
+
+    const datos = {
+      entrega_tipo: 'envio',
+      entrega_estado: 'pendiente',
+      entrega_nombre: nombre,
+      entrega_telefono: tel,
+      entrega_ciudad: ciudad || null,
+      entrega_departamento: depto || null,
+      entrega_notas: notas || null
+    };
+
+    console.log('CARLAND - DATOS DE ENTREGA:', datos);
+    return datos;
   }
+
   function reset() {
     tipo = 'ninguna';
     ['entNombre', 'entTel', 'entCiudad', 'entDepto', 'entNotas'].forEach(id => { if ($(id)) $(id).value = ''; });
@@ -76,6 +109,7 @@
   /* ---------------- datos pendientes ---------------- */
   const SEL = 'id,cliente_nombre,cliente_telefono,total,fecha,created_at,entrega_tipo,entrega_estado,entrega_nombre,entrega_telefono,entrega_ciudad,entrega_departamento,entrega_notas,entrega_ultimo_aviso_at,venta_items(producto_nombre,cantidad)';
   let pend = [], apts = [], loadErr = '', loading = null;
+
   function load() {
     if (loading) return loading;
     loading = (async () => {
@@ -97,6 +131,7 @@
     p.addEventListener('click', (e) => { const b = e.target.closest('[data-ent-ok]'); if (b) confirmar(b.dataset.entOk, b); });
     return p;
   }
+
   function renderPanel() {
     const p = ensurePanel(); if (!p) return;
     if (loadErr) { p.hidden = false; p.innerHTML = `<h3>Pendientes</h3><p class="pend__ok">⚠ ${esc(loadErr)}</p>`; return; }
@@ -129,12 +164,27 @@
       S.loadSales(true).then(() => S.refresh()).catch(() => {});
     } catch (e) { A.toast(e.message, 'err'); if (btn) btn.disabled = false; }
   }
-  async function aunNo(id) { dismissCard(id); try { await db('rpc/venta_entrega_marcar_aviso', { method: 'POST', body: { p_id: id } }); } catch (e) { /* el reloj ya se reinició al mostrar el aviso */ } }
+
+  async function aunNo(id) { dismissCard(id); try { await db('rpc/venta_entrega_marcar_aviso', { method: 'POST', body: { p_id: id } }); } catch (e) { } }
 
   /* ---------------- C) Recordatorios en pantalla ---------------- */
   const shown = new Set();
-  function host() { let h = $('entrem'); if (!h) { h = document.createElement('div'); h.id = 'entrem'; h.className = 'entrem'; document.body.appendChild(h); h.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (!c) return; if (e.target.closest('[data-si]')) confirmar(c.dataset.id, e.target.closest('button')); else if (e.target.closest('[data-no]')) aunNo(c.dataset.id); }); } return h; }
+
+  function host() {
+    let h = $('entrem');
+    if (!h) {
+      h = document.createElement('div'); h.id = 'entrem'; h.className = 'entrem'; document.body.appendChild(h);
+      h.addEventListener('click', (e) => {
+        const c = e.target.closest('[data-id]'); if (!c) return;
+        if (e.target.closest('[data-si]')) confirmar(c.dataset.id, e.target.closest('button'));
+        else if (e.target.closest('[data-no]')) aunNo(c.dataset.id);
+      });
+    }
+    return h;
+  }
+
   function dismissCard(id) { const c = document.querySelector(`#entrem [data-id="${CSS.escape(id)}"]`); if (c) c.remove(); }
+
   function showCard(v) {
     if (shown.has(v.id) || document.querySelector(`#entrem [data-id="${CSS.escape(v.id)}"]`)) return;
     shown.add(v.id);
@@ -142,9 +192,10 @@
     const c = document.createElement('div'); c.className = 'entrem__c'; c.dataset.id = v.id;
     c.innerHTML = `<p>${env ? `¿Ya realizaste el envío de ${esc(who(v))}?` : `¿Ya recogió su pedido ${esc(who(v))}?`}</p><small>${ago(v.created_at)}</small><div class="entrem__b"><button type="button" class="btn primary sm" data-si>${env ? 'Sí, ya se envió' : 'Sí, ya entregado'}</button><button type="button" class="btn sm" data-no>Aún no</button></div>`;
     host().appendChild(c);
-    db('rpc/venta_entrega_marcar_aviso', { method: 'POST', body: { p_id: v.id } }).catch(() => {});   // reinicia el reloj: evita duplicar con el aviso del servidor
+    db('rpc/venta_entrega_marcar_aviso', { method: 'POST', body: { p_id: v.id } }).catch(() => {});
     if (document.hidden) notify(v);
   }
+
   async function notify(v) {
     try {
       if (!('Notification' in window) || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
@@ -156,14 +207,21 @@
         icon: new URL('assets/logo.png', location.href).href, data: { url: 'admin.html?entrega=' + v.id, entrega_id: v.id },
         actions: [{ action: 'si', title: env ? 'Sí, ya se envió' : 'Sí, ya entregado' }, { action: 'no', title: 'Aún no' }]
       });
-    } catch (e) { /* sin avisos del sistema: queda la tarjeta en pantalla */ }
+    } catch (e) { }
   }
+
   const isDue = (v) => { const h = HORAS[v.entrega_tipo]; return !!h && Date.now() - Date.parse(v.entrega_ultimo_aviso_at || v.created_at) >= h * 36e5; };
 
-  /* acciones que llegan desde la notificación (URL ?entrega=…&accion=si o mensaje del SW) */
   let accion = null;
-  (function () { const q = new URLSearchParams(location.search); if (q.get('entrega')) { accion = { id: q.get('entrega'), si: q.get('accion') === 'si' }; history.replaceState(null, '', location.pathname + location.hash); } })();
-  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { const d = e.data || {}; if (d.type === 'entrega-accion' && d.id) { accion = { id: d.id, si: d.accion === 'si' }; tick(); } });
+  (function () {
+    const q = new URLSearchParams(location.search);
+    if (q.get('entrega')) { accion = { id: q.get('entrega'), si: q.get('accion') === 'si' }; history.replaceState(null, '', location.pathname + location.hash); }
+  })();
+
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => {
+    const d = e.data || {};
+    if (d.type === 'entrega-accion' && d.id) { accion = { id: d.id, si: d.accion === 'si' }; tick(); }
+  });
 
   async function tick() {
     try { await load(); } catch (e) { if (S.current() === 'dashboard') renderPanel(); return; }
@@ -185,7 +243,11 @@
     return `<p class="hint">${env ? '📦' : '🏬'} <b>${esc(st)}</b>${s.entrega_nombre ? ' · ' + esc(s.entrega_nombre) : ''}${s.entrega_telefono ? ' · ' + esc(s.entrega_telefono) : ''}${place ? ' · ' + esc(place) : ''}${s.entrega_notas ? '<br>Notas: ' + esc(s.entrega_notas) : ''}</p>`
       + (s.entrega_estado === 'pendiente' && s.estado !== 'anulada' ? `<div class="sale__act"><button type="button" class="btn sm primary" data-ent-ok="${esc(s.id)}">${env ? 'Confirmar envío' : 'Confirmar entrega'}</button></div>` : '');
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest('#hList [data-ent-ok]'); if (b) confirmar(b.dataset.entOk, b); });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#hList [data-ent-ok]');
+    if (b) confirmar(b.dataset.entOk, b);
+  });
 
   window.CarlandEntrega = { read, reset, cardHTML, reload: () => tick() };
   buildForm(); tick();
