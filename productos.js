@@ -322,7 +322,6 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/repisa-para-100-hotwells-mxdwo29w.jpg",
     "precioAnterior": 1195,
     "dateAdded": "2026-12-07T17:32:40-06:00",
-    "stock": 0,
     "fechaAgotado": "2026-12-09T22:33:37-06:00"
   },
   {
