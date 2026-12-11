@@ -138,7 +138,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 22
+    "stock": 21
   },
   {
     "nombre": "MCQUEEN DINICO",
