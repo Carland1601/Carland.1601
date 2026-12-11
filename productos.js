@@ -126,7 +126,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 78
+    "stock": 75
   },
   {
     "nombre": "Pista de Tren Navideña",
