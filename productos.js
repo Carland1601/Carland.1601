@@ -126,7 +126,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 80
+    "stock": 78
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -485,7 +485,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 97
+    "stock": 96
   },
   {
     "nombre": "Mini coca Colas",
@@ -828,7 +828,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/mcqueenrc.png",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
