@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ktm Duke 1290 gris y negro",
+    "marca": "generic",
+    "categoria": "Motos",
+    "escala": "1:18",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ktm-duke-1290-gris-y-negro-mxkvjl1o.jpg",
+    "dateAdded": "2026-12-12T14:35:34-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Yamaha R1 azul",
     "marca": "generic",
     "categoria": "Motos",
