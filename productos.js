@@ -679,7 +679,7 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Novedades",
-    "imagen": "assets/productos/h2r-1-12-cca-motocicleta-mvfs53f7.jpg",
+    "imagen": "assets/productos/h2r-1-12-cca-motocicleta-mxkvf1r1.jpg",
     "stock": 2
   },
   {
