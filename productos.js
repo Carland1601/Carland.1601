@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hayabusa Gris",
+    "marca": "generic",
+    "categoria": "Motos",
+    "escala": "1:18",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hayabusa-gris-mxkvm89g.jpg",
+    "dateAdded": "2026-12-12T14:37:38-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Ktm Duke 1290 gris y negro",
     "marca": "generic",
     "categoria": "Motos",
