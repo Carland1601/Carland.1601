@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lexus LX 2024 color gris",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lexus-lx-2024-color-gris-mxktxjly.jpg",
+    "dateAdded": "2026-12-12T13:50:26-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Lexus LX 2024 Blanca",
     "marca": "generic",
     "categoria": "Autos",
