@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lexus LX 2024 Blanca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lexus-lx-2024-blanca-mxktwost.jpg",
+    "dateAdded": "2026-12-12T13:49:47-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Land Cruiser clásico",
     "marca": "generic",
     "categoria": "Autos",
