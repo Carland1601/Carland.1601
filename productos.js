@@ -1434,17 +1434,6 @@ window.PRODUCTOS = [
     "stock": 4
   },
   {
-    "nombre": "Yamaha R1",
-    "marca": "Maisto",
-    "categoria": "Motocicletas",
-    "escala": "1:12",
-    "precio": 995,
-    "estado": "Disponible",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1a.jpg",
-    "stock": 2
-  },
-  {
     "nombre": "Mini Biker",
     "marca": "generic",
     "categoria": "Otros",
