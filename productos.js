@@ -142,7 +142,7 @@ window.PRODUCTOS = [
     "fechaAgotado": "2026-12-09T20:52:23-06:00"
   },
   {
-    "nombre": "par de baterisa doble AA",
+    "nombre": "Par de baterías doble AA",
     "marca": "generic",
     "categoria": "Otros",
     "escala": "X",
