@@ -20,12 +20,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:25",
     "precio": 995,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/chevy-ss-454-negro-mxhrxujy.jpg",
     "precioAnterior": 1250,
     "dateAdded": "2026-12-10T10:31:24-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-12T09:22:18-06:00"
   },
   {
     "nombre": "Batimovil escala 1/18 con personaje incluido",
