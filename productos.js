@@ -28,7 +28,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Yamaha YZ 450F",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Motos",
     "escala": "1:12",
     "precio": 1150,
     "estado": "Disponible",
