@@ -7,11 +7,12 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:32",
     "precio": 595,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-clasico-mxkpgvjx.jpg",
     "dateAdded": "2026-12-12T11:45:31-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-12T11:56:06-06:00"
   },
   {
     "nombre": "Lexus LX 2024 color negro",
