@@ -316,3 +316,17 @@ body.is-locked{overflow:hidden}
 .entrem__c p{margin:0 0 10px;font-size:15px;font-weight:600}
 .entrem__c small{display:block;margin:-6px 0 10px;color:var(--muted)}
 .entrem__b{display:flex;gap:8px;flex-wrap:wrap}.entrem__b .btn{flex:1 1 140px}
+
+/* Ventana "¿Deseas confirmar la entrega?" */
+.entask{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,6,9,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:entaskFade .18s ease}
+.entask__box{width:min(400px,100%);padding:26px 22px 20px;border-radius:20px;background:var(--surface);border:1px solid #b9515a;box-shadow:0 30px 80px rgba(0,0,0,.65);text-align:center;animation:entaskPop .24s cubic-bezier(.2,.9,.3,1.15)}
+.entask__ico{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;background:rgba(185,81,90,.16);border:1px solid rgba(185,81,90,.5)}
+.entask__box h3{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.2}
+.entask__box p{margin:0 0 6px;font-size:15px;line-height:1.4}
+.entask__box small{display:block;margin:0 0 4px;color:var(--muted);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.entask__b{display:flex;gap:10px;margin-top:18px}
+.entask__b .btn{flex:1;min-height:46px;font-size:15px;font-weight:700;justify-content:center}
+@keyframes entaskFade{from{opacity:0}to{opacity:1}}
+@keyframes entaskPop{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.entask,.entask__box{animation:none}}
+@media print{.entask{display:none!important}}
