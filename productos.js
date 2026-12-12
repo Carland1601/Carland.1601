@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "GasGas escala 1/18",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:18",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/gasgas-escala-1-18-mxku8phe.jpg",
+    "precioAnterior": 1095,
+    "dateAdded": "2026-12-12T13:59:08-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Moto GP RC16",
     "marca": "generic",
     "categoria": "Autos",
