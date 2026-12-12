@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Yamaha YZ 450F",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/yamaha-yz-450f-mxkuolwi.jpg",
+    "dateAdded": "2026-12-12T14:11:29-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Yamaha R1 amarilla",
     "marca": "generic",
     "categoria": "Autos",
