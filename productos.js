@@ -1485,8 +1485,9 @@ window.PRODUCTOS = [
     "precio": 395,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/h2rmini.jpg",
-    "stock": 7
+    "imagen": "assets/productos/h2r-mini-escala-1-18-mxkveniz.jpg",
+    "stock": 7,
+    "precioAnterior": 595
   },
   {
     "nombre": "Vstrom escala 1/12",
