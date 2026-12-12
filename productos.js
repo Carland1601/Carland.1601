@@ -1441,17 +1441,6 @@ window.PRODUCTOS = [
     "precio": 995,
     "estado": "Disponible",
     "etiqueta": "Ofertas",
-    "imagen": "assets/productos/r1.jpg",
-    "stock": 1
-  },
-  {
-    "nombre": "Yamaha R1",
-    "marca": "Maisto",
-    "categoria": "Motocicletas",
-    "escala": "1:12",
-    "precio": 995,
-    "estado": "Disponible",
-    "etiqueta": "Ofertas",
     "imagen": "assets/productos/r1a.jpg",
     "stock": 2
   },
