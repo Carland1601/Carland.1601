@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Yamaha R1 azul",
+    "marca": "generic",
+    "categoria": "Motos",
+    "escala": "1:12",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/yamaha-r1-azul-mxkvgm9v.jpg",
+    "dateAdded": "2026-12-12T14:33:17-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Yamaha R1 azul Mini",
     "marca": "generic",
     "categoria": "Motos",
