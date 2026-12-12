@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Jeep Wrangler Rubicon azul oscuro",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/jeep-wrangler-rubicon-azul-oscuro-mxku0t0c.jpg",
+    "precioAnterior": 1350,
+    "dateAdded": "2026-12-12T13:52:59-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Chevrolet tahoe Blanca",
     "marca": "generic",
     "categoria": "Autos",
