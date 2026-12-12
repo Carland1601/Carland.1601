@@ -164,7 +164,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 21
+    "stock": 20
   },
   {
     "nombre": "MCQUEEN DINICO",
@@ -511,7 +511,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 96
+    "stock": 95
   },
   {
     "nombre": "Mini coca Colas",
