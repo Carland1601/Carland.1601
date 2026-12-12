@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser clásico",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-clasico-mxkpgvjx.jpg",
+    "dateAdded": "2026-12-12T11:45:31-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Lexus LX 2024 color negro",
     "marca": "Toyota",
     "categoria": "Autos",
