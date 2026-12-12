@@ -40,7 +40,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Yamaha R1 amarilla",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Motos",
     "escala": "1:12",
     "precio": 995,
     "estado": "Disponible",
