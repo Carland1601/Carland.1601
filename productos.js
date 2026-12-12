@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Chevrolet tahoe Blanca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/chevrolet-tahoe-blanca-mxktyvsn.jpg",
+    "precioAnterior": 1150,
+    "dateAdded": "2026-12-12T13:51:29-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Lexus LX 2024 color gris",
     "marca": "generic",
     "categoria": "Autos",
