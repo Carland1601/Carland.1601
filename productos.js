@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lamborghini Gallardo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lamborghini-gallardo-mxku4jp4.jpg",
+    "precioAnterior": 1550,
+    "dateAdded": "2026-12-12T13:55:54-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Jeep Wrangler Rubicon azul oscuro",
     "marca": "generic",
     "categoria": "Autos",
