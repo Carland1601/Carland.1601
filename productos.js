@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Moto GP RC16",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:18",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/moto-gp-rc16-mxku71uh.jpg",
+    "dateAdded": "2026-12-12T13:57:50-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Lamborghini Gallardo",
     "marca": "generic",
     "categoria": "Autos",
