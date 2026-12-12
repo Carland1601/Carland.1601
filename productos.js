@@ -66,7 +66,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Moto GP RC16",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Motos",
     "escala": "1:18",
     "precio": 995,
     "estado": "Disponible",
