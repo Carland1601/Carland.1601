@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux Cab sencilla",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cab-sencilla-mxl0ace8.jpg",
+    "dateAdded": "2026-12-12T16:48:22-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Hayabusa Gris",
     "marca": "generic",
     "categoria": "Motos",
