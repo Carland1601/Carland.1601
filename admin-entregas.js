@@ -94,7 +94,7 @@
     const anchor = $('dashKpis') || $('dashExtra'); if (!anchor || !anchor.parentNode) return null;
     p = document.createElement('section'); p.id = 'pendPanel'; p.className = 'pend'; p.hidden = true;
     anchor.parentNode.insertBefore(p, anchor);
-    p.addEventListener('click', (e) => { const b = e.target.closest('[data-ent-ok]'); if (b) confirmar(b.dataset.entOk, b); });
+    p.addEventListener('click', (e) => { const b = e.target.closest('[data-ent-ok]'); if (b) ask(b.dataset.entOk, b); });
     return p;
   }
   function renderPanel() {
@@ -129,11 +129,42 @@
       S.loadSales(true).then(() => S.refresh()).catch(() => {});
     } catch (e) { A.toast(e.message, 'err'); if (btn) btn.disabled = false; }
   }
+  /* ---------------- Ventana de confirmación: "¿Deseas confirmar…?  No / Sí" ---------------- */
+  const itemsTxt = (v) => (v.venta_items || []).map(i => `${i.cantidad}× ${i.producto_nombre}`).join(', ');
+  function findVenta(id) { return pend.find(x => x.id === id) || ((S.getSales && S.getSales()) || []).find(x => x.id === id) || null; }
+  function ask(id, btn) {
+    if ($('entAsk')) return;
+    const v = findVenta(id);
+    if (!v) return confirmar(id, btn);                       // sin datos para mostrar: confirma directo
+    const env = v.entrega_tipo === 'envio';
+    const place = env ? [v.entrega_ciudad, v.entrega_departamento].filter(Boolean).join(', ') : '';
+    const lines = [itemsTxt(v), place, v.total != null ? money(v.total) : ''].filter(Boolean);
+    const ov = document.createElement('div');
+    ov.id = 'entAsk'; ov.className = 'entask';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'entAskT');
+    ov.innerHTML = `<div class="entask__box">
+      <div class="entask__ico" aria-hidden="true">${env ? '📦' : '🏬'}</div>
+      <h3 id="entAskT">${env ? '¿Confirmar el envío?' : '¿Confirmar la entrega?'}</h3>
+      <p>¿Deseas confirmar ${env ? 'el envío a' : 'la entrega a'} <b>${esc(who(v))}</b>?</p>
+      ${lines.length ? `<small>${lines.map(esc).join(' · ')}</small>` : ''}
+      <div class="entask__b"><button type="button" class="btn" data-n>No</button><button type="button" class="btn primary" data-y>Sí, confirmar</button></div>
+    </div>`;
+    const prev = document.activeElement;
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    function close() { document.removeEventListener('keydown', onKey, true); ov.remove(); try { if (prev && prev.focus) prev.focus(); } catch (_) { } }
+    ov.addEventListener('click', (e) => {
+      if (e.target === ov || e.target.closest('[data-n]')) close();
+      else if (e.target.closest('[data-y]')) { close(); confirmar(id, btn); }
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(ov);
+    const no = ov.querySelector('[data-n]'); if (no) no.focus();
+  }
   async function aunNo(id) { dismissCard(id); try { await db('rpc/venta_entrega_marcar_aviso', { method: 'POST', body: { p_id: id } }); } catch (e) { /* el reloj ya se reinició al mostrar el aviso */ } }
 
   /* ---------------- C) Recordatorios en pantalla ---------------- */
   const shown = new Set();
-  function host() { let h = $('entrem'); if (!h) { h = document.createElement('div'); h.id = 'entrem'; h.className = 'entrem'; document.body.appendChild(h); h.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (!c) return; if (e.target.closest('[data-si]')) confirmar(c.dataset.id, e.target.closest('button')); else if (e.target.closest('[data-no]')) aunNo(c.dataset.id); }); } return h; }
+  function host() { let h = $('entrem'); if (!h) { h = document.createElement('div'); h.id = 'entrem'; h.className = 'entrem'; document.body.appendChild(h); h.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (!c) return; if (e.target.closest('[data-si]')) ask(c.dataset.id, e.target.closest('button')); else if (e.target.closest('[data-no]')) aunNo(c.dataset.id); }); } return h; }
   function dismissCard(id) { const c = document.querySelector(`#entrem [data-id="${CSS.escape(id)}"]`); if (c) c.remove(); }
   function showCard(v) {
     if (shown.has(v.id) || document.querySelector(`#entrem [data-id="${CSS.escape(v.id)}"]`)) return;
@@ -185,7 +216,7 @@
     return `<p class="hint">${env ? '📦' : '🏬'} <b>${esc(st)}</b>${s.entrega_nombre ? ' · ' + esc(s.entrega_nombre) : ''}${s.entrega_telefono ? ' · ' + esc(s.entrega_telefono) : ''}${place ? ' · ' + esc(place) : ''}${s.entrega_notas ? '<br>Notas: ' + esc(s.entrega_notas) : ''}</p>`
       + (s.entrega_estado === 'pendiente' && s.estado !== 'anulada' ? `<div class="sale__act"><button type="button" class="btn sm primary" data-ent-ok="${esc(s.id)}">${env ? 'Confirmar envío' : 'Confirmar entrega'}</button></div>` : '');
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest('#hList [data-ent-ok]'); if (b) confirmar(b.dataset.entOk, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('#hList [data-ent-ok], #hoyList [data-ent-ok]'); if (b) ask(b.dataset.entOk, b); });
 
   window.CarlandEntrega = { read, reset, cardHTML, reload: () => tick() };
   buildForm(); tick();
