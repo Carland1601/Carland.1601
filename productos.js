@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Yamaha R1 amarilla",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/yamaha-r1-amarilla-mxkua7ns.jpg",
+    "precioAnterior": 1095,
+    "dateAdded": "2026-12-12T14:00:19-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "GasGas escala 1/18",
     "marca": "generic",
     "categoria": "Autos",
