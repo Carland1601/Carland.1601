@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Yamaha R1 azul Mini",
+    "marca": "generic",
+    "categoria": "Motos",
+    "escala": "1:18",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/yamaha-r1-azul-mini-mxkuqgh8.jpg",
+    "dateAdded": "2026-12-12T14:12:56-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Yamaha YZ 450F",
     "marca": "generic",
     "categoria": "Autos",
