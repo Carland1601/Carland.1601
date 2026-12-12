@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lexus LX 2024 color negro",
+    "marca": "Toyota",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lexus-lx-2024-color-negro-mxkkqjvh.jpg",
+    "dateAdded": "2026-12-12T09:33:04-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Hilux 1/25",
     "marca": "generic",
     "categoria": "Autos",
