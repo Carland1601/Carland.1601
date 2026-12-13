@@ -294,11 +294,10 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "",
     "precio": 995,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/repisa-40-hotwells-con-acrilico-mxgyveu8.jpg",
-    "dateAdded": "2026-12-09T20:57:42-06:00",
-    "fechaAgotado": "2026-12-09T21:49:18-06:00"
+    "dateAdded": "2026-12-09T20:57:42-06:00"
   },
   {
     "nombre": "Mack set de 4",
