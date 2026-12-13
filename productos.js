@@ -576,12 +576,11 @@ window.PRODUCTOS = [
     "categoria": "Repisas",
     "escala": "1:64",
     "precio": 795,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/repisa-para-40-hotwells-mxdwft0v.jpg",
     "precioAnterior": 895,
-    "dateAdded": "2026-12-07T17:26:15-06:00",
-    "fechaAgotado": "2026-12-11T17:07:14-06:00"
+    "dateAdded": "2026-12-07T17:26:15-06:00"
   },
   {
     "nombre": "Bicicleta escala 1/10",
