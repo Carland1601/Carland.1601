@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Hilux 22r Clásica Blanca doble cabina",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-hilux-22r-clasica-blanca-doble-ca-mxnikte4.jpg",
+    "dateAdded": "2026-12-14T10:55:57-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Hilux Cab sencilla",
     "marca": "generic",
     "categoria": "Autos",
