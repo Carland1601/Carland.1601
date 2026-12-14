@@ -973,17 +973,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "KTM DUKE 1290",
-    "marca": "CCA",
-    "categoria": "Motocicletas",
-    "escala": "1:18",
-    "precio": 395,
-    "estado": "Disponible",
-    "etiqueta": "Novedades",
-    "imagen": "assets/productos/ktm-duke-1290-muoutrkb.jpg",
-    "stock": 1
-  },
-  {
     "nombre": "Set de F1 Mclaren",
     "marca": "Burago",
     "categoria": "Autos",
