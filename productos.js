@@ -1421,7 +1421,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/mototaxi.jpg",
-    "stock": 13
+    "stock": 12
   },
   {
     "nombre": "Porsche Dakar",
