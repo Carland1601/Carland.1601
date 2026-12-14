@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ktm duke 1290 tapa Azul",
+    "marca": "generic",
+    "categoria": "Motos",
+    "escala": "1:18",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ktm-duke-1290-tapa-azul-mxnpgitz.jpg",
+    "precioAnterior": 595,
+    "dateAdded": "2026-12-14T14:08:35-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Hilux 22r Clásica Blanca doble cabina",
     "marca": "generic",
     "categoria": "Autos",
