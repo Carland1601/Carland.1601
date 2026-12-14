@@ -1,0 +1,11 @@
+/* Botón "Compartir por WhatsApp" de la ventana de producto */
+.cx-share-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 10px; padding: 11px 14px;
+  border-radius: 12px; border: 1px solid rgba(37, 211, 102, .55);
+  background: rgba(37, 211, 102, .10); color: #25d366;
+  font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cx-share-btn:hover { background: rgba(37, 211, 102, .2); }
+.cx-share-btn:active { transform: scale(.98); }
