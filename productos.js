@@ -1481,17 +1481,6 @@ window.PRODUCTOS = [
     "stock": 3
   },
   {
-    "nombre": "KTM Duke 1290",
-    "marca": "CCA",
-    "categoria": "Motocicletas",
-    "escala": "1:18",
-    "precio": 395,
-    "estado": "Disponible",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/duke1290.jpg",
-    "stock": 4
-  },
-  {
     "nombre": "Mini Biker",
     "marca": "generic",
     "categoria": "Otros",
