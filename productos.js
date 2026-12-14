@@ -692,7 +692,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 94
+    "stock": 93
   },
   {
     "nombre": "Mini coca Colas",
@@ -823,10 +823,11 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:25",
     "precio": 995,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tacoma-3ra-gen-gris-muow8e24.jpg",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-14T11:07:39-06:00"
   },
   {
     "nombre": "Tacoma 3ra gen naranja",
