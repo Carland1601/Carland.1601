@@ -825,11 +825,12 @@ window.PRODUCTOS = [
     "marca": "Burago",
     "categoria": "Rastras",
     "escala": "1:32",
-    "precio": 1695,
+    "precio": 1950,
     "estado": "Disponible",
     "etiqueta": "Novedades",
     "imagen": "assets/productos/f1-trailer-ferrari-muowz01k.jpg",
-    "stock": 2
+    "stock": 2,
+    "precioAnterior": 2150
   },
   {
     "nombre": "Tacoma 3ra gen Gris",
