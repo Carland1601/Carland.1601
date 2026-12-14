@@ -1215,7 +1215,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tverde.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Cybertruck Gris 1/32",
