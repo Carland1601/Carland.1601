@@ -1169,7 +1169,7 @@ window.PRODUCTOS = [
     "stock": 2
   },
   {
-    "nombre": "Toyota Tundra 2025",
+    "nombre": "Toyota Tundra 2025 Roja",
     "marca": "Toyota",
     "categoria": "Autos",
     "escala": "1:24",
