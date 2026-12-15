@@ -12,7 +12,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/auto-de-volver-al-futuro-pelicula-clasic-mxp1y5vf.jpg",
     "precioAnterior": 1795,
     "dateAdded": "2026-12-15T12:46:00-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Bumble Beee general Bee Transformer",
