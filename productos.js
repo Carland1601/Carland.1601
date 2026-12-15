@@ -377,7 +377,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 74
+    "stock": 73
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -734,7 +734,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 90
+    "stock": 89
   },
   {
     "nombre": "Mini coca Colas",
@@ -757,7 +757,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Toyota Land Cruiser Ocre",
