@@ -376,7 +376,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 20
+    "stock": 19
   },
   {
     "nombre": "MCQUEEN DINICO",
@@ -473,7 +473,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-grande-mxfarlpb.jpg",
     "dateAdded": "2026-12-08T16:55:07-06:00",
-    "stock": 15
+    "stock": 14
   },
   {
     "nombre": "Set de McQueen plástico 6 unidades y un Mack cajones corto",
