@@ -364,7 +364,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 75
+    "stock": 74
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -755,7 +755,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
