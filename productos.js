@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Bumble Beee general Bee Transformer",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:18",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/bumble-beee-general-bee-transformer-mxnyw2sa.jpg",
+    "precioAnterior": 1250,
+    "dateAdded": "2026-12-14T18:32:39-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Ktm duke 1290 tapa Azul",
     "marca": "generic",
     "categoria": "Motos",
