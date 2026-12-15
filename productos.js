@@ -1319,7 +1319,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/zv.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Cabesal Clasico 1/32 negro con luz y sonido",
