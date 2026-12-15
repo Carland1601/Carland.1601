@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto de Volver al futuro película clásico",
+    "marca": "Peliculas",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-de-volver-al-futuro-pelicula-clasic-mxp1y5vf.jpg",
+    "precioAnterior": 1795,
+    "dateAdded": "2026-12-15T12:46:00-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Bumble Beee general Bee Transformer",
     "marca": "generic",
     "categoria": "Autos",
