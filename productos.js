@@ -46,11 +46,12 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:32",
     "precio": 295,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-cab-sencilla-mxl0ace8.jpg",
     "dateAdded": "2026-12-12T16:48:22-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-14T23:44:01-06:00"
   },
   {
     "nombre": "Hayabusa Gris",
