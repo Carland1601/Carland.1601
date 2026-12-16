@@ -1068,7 +1068,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/mcqueenrc.png",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
