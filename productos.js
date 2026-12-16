@@ -340,7 +340,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-cabina-y-media-mxhrgva3.jpg",
     "dateAdded": "2026-12-10T10:18:11-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Repisa 40 Hotwells con acrilico",
@@ -450,7 +450,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-dible-cabina-azul-1-32-mxfbf37x.jpg",
     "dateAdded": "2026-12-08T17:13:21-06:00",
-    "stock": 6
+    "stock": 5
   },
   {
     "nombre": "22R gris",
