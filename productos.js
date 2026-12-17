@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa para 70 Hotwells en blíster",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1450,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-para-70-hotwells-en-blister-mxr61i9f.jpg",
+    "precioAnterior": 1895,
+    "dateAdded": "2026-12-17T00:16:07-06:00"
+  },
+  {
     "nombre": "Porsche 911 gris",
     "marca": "generic",
     "categoria": "Autos",
