@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa, Exibidor para 16 Hotwells sueltos, 40 Hotwells en blíster",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "",
+    "precio": 1495,
+    "estado": "Disponible",
+    "etiqueta": "Novedades",
+    "imagen": "assets/productos/repisa-exibidor-para-16-hotwells-sueltos-mxr63y2v.jpg",
+    "precioAnterior": 1995,
+    "dateAdded": "2026-12-17T00:18:09-06:00"
+  },
+  {
     "nombre": "Repisa para 50 Hotwells en Blíster",
     "marca": "generic",
     "categoria": "Autos",
