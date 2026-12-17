@@ -1227,7 +1227,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/dorada.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Toyota Tundra 2025 Roja",
