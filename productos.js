@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Jeep 4x4 RC amarillo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:8",
+    "precio": 3225,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/jeep-4x4-rc-amarillo-mxr65h55.jpg",
+    "precioAnterior": 4595,
+    "dateAdded": "2026-12-17T00:19:13-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Repisa, Exibidor para 16 Hotwells sueltos, 40 Hotwells en blíster",
     "marca": "generic",
     "categoria": "Autos",
