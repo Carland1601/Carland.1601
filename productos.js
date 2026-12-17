@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa para 50 Hotwells en Blíster",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1250,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-para-50-hotwells-en-blister-mxr62hct.jpg",
+    "precioAnterior": 1695,
+    "dateAdded": "2026-12-17T00:16:52-06:00"
+  },
+  {
     "nombre": "Repisa para 70 Hotwells en blíster",
     "marca": "generic",
     "categoria": "Autos",
