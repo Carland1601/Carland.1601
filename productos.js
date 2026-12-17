@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto 4x4 gigante metálico rojo con negro estilo Baja 1000",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:10",
+    "precio": 2995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-4x4-gigante-metalico-rojo-con-negro-mxr69hp2.jpg",
+    "precioAnterior": 3995,
+    "dateAdded": "2026-12-17T00:22:18-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Auto 4x4 de control remoto metálico, llantas de goma",
     "marca": "generic",
     "categoria": "Autos",
