@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Porsche 911 gris",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:36",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/porsche-911-gris-mxr60779.jpg",
+    "precioAnterior": 595,
+    "dateAdded": "2026-12-17T00:15:07-06:00"
+  },
+  {
     "nombre": "Auto de Volver al futuro película clásico",
     "marca": "Peliculas",
     "categoria": "Autos",
