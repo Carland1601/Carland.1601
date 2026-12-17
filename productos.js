@@ -2,6 +2,17 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto 4x4 metálico negro con rojo llantas de goma",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 2595,
+    "estado": "Disponible",
+    "etiqueta": "Precio especial",
+    "imagen": "assets/productos/auto-4x4-metalico-negro-con-rojo-llantas-mxr6aqls.jpg",
+    "dateAdded": "2026-12-17T00:23:16-06:00"
+  },
+  {
     "nombre": "Auto 4x4 gigante metálico rojo con negro estilo Baja 1000",
     "marca": "generic",
     "categoria": "Autos",
