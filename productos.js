@@ -2,6 +2,17 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto 4x4 de control remoto metálico, llantas de goma",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 2595,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/auto-4x4-de-control-remoto-metalico-llan-mxr67jj3.jpg",
+    "dateAdded": "2026-12-17T00:20:50-06:00"
+  },
+  {
     "nombre": "Jeep 4x4 RC amarillo",
     "marca": "generic",
     "categoria": "Autos",
