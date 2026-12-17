@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Volqueta blanca Max metal",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:50",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Más vendido",
+    "imagen": "assets/productos/volqueta-blanca-max-metal-mxs7w55r.jpg",
+    "dateAdded": "2026-12-17T17:55:39-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Auto 4x4 metálico negro con rojo llantas de goma",
     "marca": "generic",
     "categoria": "Autos",
