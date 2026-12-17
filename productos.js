@@ -358,7 +358,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/honda-civic-rojo-mxhrnncz.jpg",
     "precioAnterior": 595,
     "dateAdded": "2026-12-10T10:23:27-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "Honda cívic Grey",
@@ -762,7 +762,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 89
+    "stock": 88
   },
   {
     "nombre": "Mini coca Colas",
