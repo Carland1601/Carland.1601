@@ -1104,7 +1104,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/jeep4x4rc.jpg",
-    "stock": 9
+    "stock": 2
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
