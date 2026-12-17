@@ -1103,7 +1103,7 @@ window.PRODUCTOS = [
     "precio": 3225,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/jeep4x4rc.jpg",
+    "imagen": "assets/productos/jeep-4x4-rc-o-control-remoto-mxr66blg.jpg",
     "stock": 2
   },
   {
