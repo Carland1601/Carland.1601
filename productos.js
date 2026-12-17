@@ -727,7 +727,7 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Volqueta Cargadora Con toldera",
+    "nombre": "Volqueta Cargadora Con toldera amarilla",
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1/32",
