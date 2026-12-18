@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/land-cruiser-arabe-cabina-sencilla-en-ca-mxtl8vne.jpg",
     "dateAdded": "2026-12-18T16:57:15-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Volqueta blanca Max metal",
@@ -351,12 +351,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:25",
     "precio": 995,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-hilux-1-25-mxi1ivvt.jpg",
     "precioAnterior": 1295,
     "dateAdded": "2026-12-10T14:59:41-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-18T17:24:22-06:00"
   },
   {
     "nombre": "Batimovil escala 1/18 con personaje incluido",
@@ -1467,7 +1468,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/22rr.png",
-    "stock": 19
+    "stock": 17
   },
   {
     "nombre": "Toyota 22r 1/32",
