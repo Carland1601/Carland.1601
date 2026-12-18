@@ -466,7 +466,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-biker-rojo-y-negro-mxg9jyg4.jpg",
     "dateAdded": "2026-12-09T09:08:57-06:00",
-    "stock": 8
+    "stock": 7
   },
   {
     "nombre": "Hilux Doble cabina",
