@@ -775,7 +775,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 87
+    "stock": 86
   },
   {
     "nombre": "Mini coca Colas",
@@ -1253,7 +1253,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/troja.jpg",
-    "stock": 5
+    "stock": 4
   },
   {
     "nombre": "Toyota Tundra 2025 Blanca",
