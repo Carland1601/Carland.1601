@@ -774,7 +774,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 87
+    "stock": 88
   },
   {
     "nombre": "Mini coca Colas",
@@ -875,7 +875,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
-    "stock": 2,
+    "stock": 3,
     "precioAnterior": 1500
   },
   {
