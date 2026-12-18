@@ -1111,7 +1111,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mcqueenlucesysonido.jpg",
-    "stock": 9
+    "stock": 8
   },
   {
     "nombre": "MCqueen set plastico economico",
