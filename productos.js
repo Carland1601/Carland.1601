@@ -1095,10 +1095,11 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 295,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Ofertas",
     "imagen": "assets/productos/mcqueenrc.png",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-17T22:49:00-06:00"
   },
   {
     "nombre": "Mack que se mueve solo con luz y musica",
