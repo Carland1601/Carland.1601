@@ -442,7 +442,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 19
+    "stock": 18
   },
   {
     "nombre": "MCQUEEN DINICO",
@@ -466,7 +466,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-biker-rojo-y-negro-mxg9jyg4.jpg",
     "dateAdded": "2026-12-09T09:08:57-06:00",
-    "stock": 9
+    "stock": 8
   },
   {
     "nombre": "Hilux Doble cabina",
@@ -775,7 +775,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 86
+    "stock": 84
   },
   {
     "nombre": "Mini coca Colas",
@@ -1187,7 +1187,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/antorcha.png",
-    "stock": 21
+    "stock": 20
   },
   {
     "nombre": "Rolls-Royce Spectre",
@@ -1453,7 +1453,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/22rr.png",
-    "stock": 20
+    "stock": 19
   },
   {
     "nombre": "Toyota 22r 1/32",
