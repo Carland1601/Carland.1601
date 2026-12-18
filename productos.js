@@ -551,7 +551,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/mcqueen-grande-mxf94ia9.jpg",
     "precioAnterior": 250,
     "dateAdded": "2026-12-08T16:09:09-06:00",
-    "stock": 6
+    "stock": 5
   },
   {
     "nombre": "Cibertruck negra",
