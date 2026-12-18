@@ -169,7 +169,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/ktm-duke-1290-gris-y-negro-mxkvjl1o.jpg",
     "dateAdded": "2026-12-12T14:35:34-06:00",
-    "stock": 2,
+    "stock": 1,
     "precioAnterior": 595
   },
   {
