@@ -811,7 +811,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
