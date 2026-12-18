@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Land Cruiser Arabe cabina sencilla en caja",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/land-cruiser-arabe-cabina-sencilla-en-ca-mxtl8vne.jpg",
+    "dateAdded": "2026-12-18T16:57:15-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Volqueta blanca Max metal",
     "marca": "generic",
     "categoria": "Autos",
