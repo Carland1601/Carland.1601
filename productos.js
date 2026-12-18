@@ -383,7 +383,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/honda-civic-grey-mxhrmh86.jpg",
     "precioAnterior": 595,
     "dateAdded": "2026-12-10T10:22:33-06:00",
-    "stock": 5
+    "stock": 4
   },
   {
     "nombre": "Hilux cabina y media rojo",
@@ -442,7 +442,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 19
+    "stock": 17
   },
   {
     "nombre": "MCQUEEN DINICO",
@@ -1187,7 +1187,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/antorcha.png",
-    "stock": 21
+    "stock": 20
   },
   {
     "nombre": "Rolls-Royce Spectre",
@@ -1453,7 +1453,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/22rr.png",
-    "stock": 20
+    "stock": 19
   },
   {
     "nombre": "Toyota 22r 1/32",
