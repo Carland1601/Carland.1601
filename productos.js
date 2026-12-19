@@ -937,7 +937,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tacoma-3ra-gen-negra-muow4nk3.jpg",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "F1-Hotwells Premium Mclaren",
@@ -1457,7 +1457,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/landbe.png",
     "precioAnterior": 295,
-    "stock": 12
+    "stock": 11
   },
   {
     "nombre": "Toyota 22r 1/32",
