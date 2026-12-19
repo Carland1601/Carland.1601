@@ -218,7 +218,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/yamaha-yz-450f-mxkuolwi.jpg",
     "dateAdded": "2026-12-12T14:11:29-06:00",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Yamaha R1 amarilla",
