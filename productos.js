@@ -740,20 +740,6 @@ window.PRODUCTOS = [
     "stock": 3
   },
   {
-    "nombre": "McQueen, Cruz Ramires escala Grande plástico de control remoto, llantas de goma recargable",
-    "marca": "generic",
-    "categoria": "Control remoto",
-    "escala": "1/18",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mcqueen-cruz-ramires-escala-grande-plast-mxa57pb4.jpg",
-    "precioAnterior": 1150,
-    "dateAdded": "2026-12-05T02:20:49-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-18T11:29:33-06:00"
-  },
-  {
     "nombre": "Toyota Prado blanca 2025-2026",
     "marca": "Toyota",
     "categoria": "Autos",
