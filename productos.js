@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Land Cruiser",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/land-cruiser-mxurpj8m.jpg",
+    "dateAdded": "2026-12-19T12:45:56-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Land Cruiser Arabe cabina sencilla en caja",
     "marca": "generic",
     "categoria": "Autos",
