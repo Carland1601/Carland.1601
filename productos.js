@@ -358,20 +358,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Toyota Hilux 1/25",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:25",
-    "precio": 995,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-hilux-1-25-mxi1ivvt.jpg",
-    "precioAnterior": 1295,
-    "dateAdded": "2026-12-10T14:59:41-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-18T17:24:22-06:00"
-  },
-  {
     "nombre": "Batimovil escala 1/18 con personaje incluido",
     "marca": "Jada",
     "categoria": "Autos",
