@@ -1105,18 +1105,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Mcqueen Control remoto Cars",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 295,
-    "estado": "Agotado",
-    "etiqueta": "Ofertas",
-    "imagen": "assets/productos/mcqueenrc.png",
-    "stock": 0,
-    "fechaAgotado": "2026-12-17T22:49:00-06:00"
-  },
-  {
     "nombre": "Mack que se mueve solo con luz y musica",
     "marca": "Mcqueen",
     "categoria": "Autos",
