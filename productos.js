@@ -1247,7 +1247,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tacoma.jpg",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Toyota Tacoma 2025",
