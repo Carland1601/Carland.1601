@@ -817,18 +817,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Toyota Land Cruiser RC Café Calsico",
-    "marca": "MN",
-    "categoria": "Control Remoto",
-    "escala": "1:12",
-    "precio": 4595,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/toyota-land-cruiser-rc-cafe-calsico-mx5i75n8.jpg",
-    "stock": 0,
-    "fechaAgotado": "2026-12-17T12:27:24-06:00"
-  },
-  {
     "nombre": "Toyota Land Cruiser Ocre",
     "marca": "MN",
     "categoria": "Control Remoto",
