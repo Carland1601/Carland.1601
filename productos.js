@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/land-cruiser-mxurpj8m.jpg",
     "dateAdded": "2026-12-19T12:45:56-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Land Cruiser Arabe cabina sencilla en caja",
@@ -468,7 +468,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 17
+    "stock": 16
   },
   {
     "nombre": "MCQUEEN DINICO",
@@ -1357,7 +1357,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Oferta",
     "imagen": "assets/productos/pradog.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Plymouth taxi escala",
