@@ -444,7 +444,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 73
+    "stock": 72
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -1180,7 +1180,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/baja1.12rc.jpg",
-    "stock": 5
+    "stock": 4
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
