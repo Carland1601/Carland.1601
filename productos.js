@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Chevy Impala Blanco y verde",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/chevy-impala-blanco-y-verde-mxw7he94.jpg",
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-20T12:55:15-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Linconl Continental",
     "marca": "generic",
     "categoria": "Autos",
