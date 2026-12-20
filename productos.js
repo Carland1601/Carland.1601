@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "El Segundo Rallye Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/el-segundo-rallye-hotwells-mxw7f507.jpg",
+    "dateAdded": "2026-12-20T12:53:30-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Ford Escort 1970 Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
