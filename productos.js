@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Custom Oto Hotwells - Azul",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/custom-oto-hotwells-azul-mxw7yjdm.jpg",
+    "dateAdded": "2026-12-20T13:08:35-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Honda CB750 Hotwells - Azul",
     "marca": "Hotwells",
     "categoria": "Motos",
