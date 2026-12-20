@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Datsun 620 Hotwells - Naranja",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 250,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/datsun-620-hotwells-naranja-mxw85ao7.jpg",
+    "dateAdded": "2026-12-20T13:13:51-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Lamborghini Miura Hotwells - Negro",
     "marca": "Hotwells",
     "categoria": "Autos",
