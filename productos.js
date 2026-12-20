@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "¡Hot Wheels Austin Mini Cooper S 2026!",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hot-wheels-austin-mini-cooper-s-2026-mxw8agca.jpg",
+    "dateAdded": "2026-12-20T13:17:51-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Tooned Purple Passion",
     "marca": "Hotwells",
     "categoria": "Autos",
