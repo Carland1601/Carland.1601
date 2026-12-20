@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🔥🏎️ ¡Hot Wheels Pagani Zonda Cinque 2026!",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hot-wheels-pagani-zonda-cinque-2026-mxw8cw3g.jpg",
+    "dateAdded": "2026-12-20T13:19:45-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "¡Hot Wheels Austin Mini Cooper S 2026!",
     "marca": "Hotwells",
     "categoria": "Autos",
