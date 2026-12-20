@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Honda CB750 Hotwells - Azul",
+    "marca": "Hotwells",
+    "categoria": "Motos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/honda-cb750-hotwells-azul-mxw7xu6k.jpg",
+    "dateAdded": "2026-12-20T13:08:03-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Moto Honda Motocompo Hotwells - Amarilla",
     "marca": "Hotwells",
     "categoria": "Autos",
