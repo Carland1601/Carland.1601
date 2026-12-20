@@ -1009,11 +1009,12 @@ window.PRODUCTOS = [
     "categoria": "Otros",
     "escala": "1:90",
     "precio": 295,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mini-coca-colas-mxa3chti.jpg",
     "precioAnterior": 350,
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-20T13:47:31-06:00"
   },
   {
     "nombre": "Toyota Land Cruiser Ocre",
