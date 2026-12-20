@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tooned-purple-passion-mxw88f0r.jpg",
     "dateAdded": "2026-12-20T13:16:17-06:00",
-    "stock": 3
+    "stock": 4
   },
   {
     "nombre": "Datsun 620 Hotwells - Naranja",
