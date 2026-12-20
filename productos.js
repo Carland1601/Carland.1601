@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Porsche 911 Carrera T Hotwells - Negro",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/porsche-911-carrera-t-hotwells-negro-mxw7zzjd.jpg",
+    "dateAdded": "2026-12-20T13:09:43-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Custom Oto Hotwells - Azul",
     "marca": "Hotwells",
     "categoria": "Autos",
