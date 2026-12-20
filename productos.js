@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "1983 Porsche 928S Hotwells - Negro",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 128,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/1983-porsche-928s-hotwells-negro-mxw81hq5.jpg",
+    "dateAdded": "2026-12-20T13:10:53-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Porsche 911 Carrera T Hotwells - Negro",
     "marca": "Hotwells",
     "categoria": "Autos",
