@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ford Escort 1970 Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ford-escort-1970-hotwells-mxw7di6y.jpg",
+    "dateAdded": "2026-12-20T12:52:14-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Standar Kart Mario Bros Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
