@@ -11,7 +11,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/moto-honda-motocompo-hotwells-amarilla-mxw7myb7.jpg",
     "dateAdded": "2026-12-20T12:59:35-06:00",
-    "stock": 2
+    "stock": 4
   },
   {
     "nombre": "SF90 Ferrari Stradale Hotwells - Negro",
