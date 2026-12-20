@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "2020 GR Supra MK5 Hotwells Gris",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/2020-gr-supra-mk5-hotwells-gris-mxw6d6ep.jpg",
+    "dateAdded": "2026-12-20T12:23:59-06:00",
+    "stock": 5
+  },
+  {
     "nombre": "🚙💙 Toyota Prado 2025/2026, escala 1:24, presentada dentro y fuera de su caja, con fondo de aventura y detalles destaca",
     "marca": "generic",
     "categoria": "Autos",
