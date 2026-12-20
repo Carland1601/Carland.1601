@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Moto Honda Motocompo Hotwells - Amarilla",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/moto-honda-motocompo-hotwells-amarilla-mxw7myb7.jpg",
+    "dateAdded": "2026-12-20T12:59:35-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "SF90 Ferrari Stradale Hotwells - Negro",
     "marca": "Hotwells",
     "categoria": "Autos",
