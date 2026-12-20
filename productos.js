@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mercedes Benz Cla Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mercedes-benz-cla-hotwells-mxw7ik3o.jpg",
+    "dateAdded": "2026-12-20T12:56:10-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Chevy Impala Blanco y verde",
     "marca": "Hotwells",
     "categoria": "Autos",
