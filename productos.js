@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tooned Purple Passion",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/tooned-purple-passion-mxw88f0r.jpg",
+    "dateAdded": "2026-12-20T13:16:17-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Datsun 620 Hotwells - Naranja",
     "marca": "Hotwells",
     "categoria": "Autos",
