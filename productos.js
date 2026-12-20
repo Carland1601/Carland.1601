@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "SF90 Ferrari Stradale Hotwells - Negro",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 250,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/sf90-ferrari-stradale-hotwells-negro-mxw7l54l.jpg",
+    "dateAdded": "2026-12-20T12:58:11-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Batimovil TV series Hotwells - Café clásico",
     "marca": "Hotwells",
     "categoria": "Autos",
