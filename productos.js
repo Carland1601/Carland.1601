@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "QUIK CHAT HOTWELLS",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/quik-chat-hotwells-mxw6g619.jpg",
+    "dateAdded": "2026-12-20T12:26:19-06:00",
+    "stock": 8
+  },
+  {
     "nombre": "2020 GR Supra MK5 Hotwells Gris",
     "marca": "Hotwells",
     "categoria": "Autos",
