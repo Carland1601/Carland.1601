@@ -148,20 +148,6 @@ window.PRODUCTOS = [
     "stock": 2
   },
   {
-    "nombre": "Chevrolet El Camino 1967, escala 1:32, nuevo en su caja.",
-    "marca": "Jada",
-    "categoria": "Autos",
-    "escala": "1:32",
-    "precio": 595,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/chevrolet-el-camino-1967-escala-1-32-nue-mxw2aica.jpg",
-    "precioAnterior": 795,
-    "dateAdded": "2026-12-20T10:29:56-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-20T10:56:25-06:00"
-  },
-  {
     "nombre": "Land Cruiser",
     "marca": "generic",
     "categoria": "Autos",
