@@ -20,12 +20,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:32",
     "precio": 595,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/chevrolet-el-camino-1967-escala-1-32-nue-mxw2aica.jpg",
     "precioAnterior": 795,
     "dateAdded": "2026-12-20T10:29:56-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-20T10:56:25-06:00"
   },
   {
     "nombre": "Land Cruiser",
@@ -303,12 +304,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 1350,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/lamborghini-gallardo-mxku4jp4.jpg",
     "precioAnterior": 1550,
     "dateAdded": "2026-12-12T13:55:54-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-20T10:56:25-06:00"
   },
   {
     "nombre": "Jeep Wrangler Rubicon azul oscuro",
