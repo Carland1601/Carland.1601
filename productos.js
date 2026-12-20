@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lamborghini Miura Hotwells - Negro",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lamborghini-miura-hotwells-negro-mxw82o1u.jpg",
+    "dateAdded": "2026-12-20T13:11:48-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "1983 Porsche 928S Hotwells - Negro",
     "marca": "Hotwells",
     "categoria": "Autos",
