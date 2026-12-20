@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Standar Kart Mario Bros Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/standar-kart-mario-bros-hotwells-mxw6hkis.jpg",
+    "dateAdded": "2026-12-20T12:27:24-06:00",
+    "stock": 10
+  },
+  {
     "nombre": "QUIK CHAT HOTWELLS",
     "marca": "Hotwells",
     "categoria": "Autos",
