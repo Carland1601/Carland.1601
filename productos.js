@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Linconl Continental",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/linconl-continental-mxw7g6da.jpg",
+    "dateAdded": "2026-12-20T12:54:18-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "El Segundo Rallye Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
