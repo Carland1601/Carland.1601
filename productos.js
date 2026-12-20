@@ -2,6 +2,19 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🚙💙 Toyota Prado 2025/2026, escala 1:24, presentada dentro y fuera de su caja, con fondo de aventura y detalles destaca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 1595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-prado-2025-2026-escala-1-24-prese-mxw2dcs5.jpg",
+    "precioAnterior": 1995,
+    "dateAdded": "2026-12-20T10:32:09-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Chevrolet El Camino 1967, escala 1:32, nuevo en su caja.",
     "marca": "Jada",
     "categoria": "Autos",
