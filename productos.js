@@ -2,6 +2,18 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Batimovil TV series Hotwells - Café clásico",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/batimovil-tv-series-hotwells-cafe-clasic-mxw7jvyp.jpg",
+    "dateAdded": "2026-12-20T12:57:12-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Mercedes Benz Cla Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
