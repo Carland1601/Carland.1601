@@ -2,6 +2,24 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pista de Carreras Track Park 265 Piezas con Puentes y Carrito 🚗",
+    "marca": "Track Park",
+    "categoria": "Pistas",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pista-de-carreras-track-park-265-piezas--mxxdu5mr-1.jpg",
+    "imagenes": [
+      "assets/productos/pista-de-carreras-track-park-265-piezas--mxxdu5mr-1.jpg",
+      "assets/productos/pista-de-carreras-track-park-265-piezas--mxxdu5mr-2.jpg"
+    ],
+    "descripcion": "🎢 ¡Construye tu propio circuito de carreras\\! 🏁 Pista armable de 265 piezas con curvas, puentes y rampas\\. 🚙 Incluye un carrito azul de alta velocidad y piezas flexibles para crear diferentes recorridos\\. 🧠 Ideal para desarrollar la creatividad, imaginación y disfrutar en familia\\. 🎉",
+    "precioAnterior": 485,
+    "dateAdded": "2026-12-21T08:41:04-06:00",
+    "stock": 25
+  },
+  {
     "nombre": "Purple Pasión Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
