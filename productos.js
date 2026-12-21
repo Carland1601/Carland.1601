@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Raijian Expres Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/raijian-expres-hotwells-mxxl8ev7-1.jpg",
+    "imagenes": [
+      "assets/productos/raijian-expres-hotwells-mxxl8ev7-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:07:59-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Alfa Romeo Guilia TI súper Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
