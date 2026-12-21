@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🏁 Nissan 350Z Neon Blaze Drift 🟢�",
+    "marca": "generic",
+    "categoria": "RC",
+    "escala": "1:24",
+    "precio": 350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/nissan-350z-neon-blaze-drift-mxxrnfck-1.jpg",
+    "imagenes": [
+      "assets/productos/nissan-350z-neon-blaze-drift-mxxrnfck-1.jpg"
+    ],
+    "descripcion": "Metálico, escala 1:24, control remoto 2.4 GHz y recargable. ¡Una combinación explosiva para los amantes del drift! �",
+    "dateAdded": "2026-12-21T15:07:38-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Nissan 350Z Drift RC 1:24 🏁�",
     "marca": "generic",
     "categoria": "RC",
