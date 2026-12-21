@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Gime Mad Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/gime-mad-hotwells-mxxkx5az-1.jpg",
+    "imagenes": [
+      "assets/productos/gime-mad-hotwells-mxxkx5az-1.jpg"
+    ],
+    "descripcion": "",
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T11:59:13-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Watzup Dorado Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
