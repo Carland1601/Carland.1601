@@ -636,9 +636,13 @@ window.PRODUCTOS = [
     "precio": 125,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/hot-wheels-pagani-zonda-cinque-2026-mxw8cw3g.jpg",
+    "imagen": "assets/productos/hot-wheels-pagani-zonda-cinque-2026-mxxlltne-1.jpg",
     "dateAdded": "2026-12-20T13:19:45-06:00",
-    "stock": 3
+    "stock": 3,
+    "imagenes": [
+      "assets/productos/hot-wheels-pagani-zonda-cinque-2026-mxxlltne-1.jpg"
+    ],
+    "descripcion": ""
   },
   {
     "nombre": "¡Hot Wheels Austin Mini Cooper S 2026!",
