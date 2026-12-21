@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Kei Swap Rosa - Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/kei-swap-rosa-hotwells-mxxktl3f-1.jpg",
+    "imagenes": [
+      "assets/productos/kei-swap-rosa-hotwells-mxxktl3f-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:56:28-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "VW ID Hotwells -Azul",
     "marca": "Hotwells",
     "categoria": "Autos",
