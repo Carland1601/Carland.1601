@@ -1636,36 +1636,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function buildMessage() {
-    const { data, T, fecha } = order;
+    const { data, T } = order;
     const dom = data.modo === 'domicilio';
-    const L = [];
-    L.push('*NUEVO PEDIDO – CARLAND.1601*');
-    L.push(`Fecha: ${fecha}`);
-    L.push('');
-    L.push('Hola, deseo realizar esta compra. Por favor, bríndenme los números de cuenta para realizar mi pago mediante depósito o transferencia.');
-    L.push('');
-    L.push('*DETALLE DE MI COMPRA:*');
-    T.items.forEach((i, n) => L.push(`${n + 1}. ${i.nombre} — Cantidad: ${i.cantidad} × ${money(i.precio)} = ${money(i.precio * i.cantidad)}`));
-    L.push('');
-    L.push(`Subtotal de productos: ${money(T.subtotal)}`);
-    L.push(`Envío: ${money(T.shipping)}${dom ? '' : ' (recoger en tienda)'}`);
-    if (T.giftOn) L.push(`Papel de regalo navideño: ${money(T.giftCost)}`);
-    L.push(`*TOTAL FINAL: ${money(T.total)}*`);
-    L.push('');
-    L.push('*DATOS DEL CLIENTE:*');
-    L.push(`Nombre completo: ${data.nombre}`);
-    L.push(`Teléfono: ${data.telefono}`);
-    L.push(`Modalidad de entrega: ${dom ? 'Envío a domicilio' : 'Recoger en tienda – CARLAND.1601, Santa Bárbara'}`);
-    if (dom) {
-      L.push(`Departamento: ${data.departamento}`);
-      L.push(`Ciudad o municipio: ${data.municipio}`);
-      L.push(`Dirección exacta y referencias: ${data.direccion}`);
-    }
-    L.push('');
-    L.push('*SOLICITUD:*');
-    L.push('Quedo pendiente de los números de cuenta para realizar mi pago y confirmar mi pedido.');
-    L.push('');
-    L.push('¡Gracias por su atención!');
+    const L = ['*PEDIDO CARLAND.1601*', ''];
+    T.items.forEach(i => L.push(`• ${i.cantidad} × ${i.nombre} — ${money(i.precio * i.cantidad)}`));
+    if (dom) L.push(`Envío: ${money(T.shipping)}`);
+    if (T.giftOn) L.push(`Papel de regalo: ${money(T.giftCost)}`);
+    L.push(`*TOTAL: ${money(T.total)}*`, '');
+    L.push(`${data.nombre} · ${data.telefono}`);
+    L.push(dom ? `Envío a: ${data.direccion}, ${data.municipio}, ${data.departamento}` : 'Recojo en tienda');
+    L.push('', '¿Me envían los números de cuenta para pagar?');
     return L.join('\n');
   }
 
