@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Camioncito de basura Hotwells - Naranja",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/camioncito-de-basura-hotwells-naranja-mxxhom2r-1.jpg",
+    "imagenes": [
+      "assets/productos/camioncito-de-basura-hotwells-naranja-mxxhom2r-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:28:37-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Rolex Toaster Hotwellls - rosado",
     "marca": "Hotwells",
     "categoria": "Autos",
