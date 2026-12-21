@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Batimovil Morado TV series Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/batimovil-morado-tv-series-hotwells-mxxljqx9-1.jpg",
+    "imagenes": [
+      "assets/productos/batimovil-morado-tv-series-hotwells-mxxljqx9-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:16:50-06:00",
+    "stock": 6
+  },
+  {
     "nombre": "X-Steam Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
