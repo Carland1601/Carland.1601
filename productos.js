@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🏁 Lamborghini Sunset Drift",
+    "marca": "generic",
+    "categoria": "RC",
+    "escala": "1:24",
+    "precio": 350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lamborghini-sunset-drift-mxxri26c-1.jpg",
+    "imagenes": [
+      "assets/productos/lamborghini-sunset-drift-mxxri26c-1.jpg"
+    ],
+    "descripcion": "Carro de drift de control remoto.\nDiseño metálico.\nCombinación de azul eléctrico y naranja dorado.\nEscala 1:24.\nControl inalámbrico 2.4 GHz.\nRecargable.\nPrecio: L. 350.",
+    "dateAdded": "2026-12-21T15:03:28-06:00",
+    "stock": 6
+  },
+  {
     "nombre": "🏁🐉 ¡Lamborghini Dragón Drift!",
     "marca": "generic",
     "categoria": "Rc",
