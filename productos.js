@@ -15,7 +15,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Metálico, control remoto 2.4 GHz, recargable, escala 1:24. �",
     "dateAdded": "2026-12-21T15:01:54-06:00",
-    "stock": 1
+    "stock": 3
   },
   {
     "nombre": "Batimovil Morado TV series Hotwells",
