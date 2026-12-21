@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Conito verde Hotwells",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/conito-verde-hotwells-mxxkilgp-1.jpg",
+    "imagenes": [
+      "assets/productos/conito-verde-hotwells-mxxkilgp-1.jpg"
+    ],
+    "descripcion": "",
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T11:47:55-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Monster Inc Girl Rosa con Negro Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
