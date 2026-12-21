@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🏁🐉 ¡Lamborghini Dragón Drift!",
+    "marca": "generic",
+    "categoria": "Rc",
+    "escala": "1:24",
+    "precio": 350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lamborghini-dragon-drift-mxxrg1lq-1.jpg",
+    "imagenes": [
+      "assets/productos/lamborghini-dragon-drift-mxxrg1lq-1.jpg"
+    ],
+    "descripcion": "Metálico, control remoto 2.4 GHz, recargable, escala 1:24. �",
+    "dateAdded": "2026-12-21T15:01:54-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Batimovil Morado TV series Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
