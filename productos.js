@@ -15,7 +15,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "precioAnterior": 125,
-    "dateAdded": "2026-12-21T11:52:22-06:00"
+    "dateAdded": "2026-12-21T11:52:22-06:00",
+    "stock": 1
   },
   {
     "nombre": "69 Chellele verde Hotwells",
