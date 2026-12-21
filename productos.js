@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "F-150 Lightning Súper Truck",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/f-150-lightning-super-truck-mxxhlbfv-1.jpg",
+    "imagenes": [
+      "assets/productos/f-150-lightning-super-truck-mxxhlbfv-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:26:03-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Power Roket rosado Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
