@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mazda RX-3 Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mazda-rx-3-hotwells-mxxi4xnj-1.jpg",
+    "imagenes": [
+      "assets/productos/mazda-rx-3-hotwells-mxxi4xnj-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:41:19-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "BMW 635 CSI",
     "marca": "Hotwells",
     "categoria": "Autos",
