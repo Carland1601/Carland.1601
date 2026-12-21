@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Lamborghini Royal Gold Drift 👑🏁!",
+    "marca": "generic",
+    "categoria": "RC",
+    "escala": "1:24",
+    "precio": 350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/lamborghini-royal-gold-drift-mxxrjb8k-1.jpg",
+    "imagenes": [
+      "assets/productos/lamborghini-royal-gold-drift-mxxrjb8k-1.jpg"
+    ],
+    "descripcion": "El morado con dorado transmite lujo, velocidad y exclusividad.",
+    "dateAdded": "2026-12-21T15:04:26-06:00",
+    "stock": 9
+  },
+  {
     "nombre": "🏁 Lamborghini Sunset Drift",
     "marca": "generic",
     "categoria": "RC",
