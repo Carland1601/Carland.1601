@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Maserati negro Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/maserati-negro-hotwells-mxxhq1kn-1.jpg",
+    "imagenes": [
+      "assets/productos/maserati-negro-hotwells-mxxhq1kn-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:29:51-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Camioncito de basura Hotwells - Naranja",
     "marca": "Hotwells",
     "categoria": "Autos",
