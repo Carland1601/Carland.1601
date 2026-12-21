@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Llavero de Hotwells Rojo",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/llavero-de-hotwells-rojo-mxxl4333-1.jpg",
+    "imagenes": [
+      "assets/productos/llavero-de-hotwells-rojo-mxxl4333-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:04:37-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Pagani Zonda toneed Blanco Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
