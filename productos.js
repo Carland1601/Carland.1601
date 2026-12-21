@@ -17,7 +17,7 @@ window.PRODUCTOS = [
     "descripcion": "🎢 ¡Construye tu propio circuito de carreras\\! 🏁 Pista armable de 265 piezas con curvas, puentes y rampas\\. 🚙 Incluye un carrito azul de alta velocidad y piezas flexibles para crear diferentes recorridos\\. 🧠 Ideal para desarrollar la creatividad, imaginación y disfrutar en familia\\. 🎉",
     "precioAnterior": 485,
     "dateAdded": "2026-12-21T08:41:04-06:00",
-    "stock": 25
+    "stock": 24
   },
   {
     "nombre": "Purple Pasión Hotwells",
@@ -870,7 +870,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/set-de-mcqueen-plastico-6-unidades-y-un--mxf97c40.jpg",
     "dateAdded": "2026-12-08T16:11:20-06:00",
-    "stock": 14
+    "stock": 13
   },
   {
     "nombre": "McQueen grande",
