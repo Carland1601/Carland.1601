@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mazda Autozam Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mazda-autozam-hotwells-mxxl19y2-1.jpg",
+    "imagenes": [
+      "assets/productos/mazda-autozam-hotwells-mxxl19y2-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:02:26-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toneed VW blanco Hotwells",
     "marca": "generic",
     "categoria": "Autos",
