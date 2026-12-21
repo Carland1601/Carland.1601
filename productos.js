@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "🚘 1950 Chevrolet 3100 Pickup Clásica Negra – Maisto Special Edition",
+    "marca": "Chevrolet",
+    "categoria": "Autos",
+    "escala": "1:25",
+    "precio": 1150,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/1950-chevrolet-3100-pickup-clasica-negra-mxxh8lwn-1.jpg",
+    "imagenes": [
+      "assets/productos/1950-chevrolet-3100-pickup-clasica-negra-mxxh8lwn-1.jpg"
+    ],
+    "descripcion": "🖤 Espectacular réplica metálica Die-Cast de la Chevrolet 3100 de 1950. Elegante color negro, detalles cromados en plateado y paila con acabado interior tipo madera. 🛞 Ideal para coleccionistas y amantes de los clásicos. 🏁",
+    "precioAnterior": 1350,
+    "dateAdded": "2026-12-21T10:16:11-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Hilux Cabina y media",
     "marca": "generic",
     "categoria": "Autos",
