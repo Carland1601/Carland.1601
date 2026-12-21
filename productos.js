@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Nomad Classic negro Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/nomad-classic-negro-hotwells-mxxklne8-1.jpg",
+    "imagenes": [
+      "assets/productos/nomad-classic-negro-hotwells-mxxklne8-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:50:17-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Matilde IT Hotwells azul",
     "marca": "Hotwells",
     "categoria": "Autos",
