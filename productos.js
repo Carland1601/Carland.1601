@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Matilde IT Hotwells azul",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/matilde-it-hotwells-azul-mxxkjepa-1.jpg",
+    "imagenes": [
+      "assets/productos/matilde-it-hotwells-azul-mxxkjepa-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:48:35-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Conito verde Hotwells",
     "marca": "generic",
     "categoria": "Autos",
