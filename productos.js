@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Power Roket rosado Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/power-roket-rosado-hotwells-mxxhggir-1.jpg",
+    "imagenes": [
+      "assets/productos/power-roket-rosado-hotwells-mxxhggir-1.jpg"
+    ],
+    "descripcion": "",
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T10:22:16-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "🚘 1950 Chevrolet 3100 Pickup Clásica Negra – Maisto Special Edition",
     "marca": "Chevrolet",
     "categoria": "Autos",
