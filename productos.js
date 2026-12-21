@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux Cabina y media",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cabina-y-media-mxxevjur-1.jpg",
+    "imagenes": [
+      "assets/productos/hilux-cabina-y-media-mxxevjur-1.jpg"
+    ],
+    "descripcion": "🚙 Toyota Hilux Cabina y Media Árabe – Escala 1:32\n\n🔥 Réplica metálica Die-Cast con diseño de versión árabe. 🤍 Elegante color blanco con franjas deportivas negras y excelentes detalles realistas. 🛞 Llantas de goma para mayor realismo. 🚪 Abre sus dos puertas principales.\n\n🏁 ¡Una miniatura espectacular para coleccionistas y amantes de las Toyota Hilux!",
+    "precioAnterior": 325,
+    "dateAdded": "2026-12-21T09:10:01-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Land Cruiser Cabina Sencilla",
     "marca": "generic",
     "categoria": "Toyota",
