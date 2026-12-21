@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Rápido Pulse Hotwells - Azul",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/rapido-pulse-hotwells-azul-mxxkobgj-1.jpg",
+    "imagenes": [
+      "assets/productos/rapido-pulse-hotwells-azul-mxxkobgj-1.jpg"
+    ],
+    "descripcion": "",
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T11:52:22-06:00"
+  },
+  {
     "nombre": "69 Chellele verde Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
