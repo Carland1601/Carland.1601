@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toneed VW blanco Hotwells",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toneed-vw-blanco-hotwells-mxxkzdke-1.jpg",
+    "imagenes": [
+      "assets/productos/toneed-vw-blanco-hotwells-mxxkzdke-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:00:58-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Gime Mad Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
