@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Monster Inc Girl Rosa con Negro Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/monster-inc-girl-rosa-con-negro-hotwells-mxxkfyny-1.jpg",
+    "imagenes": [
+      "assets/productos/monster-inc-girl-rosa-con-negro-hotwells-mxxkfyny-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:45:52-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Mazda RX-3 Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
