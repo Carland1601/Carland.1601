@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "69 Chellele verde Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/69-chellele-verde-hotwells-mxxkmro0-1.jpg",
+    "imagenes": [
+      "assets/productos/69-chellele-verde-hotwells-mxxkmro0-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:51:10-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Nomad Classic negro Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
