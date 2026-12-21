@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Fiat Beast of Turin Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/fiat-beast-of-turin-hotwells-mxwx80tf-1.jpg",
+    "imagenes": [
+      "assets/productos/fiat-beast-of-turin-hotwells-mxwx80tf-1.jpg"
+    ],
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T00:55:49-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Hotwells Art Cars",
     "marca": "Hotwells",
     "categoria": "Autos",
