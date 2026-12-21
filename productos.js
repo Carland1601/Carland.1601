@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Rolex Toaster Hotwellls - rosado",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/rolex-toaster-hotwellls-rosado-mxxhmnh7-1.jpg",
+    "imagenes": [
+      "assets/productos/rolex-toaster-hotwellls-rosado-mxxhmnh7-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:27:06-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "F-150 Lightning Súper Truck",
     "marca": "Hotwells",
     "categoria": "Autos",
