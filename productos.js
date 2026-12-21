@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Nissan 350Z Drift RC 1:24 🏁�",
+    "marca": "generic",
+    "categoria": "RC",
+    "escala": "1:24",
+    "precio": 350,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/nissan-350z-drift-rc-1-24-mxxrkha0-1.jpg",
+    "imagenes": [
+      "assets/productos/nissan-350z-drift-rc-1-24-mxxrkha0-1.jpg"
+    ],
+    "descripcion": "Metálico y de control remoto 🔗➡️✅",
+    "dateAdded": "2026-12-21T15:05:21-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Lamborghini Royal Gold Drift 👑🏁!",
     "marca": "generic",
     "categoria": "RC",
