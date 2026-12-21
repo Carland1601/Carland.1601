@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hotwells Art Cars",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/hotwells-art-cars-mxwx3jyi-1.jpg",
+    "imagenes": [
+      "assets/productos/hotwells-art-cars-mxwx3jyi-1.jpg"
+    ],
+    "precioAnterior": 125,
+    "dateAdded": "2026-12-21T00:52:21-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Land Cruiser RC económica",
     "marca": "generic",
     "categoria": "Autos",
