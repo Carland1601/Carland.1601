@@ -2,6 +2,21 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Purple Pasión Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/purple-pasion-hotwells-mxwxarm3-1.jpg",
+    "imagenes": [
+      "assets/productos/purple-pasion-hotwells-mxwxarm3-1.jpg"
+    ],
+    "dateAdded": "2026-12-21T00:57:58-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Custom Ford Mustang Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
