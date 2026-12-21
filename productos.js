@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Willys Morado Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/willys-morado-hotwells-mxxhtqza-1.jpg",
+    "imagenes": [
+      "assets/productos/willys-morado-hotwells-mxxhtqza-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:32:37-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Star wars Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
