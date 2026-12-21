@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "VW ID Hotwells -Azul",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/vw-id-hotwells-azul-mxxkrcc8-1.jpg",
+    "imagenes": [
+      "assets/productos/vw-id-hotwells-azul-mxxkrcc8-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:54:42-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Rápido Pulse Hotwells - Azul",
     "marca": "Hotwells",
     "categoria": "Autos",
