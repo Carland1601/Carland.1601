@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Watzup Dorado Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/watzup-dorado-hotwells-mxxkvaew-1.jpg",
+    "imagenes": [
+      "assets/productos/watzup-dorado-hotwells-mxxkvaew-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T11:57:48-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Kei Swap Rosa - Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
