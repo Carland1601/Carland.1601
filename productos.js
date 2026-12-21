@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Desert Drifer Hotwells naranja",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 69,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/desert-drifer-hotwells-naranja-mxxlaboh-1.jpg",
+    "imagenes": [
+      "assets/productos/desert-drifer-hotwells-naranja-mxxlaboh-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T12:09:29-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Raijian Expres Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
