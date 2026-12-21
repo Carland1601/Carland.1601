@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "BMW 635 CSI",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/bmw-635-csi-mxxi3ajo-1.jpg",
+    "imagenes": [
+      "assets/productos/bmw-635-csi-mxxi3ajo-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-21T10:40:03-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Willys Morado Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
