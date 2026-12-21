@@ -1022,14 +1022,18 @@ window.PRODUCTOS = [
   {
     "nombre": "Pista de tren Grande",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Pistas",
     "escala": "1:10",
     "precio": 485,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-grande-mxfarlpb.jpg",
     "dateAdded": "2026-12-08T16:55:07-06:00",
-    "stock": 13
+    "stock": 13,
+    "imagenes": [
+      "assets/productos/pista-de-tren-grande-mxfarlpb.jpg"
+    ],
+    "descripcion": ""
   },
   {
     "nombre": "Set de McQueen plástico 6 unidades y un Mack cajones corto",
