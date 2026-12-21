@@ -2,6 +2,20 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Custom Ford Mustang Hotwells",
+    "marca": "Hotwells",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 125,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/custom-ford-mustang-hotwells-mxwx8yx1-1.jpg",
+    "imagenes": [
+      "assets/productos/custom-ford-mustang-hotwells-mxwx8yx1-1.jpg"
+    ],
+    "dateAdded": "2026-12-21T00:56:33-06:00"
+  },
+  {
     "nombre": "Fiat Beast of Turin Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
