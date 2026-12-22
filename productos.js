@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de McQueen - Mate - McQueen Flash",
+    "marca": "Mattel",
+    "categoria": "Autos",
+    "escala": "1:56",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/set-de-mcqueen-mate-mcqueen-flash-mxz9vezs-1.jpg",
+    "imagenes": [
+      "assets/productos/set-de-mcqueen-mate-mcqueen-flash-mxz9vezs-1.jpg"
+    ],
+    "descripcion": "Metal nuevo en blíster",
+    "dateAdded": "2026-12-22T16:25:29-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Set de McQueen - Ramone - Flo",
     "marca": "Mattel",
     "categoria": "Autos",
