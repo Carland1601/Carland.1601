@@ -1385,7 +1385,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 71
+    "stock": 70
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -1397,7 +1397,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 14,
+    "stock": 13,
     "imagenes": [
       "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg"
     ],
@@ -1711,7 +1711,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 84
+    "stock": 83
   },
   {
     "nombre": "Mini coca Colas",
