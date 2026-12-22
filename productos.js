@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pista de Tren automática de 3 vagones",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pista-de-tren-automatica-de-3-vagones-mxyy40wk-1.jpg",
+    "imagenes": [
+      "assets/productos/pista-de-tren-automatica-de-3-vagones-mxyy40wk-1.jpg"
+    ],
+    "descripcion": "Platico resistente y usa dos baterías doble AA que puedes agregar también buscándolas en el buscador de la web ➡️🔗",
+    "dateAdded": "2026-12-22T10:56:29-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "🏁 Nissan 350Z Neon Blaze Drift 🟢�",
     "marca": "generic",
     "categoria": "RC",
