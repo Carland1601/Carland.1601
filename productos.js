@@ -47,7 +47,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "El morado con dorado transmite lujo, velocidad y exclusividad.",
     "dateAdded": "2026-12-21T15:04:26-06:00",
-    "stock": 9
+    "stock": 8
   },
   {
     "nombre": "🏁 Lamborghini Sunset Drift",
@@ -1381,7 +1381,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg",
     "dateAdded": "2026-12-09T13:13:05-06:00",
-    "stock": 16,
+    "stock": 15,
     "imagenes": [
       "assets/productos/pista-de-tren-navidena-mxgi9x5h.jpg"
     ],
