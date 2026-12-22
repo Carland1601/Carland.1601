@@ -1802,7 +1802,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
-    "stock": 2,
+    "stock": 1,
     "precioAnterior": 1500
   },
   {
