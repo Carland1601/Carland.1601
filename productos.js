@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de McQueen Versión Toy story - Buzz - Wody",
+    "marca": "Mattel",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/set-de-mcqueen-version-toy-story-buzz-wo-mxz9rcqx-1.jpg",
+    "imagenes": [
+      "assets/productos/set-de-mcqueen-version-toy-story-buzz-wo-mxz9rcqx-1.jpg"
+    ],
+    "descripcion": "Metálico nuevo en blíster",
+    "dateAdded": "2026-12-22T16:22:20-06:00",
+    "stock": 5
+  },
+  {
     "nombre": "Set de McQueen - Maddy - MCqueen",
     "marca": "Mattel",
     "categoria": "Autos",
