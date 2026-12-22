@@ -1485,7 +1485,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/set-de-mcqueen-plastico-6-unidades-y-un--mxf97c40.jpg",
     "dateAdded": "2026-12-08T16:11:20-06:00",
-    "stock": 13
+    "stock": 12
   },
   {
     "nombre": "McQueen grande",
