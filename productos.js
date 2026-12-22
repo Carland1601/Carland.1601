@@ -47,7 +47,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Metálico y de control remoto 🔗➡️✅",
     "dateAdded": "2026-12-21T15:05:21-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Lamborghini Royal Gold Drift 👑🏁!",
@@ -1385,7 +1385,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 72
+    "stock": 71
   },
   {
     "nombre": "Pista de Tren Navideña",
