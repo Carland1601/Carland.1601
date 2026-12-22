@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de McQueen - Maddy - MCqueen",
+    "marca": "Mattel",
+    "categoria": "Autos",
+    "escala": "1:56",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/set-de-mcqueen-maddy-mcqueen-mxz9oyts-1.jpg",
+    "imagenes": [
+      "assets/productos/set-de-mcqueen-maddy-mcqueen-mxz9oyts-1.jpg"
+    ],
+    "descripcion": "Metálico nuevo en blíster",
+    "dateAdded": "2026-12-22T16:20:28-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Pista de Tren automática de 3 vagones",
     "marca": "generic",
     "categoria": "Autos",
