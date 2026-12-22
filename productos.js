@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Set de mcqueen - McQueen - Tex Dinoco",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/set-de-mcqueen-mcqueen-tex-dinoco-mxz9x0kg-1.jpg",
+    "imagenes": [
+      "assets/productos/set-de-mcqueen-mcqueen-tex-dinoco-mxz9x0kg-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-22T16:26:44-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Set de McQueen - Mate - McQueen Flash",
     "marca": "Mattel",
     "categoria": "Autos",
