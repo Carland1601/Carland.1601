@@ -7,7 +7,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1/56",
     "precio": 795,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tex-dinoco-set-my0phc8r-1.jpg",
     "imagenes": [
@@ -15,7 +15,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-23T16:30:13-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-23T16:30:40-06:00"
   },
   {
     "nombre": "Pelota infantil #3",
