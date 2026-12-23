@@ -1823,7 +1823,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/maquinaria-de-construccion-escavadora-y--mxa59i3m.jpg",
     "precioAnterior": 1250,
     "dateAdded": "2026-12-05T02:22:14-06:00",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Toyota Prado blanca 2025-2026",
