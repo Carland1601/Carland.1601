@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tex Dinoco Set",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1/56",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/tex-dinoco-set-my0phc8r-1.jpg",
+    "imagenes": [
+      "assets/productos/tex-dinoco-set-my0phc8r-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-23T16:30:13-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Pelota infantil #3",
     "marca": "generic",
     "categoria": "Otros",
