@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Dinosaurio",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 250,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/dinosaurio-mxzf6aeg-1.jpg",
+    "imagenes": [
+      "assets/productos/dinosaurio-mxzf6aeg-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-22T18:53:55-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Set de mcqueen - McQueen - Tex Dinoco",
     "marca": "generic",
     "categoria": "Autos",
