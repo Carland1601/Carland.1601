@@ -99,7 +99,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Metal nuevo en blíster",
     "dateAdded": "2026-12-22T16:25:29-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Set de McQueen - Ramone - Flo",
@@ -147,7 +147,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Metálico nuevo en blíster",
     "dateAdded": "2026-12-22T16:20:28-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "Pista de Tren automática de 3 vagones",
@@ -163,7 +163,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Platico resistente y usa dos baterías doble AA que puedes agregar también buscándolas en el buscador de la web ➡️🔗",
     "dateAdded": "2026-12-22T10:56:29-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "🏁 Nissan 350Z Neon Blaze Drift 🟢�",
@@ -784,7 +784,7 @@ window.PRODUCTOS = [
     "descripcion": "🎢 ¡Construye tu propio circuito de carreras\\! 🏁 Pista armable de 265 piezas con curvas, puentes y rampas\\. 🚙 Incluye un carrito azul de alta velocidad y piezas flexibles para crear diferentes recorridos\\. 🧠 Ideal para desarrollar la creatividad, imaginación y disfrutar en familia\\. 🎉",
     "precioAnterior": 485,
     "dateAdded": "2026-12-21T08:41:04-06:00",
-    "stock": 24
+    "stock": 23
   },
   {
     "nombre": "Purple Pasión Hotwells",
