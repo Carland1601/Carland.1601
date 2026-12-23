@@ -7,7 +7,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:1",
     "precio": 495,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/grinch-decorativo-mxzfao8h-1.jpg",
     "imagenes": [
@@ -15,7 +15,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:57:20-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-22T19:13:20-06:00"
   },
   {
     "nombre": "Auto Rc que dispara",
@@ -23,7 +24,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 495,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/auto-rc-que-dispara-mxzf7b8w-1.jpg",
     "imagenes": [
@@ -31,7 +32,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:54:43-06:00",
-    "stock": 2
+    "stock": 0,
+    "fechaAgotado": "2026-12-22T19:13:20-06:00"
   },
   {
     "nombre": "Dinosaurio",
@@ -39,7 +41,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 250,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/dinosaurio-mxzf6aeg-1.jpg",
     "imagenes": [
@@ -47,7 +49,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:53:55-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-22T19:13:20-06:00"
   },
   {
     "nombre": "Set de mcqueen - McQueen - Tex Dinoco",
@@ -1128,11 +1131,12 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:50",
     "precio": 795,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Más vendido",
     "imagen": "assets/productos/volqueta-blanca-max-metal-mxs7w55r.jpg",
     "dateAdded": "2026-12-17T17:55:39-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-22T19:13:20-06:00"
   },
   {
     "nombre": "Auto 4x4 metálico negro con rojo llantas de goma",
@@ -1577,7 +1581,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-dible-cabina-azul-1-32-mxfbf37x.jpg",
     "dateAdded": "2026-12-08T17:13:21-06:00",
-    "stock": 5
+    "stock": 4
   },
   {
     "nombre": "22R gris",
@@ -1589,7 +1593,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/22r-gris-mxfbce6g.jpg",
     "dateAdded": "2026-12-08T17:11:16-06:00",
-    "stock": 5
+    "stock": 3
   },
   {
     "nombre": "Bus escolar 1/32",
@@ -1839,7 +1843,7 @@ window.PRODUCTOS = [
     "etiqueta": "Novedades",
     "imagen": "assets/productos/envoltorio-navideno-listo-para-entrega-mxa3l716.jpg",
     "precioAnterior": 55,
-    "stock": 83
+    "stock": 75
   },
   {
     "nombre": "Mini coca Colas",
@@ -2218,7 +2222,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/baja1.10rc.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Antorcha Minecraft decoracion de habitacion",
@@ -2394,7 +2398,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/lcb.jpg",
-    "stock": 11
+    "stock": 10
   },
   {
     "nombre": "Suzuki Jimny verde 1/24",
