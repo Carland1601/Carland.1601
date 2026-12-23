@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto Rc que dispara",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-rc-que-dispara-mxzf7b8w-1.jpg",
+    "imagenes": [
+      "assets/productos/auto-rc-que-dispara-mxzf7b8w-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-22T18:54:43-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Dinosaurio",
     "marca": "generic",
     "categoria": "Autos",
