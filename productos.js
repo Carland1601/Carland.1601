@@ -2228,7 +2228,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/baja1.12rc.jpg",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
