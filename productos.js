@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Grinch Decorativo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:1",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/grinch-decorativo-mxzfao8h-1.jpg",
+    "imagenes": [
+      "assets/productos/grinch-decorativo-mxzfao8h-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-22T18:57:20-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Auto Rc que dispara",
     "marca": "generic",
     "categoria": "Autos",
