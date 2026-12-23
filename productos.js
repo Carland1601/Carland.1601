@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pelota infantil #3",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "3",
+    "precio": 95,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pelota-infantil-3-mxzg5s5r-1.jpg",
+    "imagenes": [
+      "assets/productos/pelota-infantil-3-mxzg5s5r-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-22T19:21:31-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Grinch Decorativo",
     "marca": "generic",
     "categoria": "Autos",
