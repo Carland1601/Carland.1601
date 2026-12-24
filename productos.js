@@ -73,7 +73,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 250,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/dinosaurio-mxzf6aeg-1.jpg",
     "imagenes": [
@@ -81,8 +81,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:53:55-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-22T19:27:49-06:00"
+    "stock": 1
   },
   {
     "nombre": "Set de mcqueen - McQueen - Tex Dinoco",
