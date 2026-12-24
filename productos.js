@@ -65,7 +65,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:54:43-06:00",
-    "stock": 4
+    "stock": 8
   },
   {
     "nombre": "Dinosaurio",
