@@ -1728,7 +1728,7 @@ window.PRODUCTOS = [
     "imagen": "assets/productos/repisa-de-100-hotwells-version-trailer-mxdwp4lp.jpg",
     "precioAnterior": 1295,
     "dateAdded": "2026-12-07T17:33:30-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Repisa para 100 Hotwells",
