@@ -2233,7 +2233,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/jeep-4x4-rc-o-control-remoto-mxr66blg.jpg",
-    "stock": 1
+    "stock": 2
   },
   {
     "nombre": "auto de baja 4X4 RC control remoto",
