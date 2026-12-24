@@ -1613,7 +1613,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/hilux-dible-cabina-azul-1-32-mxfbf37x.jpg",
     "dateAdded": "2026-12-08T17:13:21-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "22R gris",
@@ -2299,7 +2299,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tacoma.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Toyota Tacoma 2025",
@@ -2509,7 +2509,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/landb.png",
     "precioAnterior": 295,
-    "stock": 11
+    "stock": 10
   },
   {
     "nombre": "Toyota land cruiser 70 1/32",
