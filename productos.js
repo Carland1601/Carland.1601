@@ -57,7 +57,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 495,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/auto-rc-que-dispara-mxzf7b8w-1.jpg",
     "imagenes": [
@@ -65,8 +65,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:54:43-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-22T19:27:49-06:00"
+    "stock": 4
   },
   {
     "nombre": "Dinosaurio",
