@@ -1211,12 +1211,13 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:8",
     "precio": 3225,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/jeep-4x4-rc-amarillo-mxr65h55.jpg",
     "precioAnterior": 4595,
     "dateAdded": "2026-12-17T00:19:13-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-24T18:09:42-06:00"
   },
   {
     "nombre": "Repisa, Exibidor para 16 Hotwells sueltos, 40 Hotwells en blíster",
