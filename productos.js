@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Antorcha de Minecraft",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:1",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/antorcha-de-minecraft-my4ygai9-1.jpg",
+    "imagenes": [
+      "assets/productos/antorcha-de-minecraft-my4ygai9-1.jpg"
+    ],
+    "descripcion": "Plástico, batería recargable",
+    "precioAnterior": 595,
+    "dateAdded": "2026-12-26T15:52:24-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Bugaty De control remoto RC, veyron súper sport de carreras",
     "marca": "generic",
     "categoria": "Autos",
