@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tractor Azul 1:64",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 95,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/tractor-azul-1-64-my4ybjbs-1.jpg",
+    "imagenes": [
+      "assets/productos/tractor-azul-1-64-my4ybjbs-1.jpg"
+    ],
+    "descripcion": "Cuerpo metálico y llantas plásticas",
+    "precioAnterior": 295,
+    "dateAdded": "2026-12-26T15:48:43-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Tractor rojo escala 1:64",
     "marca": "generic",
     "categoria": "Autos",
