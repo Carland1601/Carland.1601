@@ -1649,7 +1649,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pista-de-tren-grande-mxfarlpb.jpg",
     "dateAdded": "2026-12-08T16:55:07-06:00",
-    "stock": 12,
+    "stock": 11,
     "imagenes": [
       "assets/productos/pista-de-tren-grande-mxfarlpb.jpg"
     ],
