@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Bugaty De control remoto RC, veyron súper sport de carreras",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:10",
+    "precio": 1995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/bugaty-de-control-remoto-rc-veyron-super-my4ydkat-1.jpg",
+    "imagenes": [
+      "assets/productos/bugaty-de-control-remoto-rc-veyron-super-my4ydkat-1.jpg"
+    ],
+    "descripcion": "Plástico felixible y resistente",
+    "precioAnterior": 2995,
+    "dateAdded": "2026-12-26T15:50:17-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Tractor Azul 1:64",
     "marca": "generic",
     "categoria": "Autos",
