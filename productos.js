@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Moto GP Ducaty Escala 1:6",
+    "marca": "Maisto",
+    "categoria": "Motos",
+    "escala": "1:6",
+    "precio": 1495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/moto-gp-ducaty-escala-1-6-my4y6nfj-1.jpg",
+    "imagenes": [
+      "assets/productos/moto-gp-ducaty-escala-1-6-my4y6nfj-1.jpg"
+    ],
+    "descripcion": "Metálica llantas de goma, nueva en caja",
+    "dateAdded": "2026-12-26T15:44:55-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Jenga, bloques de construcción de madera apilables",
     "marca": "generic",
     "categoria": "Otros",
