@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Jenga, bloques de construcción de madera apilables",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:1",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/jenga-bloques-de-construccion-de-madera--my4y4yfp-1.jpg",
+    "imagenes": [
+      "assets/productos/jenga-bloques-de-construccion-de-madera--my4y4yfp-1.jpg"
+    ],
+    "descripcion": "Juegos de mesas divertidos para pasar en familia",
+    "dateAdded": "2026-12-26T15:43:36-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Tex Dinoco Set",
     "marca": "generic",
     "categoria": "Autos",
