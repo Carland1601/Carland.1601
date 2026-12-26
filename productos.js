@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tractor rojo escala 1:64",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 95,
+    "estado": "Disponible",
+    "etiqueta": "Ofertas",
+    "imagen": "assets/productos/tractor-rojo-escala-1-64-my4yahma-1.jpg",
+    "imagenes": [
+      "assets/productos/tractor-rojo-escala-1-64-my4yahma-1.jpg"
+    ],
+    "descripcion": "Cuerpo metálico, llantas de plástico",
+    "precioAnterior": 295,
+    "dateAdded": "2026-12-26T15:47:54-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Moto GP Ducaty Escala 1:6",
     "marca": "Maisto",
     "categoria": "Motos",
