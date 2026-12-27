@@ -1117,11 +1117,12 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 250,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/sf90-ferrari-stradale-hotwells-negro-mxw7l54l.jpg",
     "dateAdded": "2026-12-20T12:58:11-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-27T12:33:10-06:00"
   },
   {
     "nombre": "Batimovil TV series Hotwells - Café clásico",
