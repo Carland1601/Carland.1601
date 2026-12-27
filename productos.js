@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ford Ranger Modificado 1/33",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ford-ranger-modificado-1-33-my68258l-1.jpg",
+    "imagenes": [
+      "assets/productos/ford-ranger-modificado-1-33-my68258l-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma abre dos puertas principales",
+    "dateAdded": "2026-12-27T13:09:07-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Antorcha de Minecraft",
     "marca": "generic",
     "categoria": "Otros",
