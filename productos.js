@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Jenga De madera",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:1",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/jenga-de-madera-my685dl4-1.jpg",
+    "imagenes": [
+      "assets/productos/jenga-de-madera-my685dl4-1.jpg"
+    ],
+    "descripcion": "Madera nuevo en caja",
+    "dateAdded": "2026-12-27T13:11:38-06:00",
+    "stock": 3
+  },
+  {
     "nombre": "Slime",
     "marca": "generic",
     "categoria": "Autos",
