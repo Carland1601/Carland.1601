@@ -278,7 +278,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Platico resistente y usa dos baterías doble AA que puedes agregar también buscándolas en el buscador de la web ➡️🔗",
     "dateAdded": "2026-12-22T10:56:29-06:00",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "🏁 Nissan 350Z Neon Blaze Drift 🟢�",
