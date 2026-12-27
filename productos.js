@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Slime",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:1",
+    "precio": 50,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/slime-my683bh8-1.jpg",
+    "imagenes": [
+      "assets/productos/slime-my683bh8-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2026-12-27T13:10:01-06:00",
+    "stock": 30
+  },
+  {
     "nombre": "Ford Ranger Modificado 1/33",
     "marca": "generic",
     "categoria": "Autos",
