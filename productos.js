@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser MN Version Grúa 🏗️",
+    "marca": "MN",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 4995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-mn-version-grua-my68ct1q-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-mn-version-grua-my68ct1q-1.jpg",
+      "assets/productos/toyota-land-cruiser-mn-version-grua-my68ct1q-2.jpg"
+    ],
+    "descripcion": "Plástico flexible",
+    "dateAdded": "2026-12-27T13:17:27-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Jenga De madera",
     "marca": "generic",
     "categoria": "Otros",
