@@ -2063,7 +2063,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Novedades",
     "imagen": "assets/productos/h2r-1-12-cca-motocicleta-mxkvf1r1.jpg",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Harry poter auto Escala Peliculas y fantasia",
