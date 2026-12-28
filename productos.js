@@ -2,6 +2,24 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Hiace Rojo marca Masdi",
+    "marca": "Masdi",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-hiace-rojo-marca-masdi-my7rrzjb-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-hiace-rojo-marca-masdi-my7rrzjb-1.jpg",
+      "assets/productos/toyota-hiace-rojo-marca-masdi-my7rrzjb-2.jpg"
+    ],
+    "descripcion": "Metálico \nSuspensión \nLlantas de goma\nNo abre puertas \nPesado",
+    "precioAnterior": 1095,
+    "dateAdded": "2026-12-28T15:08:54-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Land Cruiser MN Version Grúa 🏗️",
     "marca": "MN",
     "categoria": "Autos",
