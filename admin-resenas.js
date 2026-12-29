@@ -88,6 +88,7 @@
           ${r.estado !== 'aprobada' ? '<button class="btn sm primary" data-a="ok">✔ Aprobar</button>' : ''}
           ${r.estado !== 'rechazada' ? '<button class="btn sm" data-a="no">✖ Rechazar</button>' : ''}
           <button class="btn sm" data-a="ver">${r.verificada ? 'Quitar verificada' : '✔ Marcar compra verificada'}</button>
+          ${r.estado === 'aprobada' ? '<button class="btn sm" data-a="img">🖼 Crear imagen para redes</button>' : ''}
           <button class="btn sm" data-a="del">🗑 Borrar</button>
         </div>
       </div>`).join('');
@@ -118,6 +119,7 @@
       if (b.dataset.a === 'ok') { await patch(id, { estado: 'aprobada' }); r.estado = 'aprobada'; }
       else if (b.dataset.a === 'no') { await patch(id, { estado: 'rechazada' }); r.estado = 'rechazada'; }
       else if (b.dataset.a === 'ver') { await patch(id, { verificada: !r.verificada }); r.verificada = !r.verificada; }
+      else if (b.dataset.a === 'img') { await makeImage(r); }
       else if (b.dataset.a === 'del') {
         if (!confirm('¿Borrar esta reseña y sus fotos? No se puede deshacer.')) { b.disabled = false; return; }
         await db(`resenas?id=eq.${id}`, { method: 'DELETE', prefer: 'return=minimal' });
@@ -126,6 +128,44 @@
       list();
     } catch (x) { toastFn(x.message); b.disabled = false; }
   });
+
+  /* ---------- imagen para redes (1080×1350, se descarga como PNG) ---------- */
+  function wrap(ctx, text, maxW) {
+    const words = String(text).split(/\s+/), lines = []; let line = '';
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line); return lines;
+  }
+  function loadImg(u) { return new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = u; }); }
+  async function makeImage(r) {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1b1620'); g.addColorStop(1, '#0e0c10');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#f5b73b'; x.fillRect(0, 0, W, 10);
+    x.textAlign = 'center'; x.fillStyle = '#f3ecee'; x.font = '800 44px system-ui, sans-serif'; x.fillText('CARLAND 1601', W / 2, 96);
+    x.fillStyle = '#a99fa4'; x.font = '500 28px system-ui, sans-serif'; x.fillText('Lo que dicen nuestros clientes', W / 2, 142);
+    let y = 230;
+    const photo = (r.fotos || []).length ? await loadImg(r.fotos[0]) : null;
+    if (!photo) y = 420;
+    if (photo) {
+      const s = 420, px = (W - s) / 2; x.save(); x.beginPath(); x.roundRect(px, y - 40, s, s, 28); x.clip();
+      const k = Math.max(s / photo.width, s / photo.height), w = photo.width * k, h = photo.height * k;
+      x.drawImage(photo, px + (s - w) / 2, y - 40 + (s - h) / 2, w, h); x.restore(); y += s + 30;
+    }
+    x.fillStyle = '#f5b73b'; x.font = '700 78px system-ui, sans-serif'; x.fillText('★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas), W / 2, y + 40); y += 120;
+    x.fillStyle = '#f3ecee'; const size = photo ? 38 : 46; x.font = `500 ${size}px system-ui, sans-serif`;
+    let lines = wrap(x, '“' + r.comentario + '”', 880); const maxLines = photo ? 6 : 10;
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…”'; }
+    lines.forEach((l, i) => x.fillText(l, W / 2, y + i * (size + 16))); y += lines.length * (size + 16) + 30;
+    x.fillStyle = '#ffffff'; x.font = '800 36px system-ui, sans-serif'; x.fillText(r.nombre + (r.ciudad ? ' · ' + r.ciudad : ''), W / 2, y);
+    if (r.verificada) { x.fillStyle = '#6fd19a'; x.font = '700 28px system-ui, sans-serif'; x.fillText('✔ Compra verificada', W / 2, y + 48); }
+    x.fillStyle = '#a99fa4'; x.font = '500 28px system-ui, sans-serif'; x.fillText(r.producto_nombre, W / 2, H - 120);
+    x.fillStyle = '#f5b73b'; x.font = '700 30px system-ui, sans-serif'; x.fillText('carland1601.github.io/Carland.1601', W / 2, H - 70);
+    const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+    if (!blob) throw new Error('No se pudo crear la imagen (la foto del cliente no permitió dibujarla).');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `resena-${r.id}.png`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
 
   /* ---------- reseña manual ---------- */
   $('rsNew').addEventListener('click', () => {

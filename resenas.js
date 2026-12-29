@@ -204,10 +204,21 @@
     l.querySelector('img').src = src; l.hidden = false;
   }
 
+  /* ---------- visitas por producto (una por producto y por sesión) ---------- */
+  function vista(p) {
+    try {
+      const k = 'cl_v_' + p.imagen;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      fetch(`${BASE}/rest/v1/rpc/registrar_vista`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_key: p.imagen, p_nombre: p.nombre }), keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
+
   window.CarlandResenas = {
     ready: true,
     mini: (p) => `<div class="rv-mini" data-rv="${esc(photos(p).join('|'))}">${miniHTML(p)}</div>`,
-    show(p) { ensureSection(); render(p); },
+    show(p) { ensureSection(); render(p); vista(p); },
     reload: load
   };
   load();
