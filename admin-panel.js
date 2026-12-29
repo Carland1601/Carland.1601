@@ -455,6 +455,24 @@
       (!from || s.fecha >= from) && (!to || s.fecha <= to) &&
       (!m || payOf(s) === m) && (!b || s.banco === b) && (!e || s.estado === e));
   }
+  /* Mensaje de WhatsApp para pedir la reseña (con enlace directo a cada producto) */
+  function reviewLink(s) {
+    const digits = String(s.cliente_telefono || '').replace(/\D/g, '');
+    if (digits.length < 8) return '';
+    const phone = digits.length === 8 ? '504' + digits : digits;
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    const slug = (img) => String(img || '').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+    const seen = new Set(), lines = [];
+    (s.venta_items || []).forEach(i => {
+      const sl = slug(i.producto_imagen); if (!sl || seen.has(sl)) return; seen.add(sl);
+      lines.push('• ' + i.producto_nombre + ': ' + base + '?p=' + encodeURIComponent(sl));
+    });
+    const first = String(s.cliente_nombre || '').trim().split(/\s+/)[0];
+    const txt = 'Hola' + (first ? ' ' + first : '') + ' 👋 ¡Gracias por tu compra en Carland 1601! 🚗\n\n' +
+      '¿Nos regalas una reseña con foto de tu carrito? Nos ayuda muchísimo 💛\n' +
+      'Abre el enlace, baja hasta "Reseñas de clientes" y toca "Escribir una reseña":\n\n' + lines.join('\n') + '\n\n¡Gracias!';
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
+  }
   function saleCardHTML(s) {
     const items = s.venta_items || [], void_ = s.estado === 'anulada', f = invOf(s);
     const pay = s.metodo_pago ? s.metodo_pago + (s.banco ? ' · ' + s.banco : '') : 'Sin dato de pago';
@@ -467,7 +485,7 @@
         ${s.referencia_pago ? `<p class="hint">Referencia de transferencia: ${esc(s.referencia_pago)}</p>` : ''}
         ${s.nota ? `<p class="hint">Nota: ${esc(s.nota)}</p>` : ''}
         ${window.CarlandEntrega ? window.CarlandEntrega.cardHTML(s) : ''}
-        <div class="sale__act">${!void_ && !s.stock_aplicado && items.some(i => i.descontado) ? '<button class="btn sm primary" data-retry>Reintentar descuento</button>' : ''}${invBtn}${!void_ ? '<button class="btn sm danger" data-void>Anular venta</button>' : ''}</div></div></details>`;
+        <div class="sale__act">${!void_ && !s.stock_aplicado && items.some(i => i.descontado) ? '<button class="btn sm primary" data-retry>Reintentar descuento</button>' : ''}${invBtn}${!void_ && reviewLink(s) ? `<a class="btn sm" href="${reviewLink(s)}" target="_blank" rel="noopener">⭐ Pedir reseña</a>` : ''}${!void_ ? '<button class="btn sm danger" data-void>Anular venta</button>' : ''}</div></div></details>`;
   }
   function renderHistory() {
     const list = historyFiltered(), ok = list.filter(s => s.estado !== 'anulada');
