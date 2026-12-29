@@ -50,7 +50,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Madera nuevo en caja",
     "dateAdded": "2026-12-27T13:11:38-06:00",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Slime",
