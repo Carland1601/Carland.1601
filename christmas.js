@@ -109,9 +109,9 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 200); });
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
 
-  /* ---------- Santa ---------- */
-  var SANTA_SVG =
-'<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+  /* ---------- Reyes Magos ---------- */
+var SANTA_SVG =
+'<svg viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
 ' <g class="sparks">' +
 '  <path class="spark" d="M20 78 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3z" fill="#ffd34d"/>' +
 '  <path class="spark" d="M-6 104 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2z" fill="#fff7d0"/>' +
@@ -119,48 +119,68 @@
 '  <path class="spark" d="M-30 86 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2z" fill="#ffffff"/>' +
 ' </g>' +
 ' <g class="bob">' +
-/* riendas */
-'  <path d="M236 70 Q290 52 330 62" stroke="#b9892e" stroke-width="2" fill="none"/>' +
-'  <path d="M236 76 Q300 70 372 80" stroke="#b9892e" stroke-width="2" fill="none"/>' +
-/* reno trasero */
-'  <g transform="translate(300 54)">' +
-'   <path class="leg-a" d="M18 38 l-3 28 6 0 3 -26z" fill="#6b4226"/><path class="leg-b" d="M52 38 l3 28 -6 0 -3 -26z" fill="#6b4226"/>' +
-'   <ellipse cx="38" cy="30" rx="30" ry="15" fill="#8b5a33"/>' +
-'   <path d="M62 24 l16 -14 12 4 -2 14 -22 10z" fill="#8b5a33"/><circle cx="84" cy="12" r="2" fill="#1b1b1b"/>' +
-'   <path d="M80 6 l-4 -12 M80 6 l8 -9 M76 -6 l-6 -2" stroke="#d9c7a1" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+/* estrella guía */
+'  <g class="nose" transform="translate(412 30)"><path d="M0 -22 L5 -6 L22 -4 L9 6 L14 22 L0 12 L-14 22 L-9 6 L-22 -4 L-5 -6z" fill="#ffe27a" stroke="#f1b92f" stroke-width="1.5"/><path d="M0 -60 L3 -22 L0 -14 L-3 -22z" fill="#fff7c4" opacity=".7" transform="rotate(200)"/></g>' +
+/* los tres Reyes Magos: Melchor, Gaspar y Baltasar */
+'  <g transform="translate(8 62)">' +
+'   <path class="leg-b" d="M16 40 l-2 30 6 0 2 -28z" fill="#a8743f"/><path class="leg-a" d="M30 42 l-2 28 6 0 2 -28z" fill="#bf8a4d"/>' +
+'   <path class="leg-a" d="M50 42 l2 28 6 0 -2 -28z" fill="#a8743f"/><path class="leg-b" d="M62 40 l3 30 6 0 -3 -30z" fill="#bf8a4d"/>' +
+'   <path d="M10 34 q-10 6 -8 22" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+'   <ellipse cx="40" cy="36" rx="32" ry="15" fill="#d19a58"/>' +
+'   <ellipse cx="40" cy="30" rx="26" ry="8" fill="#e8b878" opacity=".55"/>' +
+'   <path d="M62 30 Q76 24 78 6 L90 4 Q92 14 86 22 Q82 34 70 44z" fill="#d19a58"/>' +
+'   <ellipse cx="90" cy="5" rx="11" ry="6.5" fill="#d9a766"/><circle cx="93" cy="3" r="1.6" fill="#2a1a0c"/>' +
+'   <path d="M66 4 l3 -7 3 7z" fill="#b8884a"/>' +
+'   <rect x="22" y="18" width="38" height="10" rx="3" fill="#5b2aa6"/><path d="M22 23H60" stroke="#ffd34d" stroke-width="2"/>' +
+'   <path d="M24 20 Q40 -2 56 20z" fill="#e0ad6a"/>' +
+'   <path d="M30 18 Q32 -8 42 -10 Q52 -8 52 18z" fill="#8a4fd8"/>' +
+'   <path d="M36 -2 Q42 4 48 -2" stroke="#ffd34d" stroke-width="2.5" fill="none"/>' +
+'   <path d="M52 6 q12 -2 14 -12" stroke="#8a4fd8" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="62" y="-22" width="12" height="11" rx="2" fill="#ffd34d" transform="rotate(10 68 -16)"/>' +
+'   <circle cx="42" cy="-20" r="8.5" fill="#f6c9a3"/>' +
+'   <path d="M34 -18 Q42 6 50 -18 Q48 -8 42 -4 Q36 -8 34 -18z" fill="#f3f3f7"/>' +
+'   <circle cx="39" cy="-22" r="1.2" fill="#222"/><circle cx="46" cy="-22" r="1.2" fill="#222"/>' +
+'   <path d="M33 -26 Q34 -40 42 -34 Q50 -40 51 -26z" fill="#f3f3f7"/>' +
+'   <path d="M33 -27 L34 -38 L38 -33 L42 -41 L46 -33 L50 -38 L51 -27z" fill="#ffd34d" stroke="#b3770e" stroke-width=".8"/><circle cx="42" cy="-30" r="1.6" fill="#e0245e"/><circle cx="37" cy="-29" r="1" fill="#3aa0ff"/><circle cx="47" cy="-29" r="1" fill="#3fd18a"/>' +
 '  </g>' +
-/* reno líder (nariz roja) */
-'  <g transform="translate(346 66)">' +
-'   <path class="leg-b" d="M18 38 l-3 28 6 0 3 -26z" fill="#6b4226"/><path class="leg-a" d="M52 38 l3 28 -6 0 -3 -26z" fill="#6b4226"/>' +
-'   <ellipse cx="38" cy="30" rx="30" ry="15" fill="#9a6538"/>' +
-'   <path d="M62 24 l16 -14 12 4 -2 14 -22 10z" fill="#9a6538"/><circle cx="84" cy="12" r="2" fill="#1b1b1b"/>' +
-'   <circle class="nose" cx="94" cy="20" r="4.5" fill="#ff3b4a"/>' +
-'   <path d="M80 6 l-4 -12 M80 6 l8 -9 M76 -6 l-6 -2" stroke="#d9c7a1" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+'  <g transform="translate(138 62)">' +
+'   <path class="leg-b" d="M16 40 l-2 30 6 0 2 -28z" fill="#a8743f"/><path class="leg-a" d="M30 42 l-2 28 6 0 2 -28z" fill="#bf8a4d"/>' +
+'   <path class="leg-a" d="M50 42 l2 28 6 0 -2 -28z" fill="#a8743f"/><path class="leg-b" d="M62 40 l3 30 6 0 -3 -30z" fill="#bf8a4d"/>' +
+'   <path d="M10 34 q-10 6 -8 22" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+'   <ellipse cx="40" cy="36" rx="32" ry="15" fill="#d19a58"/>' +
+'   <ellipse cx="40" cy="30" rx="26" ry="8" fill="#e8b878" opacity=".55"/>' +
+'   <path d="M62 30 Q76 24 78 6 L90 4 Q92 14 86 22 Q82 34 70 44z" fill="#d19a58"/>' +
+'   <ellipse cx="90" cy="5" rx="11" ry="6.5" fill="#d9a766"/><circle cx="93" cy="3" r="1.6" fill="#2a1a0c"/>' +
+'   <path d="M66 4 l3 -7 3 7z" fill="#b8884a"/>' +
+'   <rect x="22" y="18" width="38" height="10" rx="3" fill="#1c4f9e"/><path d="M22 23H60" stroke="#ffd34d" stroke-width="2"/>' +
+'   <path d="M24 20 Q40 -2 56 20z" fill="#e0ad6a"/>' +
+'   <path d="M30 18 Q32 -8 42 -10 Q52 -8 52 18z" fill="#2f7fe0"/>' +
+'   <path d="M36 -2 Q42 4 48 -2" stroke="#ffd34d" stroke-width="2.5" fill="none"/>' +
+'   <path d="M52 6 q12 -2 14 -12" stroke="#2f7fe0" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="62" y="-22" width="12" height="11" rx="2" fill="#ffd34d" transform="rotate(10 68 -16)"/>' +
+'   <circle cx="42" cy="-20" r="8.5" fill="#eab58c"/>' +
+'   <path d="M34 -18 Q42 6 50 -18 Q48 -8 42 -4 Q36 -8 34 -18z" fill="#a87438"/>' +
+'   <circle cx="39" cy="-22" r="1.2" fill="#222"/><circle cx="46" cy="-22" r="1.2" fill="#222"/>' +
+'   <path d="M33 -26 Q34 -40 42 -34 Q50 -40 51 -26z" fill="#6e4620"/>' +
+'   <path d="M33 -27 L34 -38 L38 -33 L42 -41 L46 -33 L50 -38 L51 -27z" fill="#ffd34d" stroke="#b3770e" stroke-width=".8"/><circle cx="42" cy="-30" r="1.6" fill="#e0245e"/><circle cx="37" cy="-29" r="1" fill="#3aa0ff"/><circle cx="47" cy="-29" r="1" fill="#3fd18a"/>' +
 '  </g>' +
-/* trineo */
-'  <g transform="translate(110 58)">' +
-'   <path d="M0 70 q-10 0 -8 -12 M0 70 h126 q14 0 10 -14" stroke="#e5b84a" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-'   <path d="M18 70 v-10 M54 70 v-10 M96 70 v-10" stroke="#e5b84a" stroke-width="4"/>' +
-'   <path d="M4 22 Q4 58 28 58 H112 Q132 58 132 36 Q112 44 96 36 L10 22z" fill="#c9202f"/>' +
-'   <path d="M4 22 Q-2 12 8 8 Q12 18 20 22z" fill="#a31826"/>' +
-'   <path d="M8 40 H122" stroke="#ffd34d" stroke-width="3" opacity=".9"/>' +
-/* saco de regalos */
-'   <path d="M20 24 Q6 -12 44 -8 Q68 -4 62 24z" fill="#a2552b"/><path d="M34 -8 q10 -8 18 0" stroke="#7a3d1b" stroke-width="3" fill="none"/>' +
-'   <rect x="30" y="2" width="12" height="12" rx="2" fill="#4dd37a" transform="rotate(-12 36 8)"/><rect x="44" y="-2" width="11" height="11" rx="2" fill="#6fb3ff" transform="rotate(10 50 4)"/>' +
-/* Santa */
-'   <g transform="translate(84 -6)">' +
-'    <path d="M2 34 Q0 8 22 4 Q44 8 42 34z" fill="#d62839"/>' +
-'    <rect x="2" y="26" width="40" height="7" fill="#fff"/>' +
-'    <circle cx="22" cy="-6" r="19" fill="#f6c9a3"/>' +
-'    <path d="M5 -8 Q22 -26 40 -8 L40 -17 Q22 -42 5 -17z" fill="#d62839"/>' +
-'    <path d="M2 -9 Q22 -20 42 -9 q4 8 -2 10 Q22 -12 4 1 q-6 -2 -2 -10z" fill="#fff"/>' +
-'    <circle cx="44" cy="-34" r="6.5" fill="#fff"/>' +
-'    <path d="M8 2 Q22 38 36 2 Q36 18 22 26 Q8 18 8 2z" fill="#fff"/>' +
-'    <circle cx="17" cy="-6" r="1.8" fill="#222"/><circle cx="29" cy="-6" r="1.8" fill="#222"/>' +
-'    <circle cx="22" cy="0" r="3.2" fill="#e9967a"/>' +
-'    <path d="M38 22 q16 4 20 -8" stroke="#d62839" stroke-width="8" stroke-linecap="round" fill="none"/>' +
-'    <circle cx="60" cy="12" r="5" fill="#fff"/>' +
-'   </g>' +
+'  <g transform="translate(268 62)">' +
+'   <path class="leg-b" d="M16 40 l-2 30 6 0 2 -28z" fill="#a8743f"/><path class="leg-a" d="M30 42 l-2 28 6 0 2 -28z" fill="#bf8a4d"/>' +
+'   <path class="leg-a" d="M50 42 l2 28 6 0 -2 -28z" fill="#a8743f"/><path class="leg-b" d="M62 40 l3 30 6 0 -3 -30z" fill="#bf8a4d"/>' +
+'   <path d="M10 34 q-10 6 -8 22" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+'   <ellipse cx="40" cy="36" rx="32" ry="15" fill="#d19a58"/>' +
+'   <ellipse cx="40" cy="30" rx="26" ry="8" fill="#e8b878" opacity=".55"/>' +
+'   <path d="M62 30 Q76 24 78 6 L90 4 Q92 14 86 22 Q82 34 70 44z" fill="#d19a58"/>' +
+'   <ellipse cx="90" cy="5" rx="11" ry="6.5" fill="#d9a766"/><circle cx="93" cy="3" r="1.6" fill="#2a1a0c"/>' +
+'   <path d="M66 4 l3 -7 3 7z" fill="#b8884a"/>' +
+'   <rect x="22" y="18" width="38" height="10" rx="3" fill="#1b6f45"/><path d="M22 23H60" stroke="#ffd34d" stroke-width="2"/>' +
+'   <path d="M24 20 Q40 -2 56 20z" fill="#e0ad6a"/>' +
+'   <path d="M30 18 Q32 -8 42 -10 Q52 -8 52 18z" fill="#2fa86a"/>' +
+'   <path d="M36 -2 Q42 4 48 -2" stroke="#ffd34d" stroke-width="2.5" fill="none"/>' +
+'   <path d="M52 6 q12 -2 14 -12" stroke="#2fa86a" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="62" y="-22" width="12" height="11" rx="2" fill="#ffd34d" transform="rotate(10 68 -16)"/>' +
+'   <circle cx="42" cy="-20" r="8.5" fill="#8d5a3a"/>' +
+'   <path d="M34 -18 Q42 6 50 -18 Q48 -8 42 -4 Q36 -8 34 -18z" fill="#1c1c20"/>' +
+'   <circle cx="39" cy="-22" r="1.2" fill="#222"/><circle cx="46" cy="-22" r="1.2" fill="#222"/>' +
+'   <path d="M33 -26 Q34 -40 42 -34 Q50 -40 51 -26z" fill="#1c1c20"/>' +
+'   <path d="M33 -27 L34 -38 L38 -33 L42 -41 L46 -33 L50 -38 L51 -27z" fill="#ffd34d" stroke="#b3770e" stroke-width=".8"/><circle cx="42" cy="-30" r="1.6" fill="#e0245e"/><circle cx="37" cy="-29" r="1" fill="#3aa0ff"/><circle cx="47" cy="-29" r="1" fill="#3fd18a"/>' +
 '  </g>' +
 ' </g>' +
 '</svg>';
