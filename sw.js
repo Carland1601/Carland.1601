@@ -3,7 +3,7 @@
      Solo si no hay internet usa la copia guardada.
    - Imágenes de assets/: se muestran de la caché al instante y se actualizan en segundo plano.
    - No toca WhatsApp ni ningún otro sitio. */
-const VERSION = 'carland-v12';
+const VERSION = 'carland-v13';
 const IMG_CACHE = VERSION + '-img';
 const PAGE_CACHE = VERSION + '-pages';
 const MAX_IMAGES = 300;
