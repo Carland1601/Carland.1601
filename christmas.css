@@ -59,12 +59,12 @@ html.xmas .xmas-lights--footer::after { display: none; }
 html.xmas .footer { position: relative; overflow-x: clip; }
 html.xmas, html.xmas body { overflow-x: clip; }
 
-/* ---------- Detalles: gorro de Santa en el logo ---------- */
+/* ---------- Detalles: corona de Rey Mago en el logo ---------- */
 html.xmas .navbar__brand { position: relative; }
 html.xmas .navbar__brand::after {
   content: ''; position: absolute; left: -7px; top: -10px; width: 30px; height: 26px; pointer-events: none;
   transform: rotate(-16deg); z-index: 2;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 52'%3E%3Cpath d='M6 40 C8 18 24 6 46 8 C40 14 40 22 44 40 Z' fill='%23d62839'/%3E%3Cpath d='M4 38 h44 a5 5 0 0 1 0 10 h-44 a5 5 0 0 1 0 -10z' fill='%23fff'/%3E%3Ccircle cx='48' cy='9' r='6' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 52'%3E%3Cpath d='M8 44L10 14L22 28L30 6L38 28L50 14L52 44Z' fill='%23f6c23a' stroke='%23a56a0a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Crect x='7' y='40' width='46' height='9' rx='3' fill='%23f6c23a' stroke='%23a56a0a' stroke-width='2.5'/%3E%3Ccircle cx='30' cy='44.5' r='3' fill='%23e0245e'/%3E%3Ccircle cx='18' cy='44.5' r='2.2' fill='%233aa0ff'/%3E%3Ccircle cx='42' cy='44.5' r='2.2' fill='%233fd18a'/%3E%3Ccircle cx='10' cy='13' r='3' fill='%23fff7c4'/%3E%3Ccircle cx='30' cy='6' r='3' fill='%23fff7c4'/%3E%3Ccircle cx='50' cy='13' r='3' fill='%23fff7c4'/%3E%3C/svg%3E") no-repeat center / contain;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.45));
 }
 
