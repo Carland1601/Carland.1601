@@ -189,30 +189,30 @@
   /* =========================================================
      ARTE (SVG con degradados + capas: aspecto 3D sin librerías)
      ========================================================= */
-  var SANTA_SVG = [
+  var KING_TPL = [
     '<svg class="cx-santa-svg" viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">',
     '<defs>',
-    '<linearGradient id="cxScoat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ee4756"/><stop offset=".42" stop-color="#cc1b30"/><stop offset="1" stop-color="#860e1f"/></linearGradient>',
-    '<linearGradient id="cxSshade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#3a0008" stop-opacity="0"/><stop offset="1" stop-color="#3a0008" stop-opacity=".5"/></linearGradient>',
-    '<radialGradient id="cxSfur" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3dce8"/></radialGradient>',
-    '<radialGradient id="cxSbeard" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e9eff6"/><stop offset="1" stop-color="#c3cfde"/></radialGradient>',
-    '<radialGradient id="cxSskin" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffe3cd"/><stop offset=".6" stop-color="#f4b695"/><stop offset="1" stop-color="#d98a6c"/></radialGradient>',
+    '<linearGradient id="cxScoat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{c1}"/><stop offset=".42" stop-color="{c2}"/><stop offset="1" stop-color="{c3}"/></linearGradient>',
+    '<linearGradient id="cxSshade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="{c4}" stop-opacity="0"/><stop offset="1" stop-color="{c4}" stop-opacity=".5"/></linearGradient>',
+    '<radialGradient id="cxSfur" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#fff2a6"/><stop offset="1" stop-color="#e2a92a"/></radialGradient>',
+    '<radialGradient id="cxSbeard" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="{b0}"/><stop offset=".7" stop-color="{b1}"/><stop offset="1" stop-color="{b2}"/></radialGradient>',
+    '<radialGradient id="cxSskin" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="{k0}"/><stop offset=".6" stop-color="{k1}"/><stop offset="1" stop-color="{k2}"/></radialGradient>',
     '<linearGradient id="cxShat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a59"/><stop offset=".5" stop-color="#c61a2f"/><stop offset="1" stop-color="#780a1a"/></linearGradient>',
     '<linearGradient id="cxSbelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34343c"/><stop offset=".5" stop-color="#15151a"/><stop offset="1" stop-color="#08080b"/></linearGradient>',
     '<linearGradient id="cxSgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a6"/><stop offset=".5" stop-color="#f1b92f"/><stop offset="1" stop-color="#b3770e"/></linearGradient>',
     '<linearGradient id="cxSboot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55403a"/><stop offset="1" stop-color="#140e0c"/></linearGradient>',
-    '<linearGradient id="cxSsack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d49457"/><stop offset=".6" stop-color="#9a5a2b"/><stop offset="1" stop-color="#633617"/></linearGradient>',
+    '<linearGradient id="cxSsack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6bf0"/><stop offset=".6" stop-color="#5f2fb8"/><stop offset="1" stop-color="#34177a"/></linearGradient>',
     '<radialGradient id="cxSglow"><stop offset="0" stop-color="#fff7c4" stop-opacity=".95"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient>',
     '<linearGradient id="cxSbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></linearGradient>',
-    '<radialGradient id="cxSglove" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4a54"/><stop offset="1" stop-color="#0e0e12"/></radialGradient>',
+    '<radialGradient id="cxSglove" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="{k0}"/><stop offset="1" stop-color="{k2}"/></radialGradient>',
     '</defs>',
     '<ellipse class="cx-shadow" cx="120" cy="388" rx="84" ry="10" fill="#000" opacity=".38"/>',
     '<g class="cx-fig">',
     /* piernas y botas */
-    '<g class="cx-leg cx-leg-l"><path d="M92 296H118L117 336H93Z" fill="#a8142a"/><rect x="88" y="326" width="34" height="17" rx="8.5" fill="url(#cxSfur)"/>',
+    '<g class="cx-leg cx-leg-l"><path d="M92 296H118L117 336H93Z" fill="{c2}"/><rect x="88" y="326" width="34" height="17" rx="8.5" fill="url(#cxSfur)"/>',
     '<path d="M90 341H120V370Q121 380 110 383H80Q72 383 75 375Q86 372 90 360Z" fill="url(#cxSboot)"/><path d="M74 381H121" stroke="#090606" stroke-width="5" stroke-linecap="round"/>',
     '<path d="M96 346H112" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/></g>',
-    '<g class="cx-leg cx-leg-r"><path d="M148 296H122L123 336H147Z" fill="#8f1024"/><rect x="118" y="326" width="34" height="17" rx="8.5" fill="url(#cxSfur)"/>',
+    '<g class="cx-leg cx-leg-r"><path d="M148 296H122L123 336H147Z" fill="{c3}"/><rect x="118" y="326" width="34" height="17" rx="8.5" fill="url(#cxSfur)"/>',
     '<path d="M150 341H120V370Q119 380 130 383H160Q168 383 165 375Q154 372 150 360Z" fill="url(#cxSboot)"/><path d="M119 381H166" stroke="#090606" stroke-width="5" stroke-linecap="round"/>',
     '<path d="M128 346H144" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/></g>',
     /* abrigo */
@@ -231,47 +231,58 @@
     '<path class="cx-beam" d="M26 262L-8 130H112L78 262Z" fill="url(#cxSbeam)"/>',
     '<path d="M28 268C2 298-2 338 18 360C34 374 72 374 88 360C108 338 104 298 76 268C64 260 40 260 28 268Z" fill="url(#cxSsack)"/>',
     '<ellipse cx="42" cy="312" rx="10" ry="26" fill="#fff" opacity=".12" transform="rotate(14 42 312)"/>',
-    '<ellipse class="cx-mouth" cx="52" cy="266" rx="25" ry="8" fill="#2a1408"/>',
-    '<path class="cx-mouthrim" d="M27 266Q52 254 77 266" stroke="#e0a96b" stroke-width="5" fill="none" stroke-linecap="round"/>',
-    '<path class="cx-tie" d="M36 264Q52 254 68 264Q62 274 42 274Z" fill="#8a4f26"/>',
+    '<ellipse class="cx-mouth" cx="52" cy="266" rx="25" ry="8" fill="#1a0a3a"/>',
+    '<path class="cx-mouthrim" d="M27 266Q52 254 77 266" stroke="#ffd34d" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    '<path class="cx-tie" d="M36 264Q52 254 68 264Q62 274 42 274Z" fill="#ffd34d"/>',
     '<path class="cx-tie" d="M34 268Q52 278 70 268" stroke="#ffd34d" stroke-width="4.5" fill="none" stroke-linecap="round"/>',
     '</g>',
-    '<path d="M88 174L62 238" stroke="#b5162c" stroke-width="26" stroke-linecap="round"/>',
-    '<path d="M82 172L58 232" stroke="#ff7a86" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>',
-    '<path d="M64 232L60 243" stroke="#eef3f9" stroke-width="30" stroke-linecap="round"/>',
+    '<path d="M88 174L62 238" stroke="{c2}" stroke-width="26" stroke-linecap="round"/>',
+    '<path d="M82 172L58 232" stroke="{c0}" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>',
+    '<path d="M64 232L60 243" stroke="#f1c040" stroke-width="30" stroke-linecap="round"/>',
     '<circle cx="56" cy="256" r="12.5" fill="url(#cxSglove)"/>',
     '</g>',
     /* brazo derecho (saluda) */
     '<g class="cx-arm cx-arm-r">',
-    '<path d="M152 174L180 238" stroke="#a5122a" stroke-width="26" stroke-linecap="round"/>',
-    '<path d="M158 172L184 232" stroke="#ff7a86" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>',
-    '<path d="M178 232L182 243" stroke="#eef3f9" stroke-width="30" stroke-linecap="round"/>',
+    '<path d="M152 174L180 238" stroke="{c3}" stroke-width="26" stroke-linecap="round"/>',
+    '<path d="M158 172L184 232" stroke="{c0}" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>',
+    '<path d="M178 232L182 243" stroke="#f1c040" stroke-width="30" stroke-linecap="round"/>',
     '<circle cx="184" cy="256" r="12.5" fill="url(#cxSglove)"/>',
     '</g>',
     /* cabeza */
     '<g class="cx-head">',
-    '<ellipse cx="83" cy="118" rx="6.5" ry="9.5" fill="#e79e80"/><ellipse cx="157" cy="118" rx="6.5" ry="9.5" fill="#dd9272"/>',
+    '<ellipse cx="83" cy="118" rx="6.5" ry="9.5" fill="{k1}"/><ellipse cx="157" cy="118" rx="6.5" ry="9.5" fill="{k2}"/>',
     '<circle cx="120" cy="114" r="37" fill="url(#cxSskin)"/>',
     '<ellipse cx="106" cy="96" rx="16" ry="9" fill="#fff" opacity=".16" transform="rotate(-18 106 96)"/>',
     '<circle cx="96" cy="128" r="8.5" fill="#ff7f8f" opacity=".42"/><circle cx="144" cy="128" r="8.5" fill="#ff7f8f" opacity=".42"/>',
     '<g class="cx-eye"><ellipse cx="105" cy="114" rx="3.7" ry="4.8" fill="#2b1a14"/><circle cx="106.3" cy="112.3" r="1.4" fill="#fff"/></g>',
     '<g class="cx-eye"><ellipse cx="135" cy="114" rx="3.7" ry="4.8" fill="#2b1a14"/><circle cx="136.3" cy="112.3" r="1.4" fill="#fff"/></g>',
-    '<path d="M95 104Q105 98 115 103" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/>',
-    '<path d="M125 103Q135 98 145 104" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/>',
-    '<ellipse cx="120" cy="126" rx="8" ry="6.8" fill="#f09580"/><ellipse cx="117.5" cy="123.5" rx="2.6" ry="1.8" fill="#fff" opacity=".5"/>',
+    '<path d="M95 104Q105 98 115 103" stroke="{b1}" stroke-width="5.5" stroke-linecap="round" fill="none"/>',
+    '<path d="M125 103Q135 98 145 104" stroke="{b1}" stroke-width="5.5" stroke-linecap="round" fill="none"/>',
+    '<ellipse cx="120" cy="126" rx="8" ry="6.8" fill="{k2}"/><ellipse cx="117.5" cy="123.5" rx="2.6" ry="1.8" fill="#fff" opacity=".5"/>',
     '<path d="M80 118C74 158 92 206 120 214C148 206 166 158 160 118C152 140 140 148 120 148C100 148 88 140 80 118Z" fill="url(#cxSbeard)"/>',
-    '<path d="M96 170C100 184 108 194 120 198" stroke="#b9c6d6" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>',
-    '<path d="M144 170C140 184 132 194 120 198" stroke="#b9c6d6" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>',
-    '<path d="M110 152Q120 166 130 152Q120 156 110 152Z" fill="#8a1b2a"/>',
-    '<path d="M120 130C108 122 90 128 88 140C96 148 112 146 120 138C128 146 144 148 152 140C150 128 132 122 120 130Z" fill="url(#cxSfur)"/>',
-    '<path d="M80 86C76 48 98 16 132 16C160 16 180 36 184 64C172 52 154 50 144 60C152 68 160 78 160 86Z" fill="url(#cxShat)"/>',
-    '<path d="M80 86C76 48 98 16 132 16C150 16 166 24 175 38C150 30 112 40 96 74Z" fill="#fff" opacity=".13"/>',
-    '<rect x="74" y="74" width="92" height="26" rx="13" fill="url(#cxSfur)"/>',
-    '<circle cx="186" cy="68" r="12.5" fill="url(#cxSfur)"/>',
+    '<path d="M96 170C100 184 108 194 120 198" stroke="{b2}" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    '<path d="M144 170C140 184 132 194 120 198" stroke="{b2}" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    '<path d="M110 152Q120 166 130 152Q120 156 110 152Z" fill="{c3}"/>',
+    '<path d="M120 130C108 122 90 128 88 140C96 148 112 146 120 138C128 146 144 148 152 140C150 128 132 122 120 130Z" fill="url(#cxSbeard)"/>',
+    '<path d="M82 92C80 72 92 66 120 66C148 66 160 72 158 92C148 80 92 80 82 92Z" fill="{hr}"/>',
+    '<path d="M84 80L88 38L103 58L111 28L120 54L129 28L137 58L152 38L156 80Z" fill="url(#cxSgold)" stroke="#9a6209" stroke-width="2.5" stroke-linejoin="round"/>',
+    '<rect x="82" y="72" width="76" height="14" rx="5" fill="url(#cxSgold)" stroke="#9a6209" stroke-width="2.5"/>',
+    '<circle cx="120" cy="79" r="4.5" fill="#e0245e"/><circle cx="102" cy="79" r="3.2" fill="#3aa0ff"/><circle cx="138" cy="79" r="3.2" fill="#3fd18a"/>',
+    '<circle cx="88" cy="38" r="4" fill="#fff7c4"/><circle cx="111" cy="28" r="4" fill="#fff7c4"/><circle cx="129" cy="28" r="4" fill="#fff7c4"/><circle cx="152" cy="38" r="4" fill="#fff7c4"/>',
     '</g>',
     '</g>',
     '</svg>'
   ].join('');
+
+  var KINGS = [
+    { name: 'Melchor',  c: ['#c9a2ff', '#8a4fd8', '#5b2aa6', '#3a1a7a', '#1d0a45'], k: ['#ffe3cd', '#f4b695', '#d98a6c'], b: ['#ffffff', '#eef0f5', '#c3cfde'], hr: '#eef0f5' },
+    { name: 'Gaspar',   c: ['#8ec2ff', '#2f7fe0', '#1c4f9e', '#12336b', '#08183a'], k: ['#fbd8b8', '#eab58c', '#c98a62'], b: ['#d8a868', '#a87438', '#6e4620'], hr: '#7a4e24' },
+    { name: 'Baltasar', c: ['#8ef0b8', '#2fa86a', '#1b6f45', '#0f4a2d', '#06231a'], k: ['#b97a52', '#8d5a3a', '#5a3520'], b: ['#4a4a52', '#1f1f24', '#0a0a0d'], hr: '#1b1b20' }
+  ];
+  function kingSVG(k) {
+    var m = { c0: k.c[0], c1: k.c[1], c2: k.c[2], c3: k.c[3], c4: k.c[4], k0: k.k[0], k1: k.k[1], k2: k.k[2], b0: k.b[0], b1: k.b[1], b2: k.b[2], hr: k.hr };
+    return KING_TPL.replace(/\{(c[0-4]|k[0-2]|b[0-2]|hr)\}/g, function (_, n) { return m[n]; }).replace('class="cx-santa-svg"', 'class="cx-santa-svg cx-king-svg"');
+  }
 
   var ELF_SVG = [
     '<svg class="cx-elf-svg" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">',
@@ -317,9 +328,9 @@
   ].join('');
 
   /* =========================================================
-     SANTA PROMOCIONAL
+     REY MAGO PROMOCIONAL
      ========================================================= */
-  function cardHTML(p) {
+  function cardHTML(p, who) {
     var d = discount(p), lab = (typeof labelInfo === 'function') ? labelInfo(p) : null;
     var esc1 = String(p.escala == null ? '' : p.escala).trim();
     var st = Number(p.stock);
@@ -328,7 +339,7 @@
     if (Number.isFinite(st) && st === 1) meta += '<span class="cx-pill cx-pill--stock">¡Última unidad!</span>';
     else if (Number.isFinite(st) && st > 1) meta += '<span class="cx-pill cx-pill--stock">' + st + ' disponibles</span>';
     return '<article class="cx-card" role="dialog" aria-modal="false" aria-labelledby="cxPromoName" aria-describedby="cxPromoPrice">' +
-      '<div class="cx-card__ribbon"><span>🎁 SANTA RECOMIENDA</span>' + (lab ? '<em class="cx-card__chip">' + esc(lab.text) + '</em>' : '') + '</div>' +
+      '<div class="cx-card__ribbon"><span>👑 REY ' + esc(String(who || 'MAGO').toUpperCase()) + ' RECOMIENDA</span>' + (lab ? '<em class="cx-card__chip">' + esc(lab.text) + '</em>' : '') + '</div>' +
       '<div class="cx-card__photo"><img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" decoding="async"></div>' +
       '<div class="cx-card__body">' +
         '<h3 class="cx-card__name" id="cxPromoName">' + esc(p.nombre) + '</h3>' +
@@ -375,11 +386,12 @@
   }
 
   async function santaScene(s, p) {
+    var king = KINGS[Math.floor(Math.random() * KINGS.length)];
     var layer = mk('div', 'cx-layer cx-layer--santa');
     layer.innerHTML =
       '<div class="cx-vignette"></div>' +
-      '<div class="cx-santa-rig" aria-hidden="true"><div class="cx-bubble"></div><div class="cx-santa-3d">' + SANTA_SVG + '</div></div>' +
-      '<div class="cx-card-wrap">' + cardHTML(p) + '</div>';
+      '<div class="cx-santa-rig" aria-hidden="true"><div class="cx-bubble"></div><div class="cx-santa-3d">' + kingSVG(king) + '</div></div>' +
+      '<div class="cx-card-wrap">' + cardHTML(p, king.name) + '</div>';
     document.body.appendChild(layer); s.layer = layer;
     var rig = layer.querySelector('.cx-santa-rig'), bubble = layer.querySelector('.cx-bubble'),
         card = layer.querySelector('.cx-card'), wrap = layer.querySelector('.cx-card-wrap');
@@ -409,12 +421,12 @@
 
     /* 2 · Saluda */
     layer.classList.remove('is-walking'); layer.classList.add('is-waving');
-    say(bubble, '¡Jo, jo, jo! ¡Feliz Navidad!');
+    say(bubble, '¡Soy el Rey ' + king.name + '! ¡Feliz Día de Reyes!');
     if (!await sleep(s, 2300)) return;
 
     /* 3 · Abre el saco */
     layer.classList.remove('is-waving'); layer.classList.add('is-opening');
-    say(bubble, '¡Mira lo que traigo en mi saco!');
+    say(bubble, '¡Mira el regalo que traigo para ti!');
     if (!await sleep(s, 1250)) return;
 
     /* 4 · Lanza la promoción al centro de la pantalla */
@@ -436,7 +448,7 @@
     if (!ok) return;
     card.classList.add('is-ready'); fly.cancel();            // la tarjeta queda fija y con los botones activos
     s.ready = true; arm();
-    layer.classList.add('is-waving');                        // Santa sigue saludando mientras tanto
+    layer.classList.add('is-waving');                        // el Rey sigue saludando mientras tanto
     window.setTimeout(function () { if (!s.dead && !s.closing) layer.classList.remove('is-waving'); }, 2000);
   }
 
@@ -467,7 +479,7 @@
     layer.classList.remove('is-launched');
     await sleep(s, 450);
     layer.classList.remove('is-opening'); layer.classList.add('is-waving');
-    say(s.bubble, '¡Feliz Navidad desde Carland! 🎄');
+    say(s.bubble, '¡Feliz Día de Reyes desde Carland! 👑');
     if (!await sleep(s, 1700)) return;
     s.bubble.classList.remove('is-on');
     layer.classList.remove('is-waving'); layer.classList.add('is-walking');
@@ -569,7 +581,7 @@
     elf.style.opacity = '1'; elf.style.transform = 'none';
 
     /* 2 · Saluda */
-    say(bubble, '¡Psst! ¡Hola! 🎄');
+    say(bubble, '¡Psst! ¡Hola! ⭐');
     wave();
     if (!await sleep(s, 1500)) return;
 
