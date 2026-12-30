@@ -2059,7 +2059,12 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "stock": 3
+    "stock": 3,
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
+      "assets/productos/toyota-land-cruiser-ocre-myao268u-2.jpg"
+    ],
+    "descripcion": "🚙 Toyota Land Cruiser MN-82 | Escala 1:12\n\n¡Aventura todoterreno en miniatura! 🔥 Tracción 4x4, suspensión realista, llantas de goma y control remoto. Potencia y detalles espectaculares para disfrutar cada recorrido.\n\n💰 L.4,595\n📦 Envíos a todo Honduras por L.100.\n\n🛒 Pídela desde el link del perfil. Carland 1601."
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
