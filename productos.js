@@ -2,6 +2,24 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser Pro color negro ✅",
+    "marca": "MN",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 4995,
+    "estado": "Disponible",
+    "etiqueta": "Más vendido",
+    "imagen": "assets/productos/toyota-land-cruiser-pro-color-negro-myao09nl-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-pro-color-negro-myao09nl-1.jpg",
+      "assets/productos/toyota-land-cruiser-pro-color-negro-myao09nl-2.jpg"
+    ],
+    "descripcion": "🚙 Toyota Land Cruiser MN-82S Pro | Escala 1:12\n\n¡Potencia todoterreno en miniatura! 🔥 Tracción 4x4, suspensión realista, llantas de goma y control remoto. Ideal para aventuras y coleccionistas.\n\n💰 L.4,995\n📦 Envíos a todo Honduras por L.100.\n\n🛒 Pídela desde el link del perfil o escríbenos. Carland 1601.",
+    "precioAnterior": 5995,
+    "dateAdded": "2026-12-30T15:46:42-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Hiace Rojo marca Masdi",
     "marca": "Masdi",
     "categoria": "Autos",
