@@ -692,7 +692,11 @@ function filterByCategory(category) {
 
 function filterAndRenderProducts() {
   const q = normText(currentSearch).replace('/', ':');
-  renderedProducts = allProducts.filter(p => matchesCategory(p, currentCategory) && (!q || info(p).haystack.includes(q)));
+  let found = null;
+  const base = allProducts.filter(p => matchesCategory(p, currentCategory));
+  if (q && window.CarlandBuscar) { try { found = window.CarlandBuscar.run(base, currentSearch); } catch (e) { found = null; } }
+  renderedProducts = found ? found.list : base.filter(p => !q || info(p).haystack.includes(q));
+  if (window.CarlandBuscar) { try { window.CarlandBuscar.note(found, currentSearch); } catch (e) {} }
   if (currentSort) renderedProducts.sort((a, b) => (info(a).sold - info(b).sold) || (currentSort === 'asc' ? a.precio - b.precio : b.precio - a.precio));
   emptyMessage.textContent = currentCategory === 'Favoritos' && !currentSearch
     ? 'Aún no tienes favoritos. Toca el ♡ en un producto para guardarlo aquí.'
