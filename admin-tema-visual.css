@@ -1,0 +1,68 @@
+/* =========================================================
+   CARLAND 1601 — CAPA VISUAL DEL PANEL ADMIN (solo estilos)
+   Se carga DESPUÉS de admin-panel.css. No cambia ninguna función:
+   si la quitas, el panel vuelve a verse como antes.
+   ========================================================= */
+:root{
+  --r-card:18px;
+  --sh-1:0 1px 0 rgba(255,255,255,.04) inset,0 6px 18px rgba(0,0,0,.28);
+  --sh-2:0 1px 0 rgba(255,255,255,.06) inset,0 14px 34px rgba(0,0,0,.38);
+  --ring:0 0 0 3px rgba(201,87,95,.28);
+}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(900px 420px at 85% -10%,rgba(201,87,95,.10),transparent 60%),radial-gradient(700px 380px at -10% 10%,rgba(240,138,75,.06),transparent 60%);
+  background-attachment:fixed}
+h1,h2,h3{letter-spacing:.2px}
+
+/* Pestañas como "píldoras" */
+.tabs{padding:8px 10px;gap:4px;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tab{border-radius:999px;font-weight:700;font-size:13.5px;color:var(--muted);border:1px solid transparent;transition:background .18s,color .18s,transform .18s,border-color .18s}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.tab[aria-selected="true"],.tab.on,.tab.active{color:#fff;box-shadow:0 6px 16px rgba(201,87,95,.35)}
+.tab:focus-visible{outline:none;box-shadow:var(--ring)}
+
+/* Tarjetas */
+.kpi,.box,.hv-card,.mp__card{border-radius:var(--r-card);box-shadow:var(--sh-1);transition:transform .18s,box-shadow .18s,border-color .18s}
+.kpi:hover,.box:hover{border-color:rgba(201,87,95,.45);box-shadow:var(--sh-2)}
+.kpi{position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);opacity:.85}
+.kpi--bad:before{background:var(--bad)}.kpi--warn:before{background:#ff9a4d}.kpi--low:before{background:#e0c14a}
+.kpi span{letter-spacing:.8px;font-size:11.5px}
+.kpi strong{letter-spacing:.3px}
+.kpi--hero{background:linear-gradient(135deg,#4a2030,#1d1519 70%);box-shadow:var(--sh-2)}
+.box h3{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+
+/* Botones y campos */
+.btn{border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:active{transform:translateY(0)}
+.btn.primary,.btn--primary,.btn.red{box-shadow:0 8px 18px rgba(201,87,95,.30)}
+input,select,textarea{border-radius:12px!important;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose,#c9575f)!important;box-shadow:var(--ring)}
+
+/* Tablas y listas */
+table{border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:0;background:var(--surface2);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:rgba(255,255,255,.035)}
+
+/* Etiquetas */
+.badge,.tag{border-radius:999px;font-weight:800;letter-spacing:.3px}
+
+/* Barras de gráficos más suaves */
+.hb i,.hb b,.hv-bar{border-radius:99px}
+
+/* Entrada suave de paneles */
+[data-pane]:not([hidden]){animation:cl-in .28s ease both}
+@keyframes cl-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-pane]:not([hidden]){animation:none}.btn:hover{transform:none}}
+
+/* Móvil */
+@media (max-width:640px){
+  .kpis{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .kpi{padding:13px}.kpi strong{font-size:24px}
+  .box{padding:13px}
+  .tab{padding:9px 13px;font-size:13px}
+  table{font-size:13px}
+  .btn{min-height:42px}
+}
