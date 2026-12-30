@@ -171,6 +171,7 @@
   @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
 <link rel="stylesheet" href="./admin-panel.css">
+<link rel="stylesheet" href="./admin-tema-visual.css">
 <script src="./supabase-config.js"></script>
 </head>
 <body>
@@ -224,6 +225,7 @@
     <button class="tab" role="tab" data-tab="inventario" aria-selected="false">📦 Inventario</button>
     <button class="tab" role="tab" data-tab="analitica" aria-selected="false">📈 Analítica</button>
     <button class="tab" role="tab" data-tab="resenas" aria-selected="false">⭐ Reseñas <span id="rsBadge" class="tag" hidden>0</span></button>
+    <button class="tab" role="tab" data-tab="temporadas" aria-selected="false">📅 Temporadas</button>
     <button class="tab" role="tab" data-tab="visitas" aria-selected="false">👁 Visitas</button>
     <button class="tab" role="tab" data-tab="herramientas" aria-selected="false">🧰 Herramientas</button>
     <i class="sep"></i>
@@ -242,6 +244,7 @@
       <div class="box"><h3 id="dashSalesTitle">Ventas · últimos 14 días</h3><div id="dashSalesChart"></div></div>
       <div class="box"><h3>Más vendidos</h3><div id="dashTop"></div></div>
     </div>
+    <div id="dashMapa"></div>
     <div class="box"><h3>⚠ Agotados y con poco stock</h3><div id="dashAlerts"></div></div>
   </div>
 
@@ -306,6 +309,7 @@
 
   <div data-pane="apartados" hidden></div>
   <div data-pane="resenas" hidden></div>
+  <div data-pane="temporadas" hidden></div>
   <div data-pane="visitas" hidden></div>
   <div data-pane="herramientas" hidden></div>
 
@@ -1105,5 +1109,8 @@
 <script src="./admin-apartados.js"></script>
 <script src="./admin-resenas.js"></script>
 <script src="./admin-herramientas.js"></script>
+<script src="./honduras-mapa.js"></script>
+<script src="./admin-mapa.js"></script>
+<script src="./admin-temporadas.js"></script>
 </body>
 </html>
