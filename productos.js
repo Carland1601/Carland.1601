@@ -529,7 +529,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 125,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/pagani-zonda-toneed-blanco-hotwells-mxxl2lch-1.jpg",
     "imagenes": [
@@ -537,7 +537,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-21T12:03:27-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-30T01:44:54-06:00"
   },
   {
     "nombre": "Mazda Autozam Hotwells",
@@ -756,7 +757,7 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:64",
     "precio": 125,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/bmw-635-csi-mxxi3ajo-1.jpg",
     "imagenes": [
@@ -764,7 +765,8 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-21T10:40:03-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2026-12-30T01:44:54-06:00"
   },
   {
     "nombre": "Willys Morado Hotwells",
@@ -1075,7 +1077,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/tooned-purple-passion-mxw88f0r.jpg",
     "dateAdded": "2026-12-20T13:16:17-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "Datsun 620 Hotwells - Naranja",
