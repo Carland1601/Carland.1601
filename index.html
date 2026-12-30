@@ -119,6 +119,21 @@
     </div>
   </header>
 
+  <!-- ============ BUSCADOR PRINCIPAL (arriba de todo) ============ -->
+  <section class="topSearch" id="topSearch" aria-label="Buscador de productos">
+    <div class="topSearch__inner">
+      <h2 class="topSearch__title"><span>Busca aquí lo que necesitas</span></h2>
+      <div class="topSearch__box" id="topSearchBox">
+        <svg class="topSearch__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Escribe aquí: Ferrari 1:24…" aria-label="Busca aquí lo que necesitas">
+        <button type="button" class="topSearch__clear" id="topSearchClear" aria-label="Borrar búsqueda">×</button>
+        <button type="button" class="topSearch__go" id="topSearchGo">Buscar</button>
+        <div class="topSearch__suggest" id="searchSuggest" role="listbox" hidden></div>
+      </div>
+      <p class="topSearch__hint">Por nombre, marca, escala o tipo · Si te equivocas al escribir, te ayudamos 😉</p>
+    </div>
+  </section>
+
   <!-- ============ MODAL DEL CARRITO (panel lateral en escritorio, hoja inferior en móvil) ============ -->
   <div class="cart-modal" id="cartModal" aria-labelledby="cartTitle" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="cart-modal__overlay" id="cartOverlay"></div>
@@ -271,10 +286,7 @@
   </section>
 
   <section class="controls" id="catalogo">
-    <div class="controls__search">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Buscar por nombre, marca, categoría o escala..." aria-label="Buscar productos">
-    </div>
+    <div class="controls__note" id="searchNote" aria-live="polite" hidden></div>
 
     <select class="controls__sort" id="sortSelect" aria-label="Ordenar productos">
       <option value="">Orden recomendado</option>
@@ -424,6 +436,7 @@
   <script src="./resenas.js"></script>
   <script src="./seguimiento.js"></script>
   <script src="./script.js"></script>
+  <script src="./buscador.js"></script>
   <script src="./christmas.js" defer></script>
   <script src="./christmas-experience.js" defer></script>
   <script src="./compartir-producto.js" defer></script>
