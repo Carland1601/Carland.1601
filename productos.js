@@ -2038,11 +2038,10 @@ window.PRODUCTOS = [
     "categoria": "Control Remoto",
     "escala": "1:12",
     "precio": 4595,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "stock": 0,
-    "fechaAgotado": "2026-12-21T01:06:14-06:00"
+    "stock": 3
   },
   {
     "nombre": "H2r 1/12 CCA motocicleta",
