@@ -36,20 +36,34 @@
       <div class="entrega__f" id="entF" hidden>
         <div class="field"><label for="entNombre">Nombre de quien recibe</label><input id="entNombre" maxlength="80" autocomplete="off"></div>
         <div class="field"><label for="entTel">Teléfono</label><input id="entTel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="9999-9999"></div>
-        <div class="field"><label for="entCiudad">Ciudad</label><input id="entCiudad" maxlength="60" autocomplete="off"></div>
-        <div class="field"><label for="entDepto">Departamento</label><input id="entDepto" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="entDepto">Departamento *</label><select id="entDepto"><option value="">Elige el departamento…</option></select></div>
+        <div class="field"><label for="entCiudad">Ciudad / municipio *</label><select id="entCiudad" disabled><option value="">Primero elige el departamento</option></select></div>
         <div class="field field--w"><label for="entNotas">Notas del envío</label><textarea id="entNotas" maxlength="300"></textarea></div></div>
       <p class="hint" id="entHint">No cambia precios, descuentos ni el total.</p>`;
     (note.closest('.field') || note.parentElement).after(box);
+    fillDeptos();
+    $('entDepto').addEventListener('change', () => fillCiudades($('entDepto').value));
     $('entSeg').addEventListener('click', (e) => {
       const b = e.target.closest('[data-t]'); if (!b) return;
       tipo = b.dataset.t;
       box.querySelectorAll('[data-t]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       $('entF').hidden = tipo !== 'envio';
-      if (tipo === 'envio') { if (!$('entNombre').value) $('entNombre').value = $('vName').value.trim(); if (!$('entTel').value) $('entTel').value = $('vPhone').value.trim(); }
+      if (tipo === 'envio') { if (!$('entNombre').value && !isCF()) $('entNombre').value = $('vName').value.trim(); if (!$('entTel').value && !isCF()) $('entTel').value = $('vPhone').value.trim(); }
       $('entHint').textContent = tipo === 'tienda' ? 'Se te recordará cada 18 horas hasta que confirmes la entrega. No cambia el total.'
         : tipo === 'envio' ? 'Se te recordará cada hora hasta que confirmes el envío. No cambia el total.' : 'No cambia precios, descuentos ni el total.';
     });
+  }
+  const isCF = () => !!(window.CarlandCF && /^consumidor final$/i.test($('vName').value.trim()) && $('vPhone').value.trim() === window.CarlandCF.CF_PHONE);
+  function fillDeptos() {
+    const H = window.HONDURAS || {}, sel = $('entDepto'); if (!sel) return;
+    Object.keys(H).sort((a, b) => a.localeCompare(b, 'es')).forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); });
+  }
+  function fillCiudades(dep) {
+    const sel = $('entCiudad'), list = ((window.HONDURAS || {})[dep] || []);
+    sel.innerHTML = '';
+    const first = document.createElement('option'); first.value = ''; first.textContent = dep ? 'Elige la ciudad…' : 'Primero elige el departamento'; sel.appendChild(first);
+    list.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
+    sel.disabled = !dep;
   }
   const val = (id) => ($(id).value || '').trim().replace(/\s+/g, ' ');
   function read() {
@@ -57,17 +71,20 @@
     if (tipo === 'tienda') {
       return { entrega_tipo: 'tienda', entrega_estado: 'pendiente', entrega_nombre: $('vName').value.trim().replace(/\s+/g, ' ') || null, entrega_telefono: phoneNorm($('vPhone').value) };
     }
-    const nombre = val('entNombre') || $('vName').value.trim(), tel = phoneNorm($('entTel').value || $('vPhone').value);
+    const cfv = isCF();
+    const nombre = val('entNombre') || (cfv ? '' : $('vName').value.trim()), tel = phoneNorm($('entTel').value || (cfv ? '' : $('vPhone').value));
     const ciudad = val('entCiudad'), depto = val('entDepto'), notas = ($('entNotas').value || '').trim();
     if (!nombre) return { error: 'Escribe el nombre de quien recibe el envío.' };
-    if (!tel) return { error: 'Teléfono del envío inválido (8 dígitos, ej.: 9999-9999).' };
-    if (!ciudad && !depto) return { error: 'Escribe la ciudad o el departamento del envío.' };
+    if (!tel) return { error: cfv ? 'Escribe el teléfono de quien recibe el envío.' : 'Teléfono del envío inválido (8 dígitos, ej.: 9999-9999).' };
+    if (!depto) return { error: 'Elige el departamento del envío.' };
+    if (!ciudad) return { error: 'Elige la ciudad o municipio del envío.' };
     if (notas.length > 300) return { error: 'Las notas del envío admiten hasta 300 caracteres.' };
     return { entrega_tipo: 'envio', entrega_estado: 'pendiente', entrega_nombre: nombre, entrega_telefono: tel, entrega_ciudad: ciudad || null, entrega_departamento: depto || null, entrega_notas: notas || null };
   }
   function reset() {
     tipo = 'ninguna';
-    ['entNombre', 'entTel', 'entCiudad', 'entDepto', 'entNotas'].forEach(id => { if ($(id)) $(id).value = ''; });
+    ['entNombre', 'entTel', 'entDepto', 'entNotas'].forEach(id => { if ($(id)) $(id).value = ''; });
+    if ($('entCiudad')) fillCiudades('');
     if ($('entF')) $('entF').hidden = true;
     if ($('entSeg')) $('entSeg').querySelectorAll('[data-t]').forEach(x => { const on = x.dataset.t === 'ninguna'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
     if ($('entHint')) $('entHint').textContent = 'No cambia precios, descuentos ni el total.';
