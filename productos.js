@@ -32,7 +32,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Descubre este increíble mini vehículo de control remoto escala 1:64. Fabricado en metal, con llantas de goma, suspensión independiente y un diseño lleno de detalles. Incorpora luces LED delanteras, traseras e iluminación inferior. Puedes manejarlo mediante su control remoto o desde una aplicación en tu celular. Es recargable mediante USB-C y viene nuevo, sellado en su caja.",
     "dateAdded": "2026-12-31T18:07:17-06:00",
-    "stock": 2
+    "stock": 1
   },
   {
     "nombre": "Toyota Land Cruiser Pro color negro ✅",
