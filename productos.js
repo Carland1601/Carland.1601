@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Tráiler Container Escala 1:64 – Cabezal Metálico",
     "marca": "generic",
-    "categoria": "Tráiler",
+    "categoria": "Rastras",
     "escala": "1:64",
     "precio": 995,
     "estado": "Disponible",
