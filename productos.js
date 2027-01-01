@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Mini 4x4 Trust Pet RC 1:64 – Metálico con Luces LED",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mini-4x4-trust-pet-rc-1-64-metalico-con--myc8gzjy-1.jpg",
+    "imagenes": [
+      "assets/productos/mini-4x4-trust-pet-rc-1-64-metalico-con--myc8gzjy-1.jpg"
+    ],
+    "descripcion": "Descubre este increíble mini vehículo de control remoto escala 1:64. Fabricado en metal, con llantas de goma, suspensión independiente y un diseño lleno de detalles. Incorpora luces LED delanteras, traseras e iluminación inferior. Puedes manejarlo mediante su control remoto o desde una aplicación en tu celular. Es recargable mediante USB-C y viene nuevo, sellado en su caja.",
+    "dateAdded": "2026-12-31T18:07:17-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Toyota Land Cruiser Pro color negro ✅",
     "marca": "MN",
     "categoria": "Autos",
