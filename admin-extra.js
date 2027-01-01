@@ -189,7 +189,7 @@
       <div class="doc-head">${brandHTML(e)}
         <div class="doc-no"><h2>${fiscal ? 'FACTURA' : 'COMPROBANTE DE VENTA'}</h2><p class="doc-num">N.º ${esc(f.numero_fmt)}</p><p>Fecha: ${fmtDate(f.fecha)}</p></div></div>
       ${fiscal ? `<div class="doc-cai"><p>CAI: ${esc(e.cai)}</p>${(e.rango_desde || e.rango_hasta) ? `<p>Rango autorizado: ${esc(e.rango_desde)} al ${esc(e.rango_hasta)}</p>` : ''}${e.fecha_limite ? `<p>Fecha límite de emisión: ${fmtDate(e.fecha_limite)}</p>` : ''}</div>` : ''}
-      <div class="doc-cli"><p><b>Cliente:</b> ${esc(f.cliente_nombre)}</p><p><b>Teléfono:</b> ${esc(f.cliente_telefono)}</p></div>
+      <div class="doc-cli"><p><b>Cliente:</b> ${esc(f.cliente_nombre)}</p>${f.cliente_telefono === '9999-9999' && /^consumidor final$/i.test(String(f.cliente_nombre || '').trim()) ? '' : `<p><b>Teléfono:</b> ${esc(f.cliente_telefono)}</p>`}</div>
       <div class="doc-items"><div class="doc-row has-img doc-th"><span>Foto</span><span>Descripción</span><span>Cant.</span><span>Precio</span><span>Subtotal</span></div>
         ${det.map(i => { const im = imgSrc(f, i); return `<div class="doc-row has-img"><span>${im ? `<img class="doc-img" src="${esc(im)}" alt="" loading="eager" decoding="sync" onerror="this.style.visibility='hidden'">` : ''}</span><span>${esc(i.producto)}</span><span>${num(i.cantidad)}</span><span>${money(i.precio)}</span><span>${money(i.subtotal)}</span></div>`; }).join('')}</div>
       <div class="doc-total"><span>TOTAL</span><b>${money(f.total)}</b></div>
@@ -514,5 +514,5 @@
   window.CarlandExtra = { ready: true, render, renderClients, createInvoice, showInvoice, newInvoiceForSale, viewInvoiceBySale, exportCsv, showDoc, brandHTML };
   S.refresh();
   /* módulo de entregas y recordatorios (se carga solo; no hace falta tocar admin.html) */
-  if (!window.CarlandEntrega) { const sc = document.createElement('script'); sc.src = 'admin-entregas.js?v=8'; document.body.appendChild(sc); }
+  if (!window.CarlandEntrega) { const sc = document.createElement('script'); sc.src = 'admin-entregas.js?v=9'; document.body.appendChild(sc); }
 })();
