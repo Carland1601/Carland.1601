@@ -418,7 +418,7 @@
           invoice = await window.CarlandExtra.createInvoice(saleId);
         } catch (e) { warn += (warn ? ' ' : '') + 'La venta se guardó, pero la factura NO se generó (' + e.message + '). Puedes generarla desde el Historial.'; }
       }
-      lines = []; $('vName').value = ''; $('vPhone').value = ''; $('vNote').value = ''; $('vDate').value = today();
+      lines = []; $('vName').value = ''; $('vPhone').value = ''; if (window.CarlandCF) window.CarlandCF.reset(); $('vNote').value = ''; $('vDate').value = today();
       resetPay(); renderLines(); renderPicker();
       if (window.CarlandEntrega) { window.CarlandEntrega.reset(); window.CarlandEntrega.reload(); }
       await loadSales(true);
@@ -456,8 +456,9 @@
       (!m || payOf(s) === m) && (!b || s.banco === b) && (!e || s.estado === e));
   }
   /* Mensaje de WhatsApp para pedir la reseña (con enlace directo a cada producto) */
+  const contactTel = (s) => (window.CarlandCF && window.CarlandCF.isCF(s)) ? (s.entrega_telefono || '') : (s.cliente_telefono || '');
   function reviewLink(s) {
-    const digits = String(s.cliente_telefono || '').replace(/\D/g, '');
+    const digits = String(contactTel(s)).replace(/\D/g, '');
     if (digits.length < 8) return '';
     const phone = digits.length === 8 ? '504' + digits : digits;
     const base = location.origin + location.pathname.replace(/[^/]*$/, '');
@@ -474,7 +475,7 @@
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
   }
   function trackLink(s) {
-    const digits = String(s.cliente_telefono || '').replace(/\D/g, '');
+    const digits = String(contactTel(s)).replace(/\D/g, '');
     if (digits.length < 8 || !s.seguimiento_codigo) return '';
     const phone = digits.length === 8 ? '504' + digits : digits;
     const base = location.origin + location.pathname.replace(/[^/]*$/, '');
