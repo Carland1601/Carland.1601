@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tráiler Container Escala 1:64 – Cabezal Metálico",
+    "marca": "generic",
+    "categoria": "Tráiler",
+    "escala": "1:64",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/trailer-container-escala-1-64-cabezal-me-myc8ivcy-1.jpg",
+    "imagenes": [
+      "assets/productos/trailer-container-escala-1-64-cabezal-me-myc8ivcy-1.jpg"
+    ],
+    "descripcion": "Increíble tráiler tipo container escala 1:64. Cuenta con cabezal metálico fabricado en aleación, cuerpo de plástico resistente y llantas plásticas. Una pieza de colección con bonitos detalles y excelente presentación. Ideal para coleccionistas y amantes de los vehículos a escala.\n¡Una pieza única para tu colección!",
+    "precioAnterior": 1095,
+    "dateAdded": "2026-12-31T18:08:44-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Mini 4x4 Trust Pet RC 1:64 – Metálico con Luces LED",
     "marca": "generic",
     "categoria": "Autos",
