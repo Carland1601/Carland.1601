@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Personaje de dragón ball súper hero",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:24",
+    "precio": 225,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/personaje-de-dragon-ball-super-hero-mye16q6r-1.jpg",
+    "imagenes": [
+      "assets/productos/personaje-de-dragon-ball-super-hero-mye16q6r-1.jpg"
+    ],
+    "descripcion": "Plástico flexible",
+    "dateAdded": "2027-01-02T00:18:55-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Yaris GR rojo",
     "marca": "generic",
     "categoria": "Autos",
