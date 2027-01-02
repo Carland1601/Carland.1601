@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Yaris GR rojo",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 895,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-yaris-gr-rojo-mye153vh-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-yaris-gr-rojo-mye153vh-1.jpg"
+    ],
+    "descripcion": "Metálico marca maistro \nAbre las dos puertas principales",
+    "dateAdded": "2027-01-02T00:17:38-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Montacargas con movilidad en palanca",
     "marca": "generic",
     "categoria": "Autos",
