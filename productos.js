@@ -2,6 +2,24 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "McQueen de control remoto original Disney",
+    "marca": "Disney",
+    "categoria": "Control Remoto",
+    "escala": "1:24",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/mcqueen-de-control-remoto-original-disne-mye2xthk-1.jpg",
+    "imagenes": [
+      "assets/productos/mcqueen-de-control-remoto-original-disne-mye2xthk-1.jpg",
+      "assets/productos/mcqueen-de-control-remoto-original-disne-mye2xthk-2.jpg"
+    ],
+    "descripcion": "Plástico resistente \nDe baterías 🔋 \nDe control remoto",
+    "precioAnterior": 1595,
+    "dateAdded": "2027-01-02T01:08:02-06:00",
+    "stock": 18
+  },
+  {
     "nombre": "Optimus prime de colección",
     "marca": "generic",
     "categoria": "Rastras",
