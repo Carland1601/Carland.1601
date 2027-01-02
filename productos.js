@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser azul clásico llantas grandes 4x4",
+    "marca": "Maisto",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 695,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-azul-clasico-llantas-mye1ae64-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-azul-clasico-llantas-mye1ae64-1.jpg"
+    ],
+    "descripcion": "No es de control remoto \nMetálico de colección \nLlantas de goma",
+    "dateAdded": "2027-01-02T00:21:46-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Auto de control trepamuros RC climber",
     "marca": "generic",
     "categoria": "Control Remoto",
