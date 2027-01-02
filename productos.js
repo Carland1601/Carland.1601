@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ktm Duke naranja",
+    "marca": "generic",
+    "categoria": "Motocicletas",
+    "escala": "1:12",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ktm-duke-naranja-mye1l1kk-1.jpg",
+    "imagenes": [
+      "assets/productos/ktm-duke-naranja-mye1l1kk-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma \nDetalles realistas",
+    "dateAdded": "2027-01-02T00:30:02-06:00",
+    "stock": 8
+  },
+  {
     "nombre": "Pista Miniatura de construcción armable automática",
     "marca": "generic",
     "categoria": "Otros",
