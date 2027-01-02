@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Auto de control trepamuros RC climber",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Control Remoto",
     "escala": "1:28",
     "precio": 495,
     "estado": "Disponible",
