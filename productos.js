@@ -1033,23 +1033,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Pagani Zonda toneed Blanco Hotwells",
-    "marca": "Hotwells",
-    "categoria": "Autos",
-    "escala": "1:64",
-    "precio": 125,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/pagani-zonda-toneed-blanco-hotwells-mxxl2lch-1.jpg",
-    "imagenes": [
-      "assets/productos/pagani-zonda-toneed-blanco-hotwells-mxxl2lch-1.jpg"
-    ],
-    "descripcion": "",
-    "dateAdded": "2026-12-21T12:03:27-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-30T01:44:54-06:00"
-  },
-  {
     "nombre": "Mazda Autozam Hotwells",
     "marca": "Hotwells",
     "categoria": "Autos",
