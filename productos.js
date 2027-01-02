@@ -267,7 +267,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "",
     "dateAdded": "2026-12-22T18:54:43-06:00",
-    "stock": 8
+    "stock": 7
   },
   {
     "nombre": "Dinosaurio",
@@ -460,7 +460,7 @@ window.PRODUCTOS = [
     ],
     "descripcion": "Metálico, control remoto 2.4 GHz, recargable, escala 1:24. �",
     "dateAdded": "2026-12-21T15:01:54-06:00",
-    "stock": 3
+    "stock": 2
   },
   {
     "nombre": "Batimovil Morado TV series Hotwells",
@@ -1818,7 +1818,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/22r-gris-mxfbce6g.jpg",
     "dateAdded": "2026-12-08T17:11:16-06:00",
-    "stock": 4
+    "stock": 3
   },
   {
     "nombre": "Bus escolar 1/32",
