@@ -2079,11 +2079,12 @@ window.PRODUCTOS = [
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 1150,
-    "estado": "Disponible",
+    "estado": "Agotado",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/lexus-lx-2024-blanca-mxktwost.jpg",
     "dateAdded": "2026-12-12T13:49:47-06:00",
-    "stock": 1
+    "stock": 0,
+    "fechaAgotado": "2027-01-02T01:23:01-06:00"
   },
   {
     "nombre": "Toyota Land Cruiser clásico",
