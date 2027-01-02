@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser de colección metálica azul",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-de-coleccion-metalic-mye1mwr8-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-de-coleccion-metalic-mye1mwr8-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2027-01-02T00:31:30-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Ktm Duke naranja",
     "marca": "generic",
     "categoria": "Motocicletas",
