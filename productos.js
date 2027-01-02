@@ -1539,19 +1539,6 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Land Cruiser RC económica",
-    "marca": "generic",
-    "categoria": "Autos",
-    "escala": "1:24",
-    "precio": 350,
-    "estado": "Agotado",
-    "etiqueta": "Nuevo",
-    "imagen": "assets/productos/land-cruiser-rc-economica-mxw8qto6.jpg",
-    "dateAdded": "2026-12-20T13:30:36-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-20T13:31:23-06:00"
-  },
-  {
     "nombre": "🔥🏎️ ¡Hot Wheels Pagani Zonda Cinque 2026!",
     "marca": "generic",
     "categoria": "Autos",
