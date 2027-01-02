@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Moto Choper azul",
+    "marca": "generic",
+    "categoria": "Motocicletas",
+    "escala": "1:12",
+    "precio": 6985,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/moto-choper-azul-mye1brsi-1.jpg",
+    "imagenes": [
+      "assets/productos/moto-choper-azul-mye1brsi-1.jpg"
+    ],
+    "descripcion": "Metálica \nLlantas de goma \nLuces y sonido",
+    "dateAdded": "2027-01-02T00:22:49-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Land Cruiser azul clásico llantas grandes 4x4",
     "marca": "Maisto",
     "categoria": "Autos",
