@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux Cabina sencilla roja",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cabina-sencilla-roja-mye1prp7-1.jpg",
+    "imagenes": [
+      "assets/productos/hilux-cabina-sencilla-roja-mye1prp7-1.jpg",
+      "assets/productos/hilux-cabina-sencilla-roja-mye1prp7-2.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma \nNo es de control",
+    "dateAdded": "2027-01-02T00:33:48-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Toyota Land Cruiser de colección beige",
     "marca": "generic",
     "categoria": "Autos",
