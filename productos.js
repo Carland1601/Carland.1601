@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Honda CBR1000",
+    "marca": "Maisto",
+    "categoria": "Motocicletas",
+    "escala": "1:12",
+    "precio": 895,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/honda-cbr1000-mye1ggmo-1.jpg",
+    "imagenes": [
+      "assets/productos/honda-cbr1000-mye1ggmo-1.jpg"
+    ],
+    "descripcion": "Metal llantas de goma \nNo enciende",
+    "precioAnterior": 995,
+    "dateAdded": "2027-01-02T00:26:28-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Repisa de 100 Hotwells con led y acrílico",
     "marca": "generic",
     "categoria": "Otros",
