@@ -2565,14 +2565,19 @@ window.PRODUCTOS = [
   {
     "nombre": "MACK Y MCQUEEN DE METAL",
     "marca": "MATTEL",
-    "categoria": "Autos",
+    "categoria": "Rastras",
     "escala": "1:64",
     "precio": 1350,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
-    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg",
+    "imagen": "assets/productos/mack-y-mcqueen-de-metal-mye39j3b-1.jpg",
     "stock": 1,
-    "precioAnterior": 1500
+    "precioAnterior": 1500,
+    "imagenes": [
+      "assets/productos/mack-y-mcqueen-de-metal-mye39j3b-1.jpg",
+      "assets/productos/mack-y-mcqueen-de-metal-mup6rgc1.jpg"
+    ],
+    "descripcion": ""
   },
   {
     "nombre": "DELOREAN CON LUZ ORIGINAL DE LA PELICULA CERTIFICADO",
