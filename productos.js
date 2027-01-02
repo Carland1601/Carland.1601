@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto De control remoto con escape realista rojo",
+    "marca": "generic",
+    "categoria": "Control Remoto",
+    "escala": "1:24",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-de-control-remoto-con-escape-realis-mydxf6qj-1.jpg",
+    "imagenes": [
+      "assets/productos/auto-de-control-remoto-con-escape-realis-mydxf6qj-1.jpg"
+    ],
+    "descripcion": "Platico de control remoto \nTira humo \nLlantas de goma",
+    "precioAnterior": 495,
+    "dateAdded": "2027-01-01T22:33:30-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Tráiler Container Escala 1:64 – Cabezal Metálico",
     "marca": "generic",
     "categoria": "Rastras",
