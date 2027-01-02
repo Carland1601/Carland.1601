@@ -4,9 +4,9 @@ window.PRODUCTOS = [
   {
     "nombre": "Tráiler clásico de la coca cola marca M2",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Rastras",
     "escala": "1:64",
-    "precio": 1295,
+    "precio": 1150,
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/trailer-clasico-de-la-coca-cola-marca-m2-mye3elqk-1.jpg",
