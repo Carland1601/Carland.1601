@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Pista Miniatura de construcción armable automática",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "",
+    "precio": 195,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/pista-miniatura-de-construccion-armable--mye1jvux-1.jpg",
+    "imagenes": [
+      "assets/productos/pista-miniatura-de-construccion-armable--mye1jvux-1.jpg"
+    ],
+    "descripcion": "Automática de baterías \nPlástico materiales \nResistente",
+    "precioAnterior": 395,
+    "dateAdded": "2027-01-02T00:29:11-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Ranger Rover Beige",
     "marca": "RN",
     "categoria": "Autos",
