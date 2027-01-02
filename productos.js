@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Moto montañesa KTM",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Motocicletas",
     "escala": "1:12",
     "precio": 995,
     "estado": "Disponible",
