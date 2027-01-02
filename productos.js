@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Fendong Camioneta 🚛 color verde Silva",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/fendong-camioneta-color-verde-silva-mye1va23-1.jpg",
+    "imagenes": [
+      "assets/productos/fendong-camioneta-color-verde-silva-mye1va23-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma 🔗\nNo es de control remoto ❌\nLuces y sonido ✅\nAbre sus 4 puertas 4️⃣",
+    "dateAdded": "2027-01-02T00:38:02-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Hilux cabina y media color beige",
     "marca": "generic",
     "categoria": "Autos",
