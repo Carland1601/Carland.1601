@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto de control trepamuros RC climber",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:28",
+    "precio": 495,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-de-control-trepamuros-rc-climber-mye18ezl-1.jpg",
+    "imagenes": [
+      "assets/productos/auto-de-control-trepamuros-rc-climber-mye18ezl-1.jpg"
+    ],
+    "descripcion": "Plástico resistente y flexible",
+    "dateAdded": "2027-01-02T00:20:13-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Personaje de dragón ball súper hero",
     "marca": "generic",
     "categoria": "Otros",
