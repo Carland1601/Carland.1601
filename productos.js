@@ -2,6 +2,24 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Optimus prime de colección",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 1595,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/optimus-prime-de-coleccion-mye2pdc0-1.jpg",
+    "imagenes": [
+      "assets/productos/optimus-prime-de-coleccion-mye2pdc0-1.jpg",
+      "assets/productos/optimus-prime-de-coleccion-mye2pdc0-2.jpg",
+      "assets/productos/optimus-prime-de-coleccion-mye2pdc0-3.jpg"
+    ],
+    "descripcion": "Metálico de colección \nNo se transforma ❌",
+    "dateAdded": "2027-01-02T01:01:32-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Prado 2027 azul",
     "marca": "generic",
     "categoria": "Autos",
