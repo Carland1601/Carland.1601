@@ -2,6 +2,21 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Repisa de 100 Hotwells con led y acrílico",
+    "marca": "generic",
+    "categoria": "Otros",
+    "escala": "1:64",
+    "precio": 2295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/repisa-de-100-hotwells-con-led-y-acrilic-mye1f3so-1.jpg",
+    "imagenes": [
+      "assets/productos/repisa-de-100-hotwells-con-led-y-acrilic-mye1f3so-1.jpg"
+    ],
+    "descripcion": "",
+    "dateAdded": "2027-01-02T00:25:25-06:00"
+  },
+  {
     "nombre": "Moto montañesa KTM",
     "marca": "generic",
     "categoria": "Motocicletas",
