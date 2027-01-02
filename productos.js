@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Montacargas con movilidad en palanca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 695,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/montacargas-con-movilidad-en-palanca-mydxvdpm-1.jpg",
+    "imagenes": [
+      "assets/productos/montacargas-con-movilidad-en-palanca-mydxvdpm-1.jpg"
+    ],
+    "descripcion": "Metálicos, llantas de goma y con movilidad",
+    "dateAdded": "2027-01-01T22:46:07-06:00",
+    "stock": 4
+  },
+  {
     "nombre": "Toyota Prado 2023 Blanca",
     "marca": "generic",
     "categoria": "Autos",
