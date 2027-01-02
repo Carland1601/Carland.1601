@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Hilux cabina sencilla blanca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-hilux-cabina-sencilla-blanca-mye1ro4h-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-hilux-cabina-sencilla-blanca-mye1ro4h-1.jpg",
+      "assets/productos/toyota-hilux-cabina-sencilla-blanca-mye1ro4h-2.jpg"
+    ],
+    "descripcion": "Metálica y llantas de goma\nNo es de control",
+    "dateAdded": "2027-01-02T00:35:17-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Hilux Cabina sencilla roja",
     "marca": "generic",
     "categoria": "Autos",
