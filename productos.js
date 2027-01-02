@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Land Cruiser de colección beige",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-land-cruiser-de-coleccion-beige-mye1o0ar-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-land-cruiser-de-coleccion-beige-mye1o0ar-1.jpg"
+    ],
+    "descripcion": "No es la versión de control, es la versión de colección",
+    "dateAdded": "2027-01-02T00:32:20-06:00",
+    "stock": 6
+  },
+  {
     "nombre": "Toyota Land Cruiser de colección metálica azul",
     "marca": "generic",
     "categoria": "Autos",
