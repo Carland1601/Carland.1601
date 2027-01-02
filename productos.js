@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Hilux cabina y media color beige",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/hilux-cabina-y-media-color-beige-mye1t4ie-1.jpg",
+    "imagenes": [
+      "assets/productos/hilux-cabina-y-media-color-beige-mye1t4ie-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma 🔗\nNo es de control remoto ❌",
+    "dateAdded": "2027-01-02T00:36:19-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Toyota Hilux cabina sencilla blanca",
     "marca": "generic",
     "categoria": "Autos",
