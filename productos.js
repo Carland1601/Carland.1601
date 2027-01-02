@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto de control remoto, con escape realista, color negro",
+    "marca": "generic",
+    "categoria": "Control Remoto",
+    "escala": "1:24",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-de-control-remoto-con-escape-realis-mydxiwxe-1.jpg",
+    "imagenes": [
+      "assets/productos/auto-de-control-remoto-con-escape-realis-mydxiwxe-1.jpg"
+    ],
+    "descripcion": "Escape realista, versión plástica, con llantas de goma y control remoto",
+    "precioAnterior": 495,
+    "dateAdded": "2027-01-01T22:36:25-06:00",
+    "stock": 7
+  },
+  {
     "nombre": "Auto De control remoto con escape realista rojo",
     "marca": "generic",
     "categoria": "Control Remoto",
