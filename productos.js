@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Auto, 4 × 4 de Drift de control remoto",
+    "marca": "generic",
+    "categoria": "Control Remoto",
+    "escala": "1/24",
+    "precio": 695,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/auto-4-4-de-drift-de-control-remoto-mydxptau-1.jpg",
+    "imagenes": [
+      "assets/productos/auto-4-4-de-drift-de-control-remoto-mydxptau-1.jpg"
+    ],
+    "descripcion": "4 × 4, llantas de goma y recargable",
+    "dateAdded": "2027-01-01T22:41:45-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Auto de control remoto, con escape realista, color negro",
     "marca": "generic",
     "categoria": "Control Remoto",
