@@ -2182,7 +2182,7 @@ window.PRODUCTOS = [
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/par-de-baterisa-doble-aa-mxgkyt2v.jpg",
     "dateAdded": "2026-12-09T14:28:24-06:00",
-    "stock": 70
+    "stock": 69
   },
   {
     "nombre": "Pista de Tren Navideña",
@@ -2533,7 +2533,7 @@ window.PRODUCTOS = [
     "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
-    "stock": 3,
+    "stock": 2,
     "imagenes": [
       "assets/productos/toyota-land-cruiser-ocre-mx5i6buy.jpg",
       "assets/productos/toyota-land-cruiser-ocre-myao268u-2.jpg"
