@@ -2,6 +2,23 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Prado 2023 Blanca",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:24",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-prado-2023-blanca-mydxrp5l-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-prado-2023-blanca-mydxrp5l-1.jpg"
+    ],
+    "descripcion": "Metálica, llantas de goma, abre puertas, capó cajuela. Enciende sus luces y trae sonido de motor.",
+    "precioAnterior": 1595,
+    "dateAdded": "2027-01-01T22:43:13-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Auto, 4 × 4 de Drift de control remoto",
     "marca": "generic",
     "categoria": "Control Remoto",
