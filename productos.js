@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Toyota Prado 2027 azul",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 395,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/toyota-prado-2027-azul-mye22gfe-1.jpg",
+    "imagenes": [
+      "assets/productos/toyota-prado-2027-azul-mye22gfe-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma 🔗\nNo es de control remoto ❌",
+    "dateAdded": "2027-01-02T00:43:35-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Toyota Prado 2027",
     "marca": "generic",
     "categoria": "Autos",
