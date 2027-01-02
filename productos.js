@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Ranger Rover Beige",
+    "marca": "RN",
+    "categoria": "Autos",
+    "escala": "1:32",
+    "precio": 795,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/ranger-rover-beige-mye1i2uy-1.jpg",
+    "imagenes": [
+      "assets/productos/ranger-rover-beige-mye1i2uy-1.jpg"
+    ],
+    "descripcion": "Metal llantas de goma \nNuevo en caja",
+    "dateAdded": "2027-01-02T00:27:44-06:00",
+    "stock": 2
+  },
+  {
     "nombre": "Honda CBR1000",
     "marca": "Maisto",
     "categoria": "Motocicletas",
