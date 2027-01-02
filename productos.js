@@ -1448,7 +1448,7 @@ window.PRODUCTOS = [
     "categoria": "Toyota",
     "escala": "1:32",
     "precio": 225,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/land-cruiser-cabina-sencilla-mxxeswu1-1.jpg",
     "imagenes": [
@@ -1457,8 +1457,7 @@ window.PRODUCTOS = [
     "descripcion": "🚙 Toyota Land Cruiser Pick-Up Árabe – Escala 1:32\n\n🔥 Réplica metálica de alta calidad (Die-Cast), con diseño de versión árabe y detalles deportivos. 🛞 Llantas de goma para una apariencia más realista. 🚪 Abre sus dos puertas principales y cuenta con excelentes acabados.\n\n🏁 ¡Una pieza ideal para coleccionistas y amantes de las Toyota Land Cruiser!",
     "precioAnterior": 295,
     "dateAdded": "2026-12-21T09:08:00-06:00",
-    "stock": 0,
-    "fechaAgotado": "2026-12-21T09:12:35-06:00"
+    "stock": 1
   },
   {
     "nombre": "Pista de Carreras Track Park 265 Piezas con Puentes y Carrito 🚗",
