@@ -18,7 +18,7 @@ window.PRODUCTOS = [
     "stock": 1
   },
   {
-    "nombre": "Toyota Prado 2027",
+    "nombre": "Toyota Prado 2027 café",
     "marca": "generic",
     "categoria": "Autos",
     "escala": "1:32",
