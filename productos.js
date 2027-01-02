@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Moto montañesa KTM",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:12",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/moto-montanesa-ktm-mye1czj4-1.jpg",
+    "imagenes": [
+      "assets/productos/moto-montanesa-ktm-mye1czj4-1.jpg"
+    ],
+    "descripcion": "Metal y llantas de goma \nNo enciende",
+    "dateAdded": "2027-01-02T00:23:46-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Moto Choper azul",
     "marca": "generic",
     "categoria": "Motocicletas",
