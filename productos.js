@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tráiler Ford grúa amarillo",
+    "marca": "generic",
+    "categoria": "Rastras",
+    "escala": "1:64",
+    "precio": 995,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/trailer-ford-grua-amarillo-mye3ghyg-1.jpg",
+    "imagenes": [
+      "assets/productos/trailer-ford-grua-amarillo-mye3ghyg-1.jpg"
+    ],
+    "descripcion": "Metálico llantas de goma \nIncluye auto Ford",
+    "dateAdded": "2027-01-02T01:22:30-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "Tráiler clásico de la coca cola marca M2",
     "marca": "generic",
     "categoria": "Rastras",
