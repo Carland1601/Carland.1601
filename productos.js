@@ -1956,13 +1956,12 @@ window.PRODUCTOS = [
     "categoria": "Motos",
     "escala": "1:18",
     "precio": 395,
-    "estado": "Agotado",
+    "estado": "Disponible",
     "etiqueta": "Nuevo",
     "imagen": "assets/productos/ktm-duke-1290-gris-y-negro-mxkvjl1o.jpg",
     "dateAdded": "2026-12-12T14:35:34-06:00",
-    "stock": 0,
-    "precioAnterior": 595,
-    "fechaAgotado": "2026-12-26T12:10:12-06:00"
+    "stock": 4,
+    "precioAnterior": 595
   },
   {
     "nombre": "Yamaha R1 azul",
