@@ -2,6 +2,22 @@
 // Editado con admin.html
 window.PRODUCTOS = [
   {
+    "nombre": "Tráiler clásico de la coca cola marca M2",
+    "marca": "generic",
+    "categoria": "Autos",
+    "escala": "1:64",
+    "precio": 1295,
+    "estado": "Disponible",
+    "etiqueta": "Nuevo",
+    "imagen": "assets/productos/trailer-clasico-de-la-coca-cola-marca-m2-mye3elqk-1.jpg",
+    "imagenes": [
+      "assets/productos/trailer-clasico-de-la-coca-cola-marca-m2-mye3elqk-1.jpg"
+    ],
+    "descripcion": "Metálico llantas de goma \nDetalles únicos \nIncluye auto clásico de la coca cola",
+    "dateAdded": "2027-01-02T01:21:02-06:00",
+    "stock": 1
+  },
+  {
     "nombre": "McQueen de control remoto original Disney",
     "marca": "Disney",
     "categoria": "Control Remoto",
