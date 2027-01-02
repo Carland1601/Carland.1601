@@ -19,7 +19,7 @@ window.PRODUCTOS = [
   },
   {
     "nombre": "Toyota Yaris GR rojo",
-    "marca": "generic",
+    "marca": "Maistro",
     "categoria": "Autos",
     "escala": "1:24",
     "precio": 895,
