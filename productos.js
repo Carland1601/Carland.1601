@@ -4,7 +4,7 @@ window.PRODUCTOS = [
   {
     "nombre": "Optimus prime de colección",
     "marca": "generic",
-    "categoria": "Autos",
+    "categoria": "Rastras",
     "escala": "1:32",
     "precio": 1595,
     "estado": "Disponible",
